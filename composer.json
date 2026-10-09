@@ -143,11 +143,9 @@
             "@php artisan ide-helper:models -R --nowrite --write-mixin"
         ],
         "lint": [
-            "@rector",
             "pint --parallel"
         ],
         "lint:test": [
-            "@rector:test",
             "pint --parallel --test"
         ],
         "rector": [
