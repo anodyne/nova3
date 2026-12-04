@@ -26,14 +26,15 @@ return [
             'update-guide' => 'https://anodyne-productions.com/docs/3.0/update',
         ],
         'api' => [
-            'addon-version-check' => 'https://anodyne-productions.com.test/api/addon/{id}/latest-version',
-            'latest-version' => 'https://anodyne-productions.com.test/api/nova/latest-version',
-            'next-version' => 'https://anodyne-productions.com.test/api/nova/next-version',
-            'register' => 'https://anodyne-productions.com.test/api/games',
+            'base-url' => env('ANODYNE_API_BASE_URL', 'https://anodyne-productions.com/api'),
+            'addon-version-check' => 'addon/{id}/latest-version',
+            'latest-version' => 'nova/latest-version',
+            'next-version' => 'nova/next-version',
+            'register' => 'games',
         ],
         'external' => [
-            'changelog' => 'https://anodyne-productions.com.test/api/nova/external-changelog',
-            'content' => 'https://anodyne-productions.com.test/api/nova/external-content',
+            'changelog' => 'nova/external-changelog',
+            'content' => 'nova/external-content',
         ],
     ],
 
@@ -68,8 +69,9 @@ return [
     'github' => [
         'api' => [
             'version' => '2022-11-28',
-            'all-releases' => 'https://api.github.com/repos/{id}/releases',
-            'latest-release' => 'https://api.github.com/repos/{id}/releases/latest',
+            'base-url' => 'https://api.github.com',
+            'all-releases' => 'repos/{id}/releases',
+            'latest-release' => 'repos/{id}/releases/latest',
         ],
     ],
 

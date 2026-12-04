@@ -7,7 +7,6 @@ namespace Nova\Addons\Data;
 use Bag\Bag;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 use Nova\Addons\Enums\AddonRepositoryType;
 
 /**
@@ -25,15 +24,19 @@ readonly class AddonRepository extends Bag
     public function endpoint(): ?Response
     {
         if ($this->type === AddonRepositoryType::Anodyne) {
-            $url = Str::replaceArray('{id}', [$this->id], config('services.anodyne.api.addon-version-check'));
-
-            return Http::get($url);
+            return Http::baseUrl(config('services.anodyne.api.base-url'))
+                ->withUrlParameters(['id' => $this->id])
+                ->get(config('services.anodyne.api.addon-version-check'));
         }
 
         if ($this->type === AddonRepositoryType::Github) {
-            $url = Str::replaceArray('{id}', [$this->id], config('services.github.api.latest-release'));
-
-            return Http::withHeader('X-GitHub-Api-Version', config('services.github.version'))->get($url);
+            return Http::baseUrl(config('services.github.api.base-url'))
+                ->withHeader(
+                    'X-GitHub-Api-Version',
+                    config('services.github.api.version'),
+                )
+                ->withUrlParameters(['id' => $this->id])
+                ->get(config('services.github.api.latest-release'));
         }
 
         return null;
