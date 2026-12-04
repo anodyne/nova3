@@ -8,7 +8,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 use Nova\Foundation\Enums\CacheKeys;
 use Nova\Foundation\Nova;
 use Nova\Foundation\Values\LatestVersion;
@@ -26,16 +25,18 @@ class CheckNovaVersion
         if (Nova::isInstalled()) {
             Cache::flexible(CacheKeys::LatestVersion->value, [86_400, 129_600], function (): LatestVersion {
                 // TODO: remove this for the 3.0 release
-                $latestVersion = Http::get(config('services.anodyne.api.latest-version'))->json();
+                $latestVersion = Http::baseUrl(config('services.anodyne.api.base-url'))
+                    ->get(config('services.anodyne.api.latest-version'))
+                    ->json();
 
                 if (str(data_get($latestVersion, 'version'))->startsWith('3')) {
                     return LatestVersion::fromAnodyne($latestVersion);
                 }
 
-                $url = Str::replaceArray('{id}', ['anodyne/nova3'], config('services.github.api.all-releases'));
-
-                $githubVersion = Http::withHeader('X-GitHub-Api-Version', config('services.github.version'))
-                    ->get($url)
+                $githubVersion = Http::baseUrl(config('services.github.api.base-url'))
+                    ->withHeader('X-GitHub-Api-Version', config('services.github.api.version'))
+                    ->withUrlParameters(['id' => 'anodyne/nova3'])
+                    ->get(config('services.github.api.all-releases'))
                     ->collect()
                     ->first();
 
@@ -43,7 +44,9 @@ class CheckNovaVersion
             });
 
             Cache::flexible(CacheKeys::NextVersion->value, [86_400, 129_600], function (): ?LatestVersion {
-                $nextVersion = Http::get(config('services.anodyne.api.next-version'))->json();
+                $nextVersion = Http::baseUrl(config('services.anodyne.api.base-url'))
+                    ->get(config('services.anodyne.api.next-version'))
+                    ->json();
 
                 if (is_null($nextVersion)) {
                     return null;

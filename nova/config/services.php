@@ -27,7 +27,7 @@ return [
         ],
         'api' => [
             'base-url' => env('ANODYNE_API_BASE_URL', 'https://anodyne-productions.com/api'),
-            'addon-version-check' => 'addon/{id}/latest-version',
+            'addon-version-check' => 'addon/{+id}/latest-version',
             'latest-version' => 'nova/latest-version',
             'next-version' => 'nova/next-version',
             'register' => 'games',
@@ -70,8 +70,8 @@ return [
         'api' => [
             'version' => '2022-11-28',
             'base-url' => 'https://api.github.com',
-            'all-releases' => 'repos/{id}/releases',
-            'latest-release' => 'repos/{id}/releases/latest',
+            'all-releases' => 'repos/{+id}/releases',
+            'latest-release' => 'repos/{+id}/releases/latest',
         ],
     ],
 
