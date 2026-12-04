@@ -46,10 +46,10 @@ Artisan::command('nova:db:maintenance', function (): int {
 });
 
 Artisan::command('nova:refresh', function (): void {
-    $this->call('db:wipe');
-    $this->call('migrate:fresh');
-    $this->call('migrate-data');
-    $this->call('db:seed');
+    $this->call('db:wipe', ['--force' => true]);
+    $this->call('migrate:fresh', ['--force' => true]);
+    $this->call('migrate-data', ['--force' => true]);
+    $this->call('db:seed', ['--force' => true]);
 
     $this->call('nova:sync-external-content');
 
