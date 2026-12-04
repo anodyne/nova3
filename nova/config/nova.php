@@ -6,4 +6,6 @@ return [
 
     'version' => '3.0.0-alpha25',
 
+    'demo-mode' => env('NOVA_DEMO_MODE', false),
+
 ];

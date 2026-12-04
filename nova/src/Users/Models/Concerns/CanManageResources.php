@@ -41,6 +41,12 @@ trait CanManageResources
     /** @return Attribute<bool, never> */
     public function canManageSystem(): Attribute
     {
+        if (config()->boolean('nova.demo-mode')) {
+            return new Attribute(
+                get: fn (): bool => false
+            );
+        }
+
         return new Attribute(
             get: fn (): bool => $this->isAbleTo('theme.*')
                 || $this->isAbleTo('menu.*')

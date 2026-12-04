@@ -159,7 +159,7 @@ class NotificationTypesList extends TableComponent
                                     ->when($useGlobal, fn (Notification $notification): Notification => $notification->body('The global Discord settings will be used for the '.$record->name.' notification.'))
                                     ->send();
                             })
-                            ->hidden(fn (NotificationType $record): bool => $record->audience === NotificationAudience::Personal),
+                            ->hidden(fn (NotificationType $record): bool => config()->boolean('nova.demo-mode') || $record->audience === NotificationAudience::Personal),
                     ])->divided(),
                 ]),
             ])
@@ -185,7 +185,8 @@ class NotificationTypesList extends TableComponent
                         Notification::make()->success()
                             ->title('Global discord settings were updated')
                             ->send();
-                    }),
+                    })
+                    ->hidden(fn (): bool => config()->boolean('nova.demo-mode')),
             ])
             ->emptyStateIcon(Tabler::Bell)
             ->emptyStateHeading('No notification types found');

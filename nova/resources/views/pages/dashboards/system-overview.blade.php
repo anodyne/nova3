@@ -7,22 +7,25 @@
         </x-slot>
     </x-page-heading>
 
+    @if (config('nova.demo-mode') === false)
     <div class="space-y-8">
-        <div class="w-full max-w-2xl">
-            <x-h2>Diagnostics</x-h2>
-            <x-text class="mt-2">
-                The following information shows various version, environment, and driver information about your system
-                that may be useful.
-            </x-text>
-            <x-text class="mt-4">
-                If you’re having issues with Nova, you can use the button below to copy diagnostic information to your
-                clipboard so you can paste it into a Discord thread in the support channel. This can potentially help
-                the support staff with resolving issues you may be having.
-            </x-text>
-            <div class="mt-6 flex items-center gap-x-4">
-                <livewire:copy-diagnostic-data-button/>
+        @if (config('nova.demo-mode') === false)
+            <div class="w-full max-w-2xl">
+                <x-h2>Diagnostics</x-h2>
+                <x-text class="mt-2">
+                    The following information shows various version, environment, and driver information about your system
+                    that may be useful.
+                </x-text>
+                <x-text class="mt-4">
+                    If you’re having issues with Nova, you can use the button below to copy diagnostic information to your
+                    clipboard so you can paste it into a Discord thread in the support channel. This can potentially help
+                    the support staff with resolving issues you may be having.
+                </x-text>
+                <div class="mt-6 flex items-center gap-x-4">
+                    <livewire:copy-diagnostic-data-button/>
+                </div>
             </div>
-        </div>
+        @endif
 
         <div class="grid gap-8 lg:grid-cols-2">
             <x-panel variant="well">
@@ -231,4 +234,11 @@
             </x-panel>
         </div>
     </div>
+    @else
+    <x-empty>
+        <x-illustration :name="Illustration::PadlockShield"/>
+        <x-empty.heading>System overview is unavailable</x-empty.heading>
+        <x-empty.text>For security reasons, system overview is not available in demo mode.</x-empty.text>
+    </x-empty>
+    @endif
 </x-admin-layout>
