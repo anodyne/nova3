@@ -29,9 +29,7 @@ class DateHelper
      */
     public static function formatDate(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.date'));
+        return static::local($date, $timezone)->isoFormat(trans('format.date'));
     }
 
     public static function formatDateWithTime(CarbonInterface $date, ?string $timezone = null): string
@@ -44,9 +42,7 @@ class DateHelper
      */
     public static function formatDayAndMonthInParenthesis(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.day_month_parenthesis'));
+        return static::local($date, $timezone)->isoFormat(trans('format.day_month_parenthesis'));
     }
 
     /**
@@ -54,9 +50,7 @@ class DateHelper
      */
     public static function formatDayNumber(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.day_number'));
+        return static::local($date, $timezone)->isoFormat(trans('format.day_number'));
     }
 
     /**
@@ -64,9 +58,7 @@ class DateHelper
      */
     public static function formatFullDate(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.full_date'));
+        return static::local($date, $timezone)->isoFormat(trans('format.full_date'));
     }
 
     public static function formatFullDateWithTime(CarbonInterface $date, ?string $timezone = null): string
@@ -84,9 +76,7 @@ class DateHelper
      */
     public static function formatLongMonthAndYear(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.long_month_year'));
+        return static::local($date, $timezone)->isoFormat(trans('format.long_month_year'));
     }
 
     /**
@@ -94,9 +84,7 @@ class DateHelper
      */
     public static function formatMonthAndDay(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.long_month_day'));
+        return static::local($date, $timezone)->isoFormat(trans('format.long_month_day'));
     }
 
     /**
@@ -104,9 +92,7 @@ class DateHelper
      */
     public static function formatMonthAndYear(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.short_month_year'));
+        return static::local($date, $timezone)->isoFormat(trans('format.short_month_year'));
     }
 
     /**
@@ -114,9 +100,7 @@ class DateHelper
      */
     public static function formatMonthNumber(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.short_month'));
+        return static::local($date, $timezone)->isoFormat(trans('format.short_month'));
     }
 
     /**
@@ -125,9 +109,7 @@ class DateHelper
      */
     public static function formatShortDateWithTime(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.short_date_year_time'));
+        return static::local($date, $timezone)->isoFormat(trans('format.short_date_year_time'));
     }
 
     /**
@@ -135,9 +117,7 @@ class DateHelper
      */
     public static function formatShortDay(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.short_day'));
+        return static::local($date, $timezone)->isoFormat(trans('format.short_day'));
     }
 
     /**
@@ -145,9 +125,7 @@ class DateHelper
      */
     public static function formatShortMonthAndDay(CarbonInterface $date, ?string $timezone = null): string
     {
-        $date->setTimezone($timezone ?? static::getUserTimezone());
-
-        return $date->isoFormat(trans('format.short_date'));
+        return static::local($date, $timezone)->isoFormat(trans('format.short_date'));
     }
 
     public static function formatShortTime(CarbonInterface $date, ?string $timezone = null): string
