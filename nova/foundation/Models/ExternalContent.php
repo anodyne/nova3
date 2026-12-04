@@ -19,7 +19,8 @@ class ExternalContent extends Model
 
     public static function syncFromAnodyne(): void
     {
-        $content = Http::get(config('services.anodyne.external.content'));
+        $content = Http::baseUrl(config('services.anodyne.api.base-url'))
+            ->get(config('services.anodyne.external.content'));
 
         if ($content->ok()) {
             foreach ($content->collect('content') as $key => $value) {

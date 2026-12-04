@@ -36,7 +36,8 @@ class ExternalChangelog extends Model
 
     public static function syncFromAnodyne(): void
     {
-        $changelog = Http::get(config('services.anodyne.external.changelog'));
+        $changelog = Http::baseUrl(config('services.anodyne.api.base-url'))
+            ->get(config('services.anodyne.external.changelog'));
 
         if ($changelog->ok()) {
             foreach ($changelog->collect('data') as $version) {

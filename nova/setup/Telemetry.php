@@ -101,7 +101,8 @@ class Telemetry
     /** @param array<string, mixed> $data */
     protected function send(array $data): void
     {
-        $response = Http::post(config('services.anodyne.api.register'), $data);
+        $response = Http::baseUrl(config('services.anodyne.api.base-url'))
+            ->post(config('services.anodyne.api.register'), $data);
 
         $this->systemInfo->update(['anodyne_game_id' => $response->json('game_id')]);
     }
