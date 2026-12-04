@@ -55,7 +55,7 @@ class CharacterSeeder extends Seeder
 
         $picard = Character::factory()->secondary()->create([
             'name' => 'Jean-Luc Picard',
-            'rank_id' => $ranks['red.png|naval/a4.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/a4.png')?->id,
         ]);
         $attachUser($picard, 'admin@admin.com');
         CreateFormSubmission::run($form, $picard);
@@ -63,7 +63,7 @@ class CharacterSeeder extends Seeder
 
         $riker = Character::factory()->primary()->create([
             'name' => 'William Riker',
-            'rank_id' => $ranks['red.png|naval/a4.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/a4.png')?->id,
         ]);
         $attachUser($riker, 'user1@user.com');
         $attachUser($riker, 'user3@user.com', primary: true);
@@ -72,7 +72,7 @@ class CharacterSeeder extends Seeder
 
         $laforge = Character::factory()->primary()->create([
             'name' => 'Geordi LaForge',
-            'rank_id' => $ranks['red.png|naval/a1.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/a1.png')?->id,
         ]);
         $attachUser($laforge, 'user1@user.com', primary: true);
         CreateFormSubmission::run($form, $laforge);
@@ -86,14 +86,14 @@ class CharacterSeeder extends Seeder
 
         $crusher = Character::factory()->create([
             'name' => 'Beverly Crusher',
-            'rank_id' => $ranks['red.png|naval/a1.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/a1.png')?->id,
         ]);
         CreateFormSubmission::run($form, $crusher);
         TrackStatusUpdate::run($crusher);
 
         $shaw = Character::factory()->primary()->create([
             'name' => 'Liam Shaw',
-            'rank_id' => $ranks['red.png|naval/o6.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/o6.png')?->id,
         ]);
         $attachPosition($shaw, 'Commanding Officer');
         $attachUser($shaw, 'admin@admin.com', primary: true);
@@ -102,7 +102,7 @@ class CharacterSeeder extends Seeder
 
         $seven = Character::factory()->primary()->create([
             'name' => 'Seven of Nine',
-            'rank_id' => $ranks['red.png|naval/o5.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/o5.png')?->id,
         ]);
         $attachPosition($seven, 'Executive Officer');
         $attachUser($seven, 'user1@user.com', primary: true);
@@ -111,7 +111,7 @@ class CharacterSeeder extends Seeder
 
         $sidney = Character::factory()->secondary()->create([
             'name' => 'Sidney LaForge',
-            'rank_id' => $ranks['red.png|naval/o1.png']->id,
+            'rank_id' => $ranks->get('red.png|naval/o1.png')?->id,
         ]);
         $attachUser($sidney, 'user1@user.com');
         $attachPosition($sidney, 'Engineering Officer');
@@ -120,7 +120,7 @@ class CharacterSeeder extends Seeder
 
         $alandra = Character::factory()->secondary()->create([
             'name' => 'Alandra LaForge',
-            'rank_id' => $ranks['yellow.png|naval/o2.png']->id,
+            'rank_id' => $ranks->get('yellow.png|naval/o2.png')?->id,
         ]);
         $attachUser($alandra, 'user1@user.com');
         CreateFormSubmission::run($form, $alandra);
