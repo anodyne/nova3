@@ -4,17 +4,25 @@
             <x-form :action="route('login')">
                 <x-fieldset>
                     <x-fieldset.group>
-                        <x-input.email
-                            label="Email"
-                            name="email"
-                            :value="old('email')"
-                            placeholder="john@example.com"
-                            autocomplete="email"
-                        />
+                        <x-field error="email">
+                            <x-field.label>Email</x-field.label>
+                            <x-input.email
+                                name="email"
+                                :value="old('email')"
+                                placeholder="john@example.com"
+                                autocomplete="email"
+                            />
+                        </x-field>
 
-                        <x-input.password label="Password" name="password" placeholder="Your password"/>
+                        <x-field error="password">
+                            <x-field.label>Password</x-field.label>
+                            <x-input.password name="password" placeholder="Your password" />
+                        </x-field>
 
-                        <x-switch label="Remember me" name="remember" align="left"/>
+                        <x-field data-variant="inline">
+                            <x-switch name="remember" />
+                            <x-field.label>Remember me</x-field.label>
+                        </x-field>
                     </x-fieldset.group>
                 </x-fieldset>
 

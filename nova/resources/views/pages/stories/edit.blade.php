@@ -18,12 +18,15 @@
                 <x-fieldset.group constrained>
                     <x-input label="Title" name="title" :value="old('title', $story->title)" />
 
-                    <x-textarea label="Description" name="description" rows="10">
-                        {{ old('description', $story->description) }}
-                    </x-textarea>
+                    <x-field name="description">
+                        <x-field.label>Description</x-field.label>
+                        <x-textarea rows="10">
+                            {{ old('description', $story->description) }}
+                        </x-textarea>
+                    </x-field>
 
                     <x-field>
-                        <x-label>Story image</x-label>
+                        <x-field.label>Story image</x-field.label>
                         <livewire:media-upload-image :model="$story" media-collection-name="story-image" />
                     </x-field>
                 </x-fieldset.group>
@@ -81,17 +84,21 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-input.date
-                        label="Start date"
-                        name="started_at"
-                        :value="old('started_at', $story->started_at?->format('Y-m-d'))"
-                    />
+                    <x-field name="started_at">
+                        <x-field.label>Start date</x-field.label>
+                        <x-input.date
+                            name="started_at"
+                            :default-value="old('started_at', $story->started_at?->format('Y-m-d'))"
+                        />
+                    </x-field>
 
-                    <x-input.date
-                        label="End date"
-                        name="ended_at"
-                        :value="old('ended_at', $story->ended_at?->format('Y-m-d'))"
-                    />
+                    <x-field name="ended_at">
+                        <x-field.label>End date</x-field.label>
+                        <x-input.date
+                            name="ended_at"
+                            :default-value="old('ended_at', $story->ended_at?->format('Y-m-d'))"
+                        />
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

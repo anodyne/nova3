@@ -34,10 +34,10 @@
                     <x-input label="Name" name="name" :value="old('name', $theme->name)" />
 
                     <x-field>
-                        <x-label>Location</x-label>
+                        <x-field.label>Location</x-field.label>
 
                         <x-input.group>
-                            <x-input.group.prefix>themes/</x-input.group.prefix>
+                            <span>themes/</span>
                             <x-input name="location" :value="old('location', $theme->location)" />
                         </x-input.group>
                     </x-field>
@@ -51,20 +51,16 @@
 
                     <x-input label="Preview image filename" name="preview" :value="old('preview', $theme->preview)" />
 
-                    <x-textarea
-                        label="Credits"
-                        description="We strongly encourage providing detailed credits for your theme. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit."
-                        name="credits"
-                    >
-                        {{ old('credits', $theme->credits) }}
-                    </x-textarea>
+                    <x-field name="credits">
+                        <x-field.label>Credits</x-field.label>
+                        <x-field.description>We strongly encourage providing detailed credits for your theme. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit.</x-field.description>
+                        <x-textarea>{{ old('credits', $theme->credits) }}</x-textarea>
+                    </x-field>
 
-                    <x-switch
-                        label="Active"
-                        name="status"
-                        :checked="old('status', $theme->status === BasicStatus::Active)"
-                        align="left"
-                    />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status', $theme->status === BasicStatus::Active)" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

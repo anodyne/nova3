@@ -26,10 +26,10 @@
                     <x-input label="Name" name="name" x-model="name" />
 
                     <x-field>
-                        <x-label>Location</x-label>
+                        <x-field.label>Location</x-field.label>
 
                         <x-input.group>
-                            <x-input.group.prefix>themes/</x-input.group.prefix>
+                            <span>themes/</span>
                             <x-input name="location" x-model="location" x-on:change="suggestLocation = false" />
                         </x-input.group>
                     </x-field>
@@ -38,15 +38,16 @@
 
                     <x-input label="Preview image filename" name="preview" />
 
-                    <x-textarea
-                        label="Credits"
-                        description="We strongly encourage providing detailed credits for your theme. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit."
-                        name="credits"
-                    >
-                        {{ old('credits') }}
-                    </x-textarea>
+                    <x-field name="credits">
+                        <x-field.label>Credits</x-field.label>
+                        <x-field.description>We strongly encourage providing detailed credits for your theme. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit.</x-field.description>
+                        <x-textarea>{{ old('credits') }}</x-textarea>
+                    </x-field>
 
-                    <x-switch label="Active" name="status" :checked="old('status')" align="left" />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -57,7 +58,7 @@
 
                 <x-fieldset.group constrained>
                     <x-field>
-                        <x-label>Headers font</x-label>
+                        <x-field.label>Headers font</x-field.label>
                         <div>
                             <livewire:settings-font-selector
                                 section="public"
@@ -71,7 +72,7 @@
                     </x-field>
 
                     <x-field>
-                        <x-label>Body font</x-label>
+                        <x-field.label>Body font</x-field.label>
                         <div>
                             <livewire:settings-font-selector
                                 section="public"

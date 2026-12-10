@@ -60,14 +60,20 @@
                 </x-fieldset.group>
 
                 <x-fieldset.group constrained x-show="type !== null" x-cloak>
-                    <x-input.date
-                        label="Expires at"
-                        description="In order to automatically expire bans, you’ll need to setup a cron job to run at regular intervals that will delete expired bans. Otherwise, you’ll need to manually delete bans after they expire."
-                        name="expired_at"
-                        :value="old('expired_at')"
-                    />
+                    <x-field name="expired_at">
+                        <x-field.label>Expires at</x-field.label>
+                        <x-field.description>
+                            In order to automatically expire bans, you’ll need to setup a cron job to run at regular
+                            intervals that will delete expired bans. Otherwise, you’ll need to manually delete bans after
+                            they expire.
+                        </x-field.description>
+                        <x-input.date name="expired_at" :default-value="old('expired_at')" />
+                    </x-field>
 
-                    <x-textarea label="Comments" name="comment">{{ old('comment') }}</x-textarea>
+                    <x-field name="comment">
+                        <x-field.label>Comments</x-field.label>
+                        <x-textarea>{{ old('comment') }}</x-textarea>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

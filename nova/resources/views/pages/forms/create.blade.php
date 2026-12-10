@@ -57,11 +57,15 @@
                         name="key"
                     />
 
-                    <x-textarea label="Description" name="description" rows="5">
-                        {{ old('description') }}
-                    </x-textarea>
+                    <x-field name="description">
+                        <x-field.label>Description</x-field.label>
+                        <x-textarea rows="5">{{ old('description') }}</x-textarea>
+                    </x-field>
 
-                    <x-switch label="Active" name="status" :checked="old('status')" align="left" />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -74,43 +78,50 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-switch
-                        label="Only authenticated users"
-                        description="Only allow users who are signed-in to submit this form"
-                        name="options[onlyAuthenticatedUsers]"
-                        :checked="old('options[onlyAuthenticatedUsers]')"
-                    />
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Only authenticated users</x-field.label>
+                            <x-field.description>Only allow users who are signed-in to submit this form</x-field.description>
+                        </div>
+                        <x-switch
+                            name="options[onlyAuthenticatedUsers]"
+                            :default-checked="old('options[onlyAuthenticatedUsers]')"
+                        />
+                    </x-field>
 
-                    <x-switch
-                        label="Collect responses"
-                        description="Store responses in the database and make them available from the form viewer"
-                        x-model="collectResponses"
-                        name="options[collectResponses]"
-                    />
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Collect responses</x-field.label>
+                            <x-field.description>Store responses in the database and make them available from the form viewer</x-field.description>
+                        </div>
+                        <x-switch x-model="collectResponses" name="options[collectResponses]" />
+                    </x-field>
 
                     <div class="space-y-8" x-show="collectResponses" x-collapse x-cloak>
-                        <x-switch
-                            label="Only allow 1 submission"
-                            description="Only allow a user to submit the form once"
-                            name="options[singleSubmission]"
-                            :checked="old('options[singleSubmission]')"
-                        />
+                        <x-field data-variant="inline">
+                            <div>
+                                <x-field.label>Only allow 1 submission</x-field.label>
+                                <x-field.description>Only allow a user to submit the form once</x-field.description>
+                            </div>
+                            <x-switch name="options[singleSubmission]" :default-checked="old('options[singleSubmission]')" />
+                        </x-field>
 
                         <x-field>
-                            <x-label>Submission title field</x-label>
-                            <x-description>
+                            <x-field.label>Submission title field</x-field.label>
+                            <x-field.description>
                                 You will be able to choose a submission title field after designing and publishing your
                                 form
-                            </x-description>
+                            </x-field.description>
                         </x-field>
                     </div>
 
-                    <x-switch
-                        label="Email responses"
-                        description="Email responses directly to specific individuals"
-                        x-model="emailResponses"
-                        name="options[emailResponses]"
-                    />
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Email responses</x-field.label>
+                            <x-field.description>Email responses directly to specific individuals</x-field.description>
+                        </div>
+                        <x-switch x-model="emailResponses" name="options[emailResponses]" />
+                    </x-field>
 
                     <div class="space-y-8" x-show="emailResponses" x-collapse x-cloak>
                         <x-input

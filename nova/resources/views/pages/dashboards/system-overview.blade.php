@@ -149,6 +149,54 @@
                 </x-panel>
             </x-panel>
 
+            <x-frame>
+                <x-frame.header>
+                    <x-frame.heading>Versions</x-frame.heading>
+                </x-frame.header>
+                <x-frame.panel>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>PHP</x-heading>
+                        <x-text class="tabular-nums">{{ PHP_VERSION }}</x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Database</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ app('nova.environment')->database->platform() }}
+                        </x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Nova (files)</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ nova()->filesVersion() }}
+                        </x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Nova (database)</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ nova()->databaseVersion() }}
+                        </x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Laravel</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ app()->version() }}
+                        </x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Livewire</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ app()->livewireVersion() }}
+                        </x-text>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 h-9">
+                        <x-heading>Filament</x-heading>
+                        <x-text class="tabular-nums">
+                            {{ app()->filamentVersion() }}
+                        </x-text>
+                    </div>
+                </x-frame.panel>
+            </x-frame>
+
             <x-panel variant="well">
                 <x-panel.header title="Versions" :icon="Tabler::Versions"></x-panel.header>
 

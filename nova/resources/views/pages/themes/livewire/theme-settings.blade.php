@@ -9,7 +9,7 @@
 
             <x-fieldset.group constrained>
                 <x-field>
-                    <x-label>Public headers font</x-label>
+                    <x-field.label>Public headers font</x-field.label>
                     <div>
                         <livewire:settings-font-selector
                             section="public"
@@ -22,7 +22,7 @@
                 </x-field>
 
                 <x-field>
-                    <x-label>Public body font</x-label>
+                    <x-field.label>Public body font</x-field.label>
                     <div>
                         <livewire:settings-font-selector
                             section="public"

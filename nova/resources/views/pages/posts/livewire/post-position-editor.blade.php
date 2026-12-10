@@ -52,7 +52,7 @@
                 <x-text size="lg">{{ $neighbor?->authors_string }}</x-text>
 
                 <x-field>
-                    <x-label>Move this post</x-label>
+                    <x-field.label>Move this post</x-field.label>
 
                     <x-radio.group wire:model.live="direction" variant="segmented">
                         <x-radio :value="PositionDirection::Before->value" label="Before this post" />

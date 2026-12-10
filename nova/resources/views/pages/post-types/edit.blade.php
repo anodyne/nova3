@@ -34,9 +34,12 @@
 
                             <x-input label="Key" name="key" :value="old('key', $postType->key)" />
 
-                            <x-textarea label="Description" name="description" rows="3">
-                                {{ old('description', $postType->description) }}
-                            </x-textarea>
+                            <x-field name="description">
+                                <x-field.label>Description</x-field.label>
+                                <x-textarea rows="3">
+                                    {{ old('description', $postType->description) }}
+                                </x-textarea>
+                            </x-field>
 
                             <x-input
                                 label="Accent color"
@@ -47,7 +50,7 @@
                             />
 
                             <x-field>
-                                <x-label>Icon</x-label>
+                                <x-field.label>Icon</x-field.label>
                                 <livewire:icon-picker :selected="old('icon', $postType->icon->value)" />
                             </x-field>
                         </x-fieldset.group>
@@ -72,12 +75,10 @@
                         </x-radio.group>
                     </x-fieldset>
 
-                    <x-switch
-                        label="Active"
-                        name="status"
-                        :checked="old('status', $postType->status === BasicStatus::Active)"
-                        align="left"
-                    />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status', $postType->status === BasicStatus::Active)" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-tab.panel>
 
                 <x-tab.panel name="fields" class="space-y-12">
@@ -137,13 +138,19 @@
                                                         : 'This field cannot be disabled';
                                                 @endphp
 
-                                                <x-switch
-                                                    label="Enabled"
-                                                    :$description
-                                                    name="fields[{{ $field->value }}][enabled]"
-                                                    x-model="enabled"
-                                                    :disabled="! $field->canBeDisabled()"
-                                                />
+                                                <x-field data-variant="inline">
+                                                    <div>
+                                                        <x-field.label>Enabled</x-field.label>
+                                                        @if (filled($description))
+                                                            <x-field.description>{{ $description }}</x-field.description>
+                                                        @endif
+                                                    </div>
+                                                    <x-switch
+                                                        name="fields[{{ $field->value }}][enabled]"
+                                                        x-model="enabled"
+                                                        :disabled="! $field->canBeDisabled()"
+                                                    />
+                                                </x-field>
                                             </x-panel.group.row>
 
                                             <x-panel.group.row class="*:w-full">
@@ -154,13 +161,19 @@
                                                         : 'The field cannot be required';
                                                 @endphp
 
-                                                <x-switch
-                                                    label="Required"
-                                                    :$description
-                                                    name="fields[{{ $field->value }}][required]"
-                                                    x-model="required"
-                                                    :disabled="! $field->canBeRequired()"
-                                                />
+                                                <x-field data-variant="inline">
+                                                    <div>
+                                                        <x-field.label>Required</x-field.label>
+                                                        @if (filled($description))
+                                                            <x-field.description>{{ $description }}</x-field.description>
+                                                        @endif
+                                                    </div>
+                                                    <x-switch
+                                                        name="fields[{{ $field->value }}][required]"
+                                                        x-model="required"
+                                                        :disabled="! $field->canBeRequired()"
+                                                    />
+                                                </x-field>
                                             </x-panel.group.row>
                                         </x-spacing.group>
                                     </x-panel>
@@ -180,42 +193,56 @@
                         </x-fieldset.heading>
 
                         <x-fieldset.group constrained>
-                            <x-switch
-                                label="Send notification to users when published"
-                                name="options[notifiesUsers]"
-                                :checked="old('options[notifiesUsers]', $postType->options->notifiesUsers)"
-                            />
+                            <x-field data-variant="inline">
+                                <x-field.label>Send notification to users when published</x-field.label>
+                                <x-switch
+                                    name="options[notifiesUsers]"
+                                    :default-checked="old('options[notifiesUsers]', $postType->options->notifiesUsers)"
+                                />
+                            </x-field>
 
-                            <x-switch
-                                label="Include in post tracking stats"
-                                name="options[includedInPostTracking]"
-                                :checked="old('options[includedInPostTracking]', $postType->options->includedInPostTracking)"
-                            />
+                            <x-field data-variant="inline">
+                                <x-field.label>Include in post tracking stats</x-field.label>
+                                <x-switch
+                                    name="options[includedInPostTracking]"
+                                    :default-checked="old('options[includedInPostTracking]', $postType->options->includedInPostTracking)"
+                                />
+                            </x-field>
 
-                            <x-switch
-                                label="Allow multiple authors"
-                                name="options[allowsMultipleAuthors]"
-                                :checked="old('options[allowsMultipleAuthors]', $postType->options->allowsMultipleAuthors)"
-                            />
+                            <x-field data-variant="inline">
+                                <x-field.label>Allow multiple authors</x-field.label>
+                                <x-switch
+                                    name="options[allowsMultipleAuthors]"
+                                    :default-checked="old('options[allowsMultipleAuthors]', $postType->options->allowsMultipleAuthors)"
+                                />
+                            </x-field>
 
-                            <x-switch
-                                label="Allow characters as authors"
-                                name="options[allowsCharacterAuthors]"
-                                :checked="old('options[allowsCharacterAuthors]', $postType->options->allowsCharacterAuthors)"
-                            />
+                            <x-field data-variant="inline">
+                                <x-field.label>Allow characters as authors</x-field.label>
+                                <x-switch
+                                    name="options[allowsCharacterAuthors]"
+                                    :default-checked="old('options[allowsCharacterAuthors]', $postType->options->allowsCharacterAuthors)"
+                                />
+                            </x-field>
 
-                            <x-switch
-                                label="Allow users as authors"
-                                name="options[allowsUserAuthors]"
-                                :checked="old('options[allowsUserAuthors]', $postType->options->allowsUserAuthors)"
-                            />
+                            <x-field data-variant="inline">
+                                <x-field.label>Allow users as authors</x-field.label>
+                                <x-switch
+                                    name="options[allowsUserAuthors]"
+                                    :default-checked="old('options[allowsUserAuthors]', $postType->options->allowsUserAuthors)"
+                                />
+                            </x-field>
 
-                            <x-switch
-                                label="Show content in timeline view"
-                                description="Use caution when enabling this for post types that have large amounts of content as there could be a negative impact on page performance. This works best for post types with small amounts of content."
-                                name="options[showContentInTimelineView]"
-                                :checked="old('options[showContentInTimelineView]', $postType->options->showContentInTimelineView)"
-                            />
+                            <x-field data-variant="inline">
+                                <div>
+                                    <x-field.label>Show content in timeline view</x-field.label>
+                                    <x-field.description>Use caution when enabling this for post types that have large amounts of content as there could be a negative impact on page performance. This works best for post types with small amounts of content.</x-field.description>
+                                </div>
+                                <x-switch
+                                    name="options[showContentInTimelineView]"
+                                    :default-checked="old('options[showContentInTimelineView]', $postType->options->showContentInTimelineView)"
+                                />
+                            </x-field>
 
                             <x-select
                                 label="Restrict posting"

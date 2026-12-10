@@ -5,7 +5,10 @@
 >
     <x-form action="">
         <x-fieldset.group>
-            <x-textarea label="Summary" name="summary" wire:model.blur="summary" rows="15"></x-textarea>
+            <x-field name="summary">
+                <x-field.label>Summary</x-field.label>
+                <x-textarea wire:model.blur="summary" rows="15" />
+            </x-field>
         </x-fieldset.group>
     </x-form>
 

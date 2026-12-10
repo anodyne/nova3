@@ -9,45 +9,54 @@
         <x-form :action="route('admin.settings.applications.update')" method="PUT">
             <x-fieldset>
                 <x-fieldset.group constrained>
-                    <x-switch
-                        label="Applications enabled"
-                        description="Allow new players to apply to join the game"
-                        name="enabled"
-                        :checked="old('enabled', $settings->enabled)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Applications enabled</x-field.label>
+                            <x-field.description>Allow new players to apply to join the game</x-field.description>
+                        </div>
+                        <x-switch name="enabled" :default-checked="old('enabled', $settings->enabled)" />
+                    </x-field>
 
-                    <x-switch
-                        label="Always show voting results"
-                        description="Show the results of voting prior to a reviewer submitting their own vote"
-                        name="alwaysShowResults"
-                        :checked="old('alwaysShowResults', $settings->alwaysShowResults ?? false)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Always show voting results</x-field.label>
+                            <x-field.description>Show the results of voting prior to a reviewer submitting their own vote</x-field.description>
+                        </div>
+                        <x-switch
+                            name="alwaysShowResults"
+                            :default-checked="old('alwaysShowResults', $settings->alwaysShowResults ?? false)"
+                        />
+                    </x-field>
 
-                    <x-switch
-                        label="Allow vote changes"
-                        description="Allow reviewers to update their vote after submitting"
-                        name="allowVoteChanging"
-                        :checked="old('allowVoteChanging', $settings->allowVoteChanging ?? false)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Allow vote changes</x-field.label>
+                            <x-field.description>Allow reviewers to update their vote after submitting</x-field.description>
+                        </div>
+                        <x-switch
+                            name="allowVoteChanging"
+                            :default-checked="old('allowVoteChanging', $settings->allowVoteChanging ?? false)"
+                        />
+                    </x-field>
 
-                    <x-switch
-                        label="Show decision message"
-                        description="Allow all reviewers to see the final decision message sent to the applicant"
-                        name="showDecisionMessage"
-                        :checked="old('showDecisionMessage', $settings->showDecisionMessage ?? false)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Show decision message</x-field.label>
+                            <x-field.description>Allow all reviewers to see the final decision message sent to the applicant</x-field.description>
+                        </div>
+                        <x-switch
+                            name="showDecisionMessage"
+                            :default-checked="old('showDecisionMessage', $settings->showDecisionMessage ?? false)"
+                        />
+                    </x-field>
                 </x-fieldset.group>
 
                 <x-fieldset.group>
-                    <x-textarea
-                        label="Disabled message"
-                        description="This is the message users will see when applications are disabled"
-                        id="disabled_message"
-                        name="disabled_message"
-                        rows="3"
-                    >
-                        {{ $settings->disabledMessage }}
-                    </x-textarea>
+                    <x-field name="disabled_message">
+                        <x-field.label>Disabled message</x-field.label>
+                        <x-field.description>This is the message users will see when applications are disabled</x-field.description>
+                        <x-textarea id="disabled_message" rows="3">{{ $settings->disabledMessage }}</x-textarea>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

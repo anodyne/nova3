@@ -14,21 +14,25 @@
                             autocomplete="email"
                         />
 
-                        <x-input.password
-                            label="Password"
-                            name="password"
-                            placeholder="Password"
-                            required
-                            autocomplete="new-password"
-                        />
+                        <x-field error="password">
+                            <x-field.label>Password</x-field.label>
+                            <x-input.password
+                                name="password"
+                                placeholder="Password"
+                                required
+                                autocomplete="new-password"
+                            />
+                        </x-field>
 
-                        <x-input.password
-                            label="Confirm Password"
-                            name="password_confirmation"
-                            placeholder="Confirm your password"
-                            required
-                            autocomplete="off"
-                        />
+                        <x-field error="password_confirmation">
+                            <x-field.label>Confirm Password</x-field.label>
+                            <x-input.password
+                                name="password_confirmation"
+                                placeholder="Confirm your password"
+                                required
+                                autocomplete="off"
+                            />
+                        </x-field>
                     </x-fieldset.group>
                 </x-fieldset>
 

@@ -13,9 +13,9 @@
             </x-input.display>
         @else
             <x-field>
-                <x-label>Position</x-label>
+                <x-field.label>Position</x-field.label>
 
-                <x-input.group>
+                <div class="flex gap-2">
                     <x-select name="display_direction" wire:model.live="direction" class="max-w-fit">
                         <option value="before">Before</option>
                         <option value="after">After</option>
@@ -26,7 +26,7 @@
                             <option value="{{ $orderStory->id }}">{{ $orderStory->title }}</option>
                         @endforeach
                     </x-select>
-                </x-input.group>
+                </div>
             </x-field>
         @endif
     @else

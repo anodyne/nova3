@@ -18,10 +18,13 @@
                 <x-fieldset.group constrained>
                     <x-input label="Title" name="title" :value="old('title')" />
 
-                    <x-textarea label="Description" name="description">{{ old('description') }}</x-textarea>
+                    <x-field name="description">
+                        <x-field.label>Description</x-field.label>
+                        <x-textarea>{{ old('description') }}</x-textarea>
+                    </x-field>
 
                     <x-field>
-                        <x-label>Story image</x-label>
+                        <x-field.label>Story image</x-field.label>
                         <livewire:media-upload-image />
                     </x-field>
                 </x-fieldset.group>

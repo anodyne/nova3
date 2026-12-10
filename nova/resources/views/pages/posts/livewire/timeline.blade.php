@@ -9,7 +9,7 @@
             @endforeach
         </x-select>
 
-        <x-input.group>
+        <div class="flex gap-2">
             <x-select wire:model.live="sortField">
                 <option value="order_column">Sort by timeline order</option>
                 <option value="published_at">Sort by published date</option>
@@ -19,7 +19,7 @@
                 <option value="desc">Newest first</option>
                 <option value="asc">Oldest first</option>
             </x-select>
-        </x-input.group>
+        </div>
 
         @can('viewAny', $postClass)
             <x-button :href="route('admin.posts.index')" variant="filled">

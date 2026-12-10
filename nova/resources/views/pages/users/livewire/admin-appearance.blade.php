@@ -1,11 +1,9 @@
 @use('Nova\Users\Enums\Appearance')
 
-<x-radio.group variant="segmented" wire:model.live="appearance" class="@container">
+<x-segmented-control class="w-full" wire:model.live="appearance">
     @foreach (Appearance::cases() as $appearance)
-        <x-radio :value="$appearance->value" :icon="$appearance->getIcon()">
-            <x-slot name="label">
-                <div class="@max-sm:hidden">{{ $appearance->getLabel() }}</div>
-            </x-slot>
-        </x-radio>
+        <x-segmented-control.item class="flex-1" :value="$appearance->value" :icon="$appearance->getIcon()->value">
+            {{ $appearance->getLabel() }}
+        </x-segmented-control.item>
     @endforeach
-</x-radio.group>
+</x-segmented-control>

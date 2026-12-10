@@ -37,7 +37,7 @@
                     <x-input label="Key" name="key" :value="$form->key" readonly variant="filled" />
 
                     <x-field>
-                        <x-label>Type</x-label>
+                        <x-field.label>Type</x-field.label>
                         <div>
                             <x-badge :color="$form->type->getColor()" size="md">
                                 {{ $form->type->getLabel() }}
@@ -46,16 +46,17 @@
                         </div>
                     </x-field>
 
-                    <x-textarea label="Description" name="description" rows="5">
-                        {{ old('description', $form->description) }}
-                    </x-textarea>
+                    <x-field name="description">
+                        <x-field.label>Description</x-field.label>
+                        <x-textarea rows="5">
+                            {{ old('description', $form->description) }}
+                        </x-textarea>
+                    </x-field>
 
-                    <x-switch
-                        label="Active"
-                        name="status"
-                        :checked="old('status', $form->status === BasicStatus::Active)"
-                        align="left"
-                    />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status', $form->status === BasicStatus::Active)" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -69,27 +70,36 @@
                     </x-fieldset.heading>
 
                     <x-fieldset.group constrained>
-                        <x-switch
-                            label="Only authenticated users"
-                            description="Only allow users who are signed-in to submit this form"
-                            name="options[onlyAuthenticatedUsers]"
-                            :checked="old('options[onlyAuthenticatedUsers]', $form->options?->onlyAuthenticatedUsers ?? false)"
-                        />
+                        <x-field data-variant="inline">
+                            <div>
+                                <x-field.label>Only authenticated users</x-field.label>
+                                <x-field.description>Only allow users who are signed-in to submit this form</x-field.description>
+                            </div>
+                            <x-switch
+                                name="options[onlyAuthenticatedUsers]"
+                                :default-checked="old('options[onlyAuthenticatedUsers]', $form->options?->onlyAuthenticatedUsers ?? false)"
+                            />
+                        </x-field>
 
-                        <x-switch
-                            label="Collect responses"
-                            description="Store responses in the database and make them available from the form viewer"
-                            x-model="collectResponses"
-                            name="options[collectResponses]"
-                        />
+                        <x-field data-variant="inline">
+                            <div>
+                                <x-field.label>Collect responses</x-field.label>
+                                <x-field.description>Store responses in the database and make them available from the form viewer</x-field.description>
+                            </div>
+                            <x-switch x-model="collectResponses" name="options[collectResponses]" />
+                        </x-field>
 
                         <div class="space-y-8" x-show="collectResponses" x-collapse x-cloak>
-                            <x-switch
-                                label="Only allow 1 submission"
-                                description="Only allow a user to submit the form once"
-                                name="options[singleSubmission]"
-                                :checked="old('options[singleSubmission]', $form->options?->singleSubmission ?? false)"
-                            />
+                            <x-field data-variant="inline">
+                                <div>
+                                    <x-field.label>Only allow 1 submission</x-field.label>
+                                    <x-field.description>Only allow a user to submit the form once</x-field.description>
+                                </div>
+                                <x-switch
+                                    name="options[singleSubmission]"
+                                    :default-checked="old('options[singleSubmission]', $form->options?->singleSubmission ?? false)"
+                                />
+                            </x-field>
 
                             <x-select
                                 label="Submission title field"
@@ -108,12 +118,13 @@
                             </x-select>
                         </div>
 
-                        <x-switch
-                            label="Email responses"
-                            description="Email responses directly to specific individuals"
-                            x-model="emailResponses"
-                            name="options[emailResponses]"
-                        />
+                        <x-field data-variant="inline">
+                            <div>
+                                <x-field.label>Email responses</x-field.label>
+                                <x-field.description>Email responses directly to specific individuals</x-field.description>
+                            </div>
+                            <x-switch x-model="emailResponses" name="options[emailResponses]" />
+                        </x-field>
 
                         <div class="space-y-8" x-show="emailResponses" x-collapse x-cloak>
                             <x-input

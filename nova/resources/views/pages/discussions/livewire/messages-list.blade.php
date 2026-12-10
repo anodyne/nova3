@@ -18,17 +18,17 @@
             </x-slot>
         </x-page-heading>
 
-        <div class="mb-6 space-y-4">
-            <x-radio.group class="w-full" wire:model.live="filter" variant="segmented">
-                <x-radio value="all" label="All"/>
-                <x-radio value="unread" label="Unread"/>
-            </x-radio.group>
-
+        <div class="flex items-center gap-4 mb-6">
             <x-input wire:model.live.debounce="search" placeholder="Find messages..." variant="filled" clearable>
                 <x-slot name="iconLeading">
                     <x-icon :name="Tabler::Search" size="sm"/>
                 </x-slot>
             </x-input>
+
+            <x-segmented-control wire:model.live="filter">
+                <x-segmented-control.item value="all">All</x-segmented-control.item>
+                <x-segmented-control.item value="unread">Unread</x-segmented-control.item>
+            </x-segmented-control>
         </div>
 
         <ul

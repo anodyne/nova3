@@ -116,17 +116,17 @@
                                                 <x-dropdown.group>
                                                     <x-dropdown.item
                                                         type="button"
-                                                        :icon="Tabler::Trash"
                                                         wire:click="removeCharacterAuthor({{ $characterAuthor->id }})"
                                                         variant="danger"
                                                     >
+                                                        <x-dropdown.icon :icon="Tabler::Trash" />
                                                         Remove
                                                     </x-dropdown.item>
                                                     <x-dropdown.item
                                                         type="button"
-                                                        :icon="Tabler::Ban"
                                                         x-on:click.prevent="$dispatch('dropdown-close')"
                                                     >
+                                                        <x-dropdown.icon :icon="Tabler::Ban" />
                                                         Cancel
                                                     </x-dropdown.item>
                                                 </x-dropdown.group>
@@ -173,17 +173,17 @@
                                                 <x-dropdown.group>
                                                     <x-dropdown.item
                                                         type="button"
-                                                        :icon="Tabler::Trash"
                                                         wire:click="removeUserAuthor({{ $userAuthor->id }})"
                                                         variant="danger"
                                                     >
+                                                        <x-dropdown.icon :icon="Tabler::Trash" />
                                                         Remove
                                                     </x-dropdown.item>
                                                     <x-dropdown.item
                                                         type="button"
-                                                        :icon="Tabler::Ban"
                                                         x-on:click.prevent="$dispatch('dropdown-close')"
                                                     >
+                                                        <x-dropdown.icon :icon="Tabler::Ban" />
                                                         Cancel
                                                     </x-dropdown.item>
                                                 </x-dropdown.group>

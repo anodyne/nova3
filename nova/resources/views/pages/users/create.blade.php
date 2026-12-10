@@ -70,7 +70,7 @@
                             <x-input.email label="Email address" name="email" :value="old('email')" />
 
                             <x-field>
-                                <x-label>Password</x-label>
+                                <x-field.label>Password</x-field.label>
                                 <x-text>
                                     After the account is created, a password will be generated and emailed to the user
                                 </x-text>
@@ -101,7 +101,7 @@
                             </div>
 
                             <x-field>
-                                <x-label>User photo</x-label>
+                                <x-field.label>User photo</x-field.label>
                                 <livewire:media-upload-avatar />
                             </x-field>
                         </x-fieldset.group>
@@ -110,11 +110,11 @@
                     <x-fieldset>
                         <x-fieldset.group constrained>
                             <x-field>
-                                <x-label>Role(s) assigned to this user</x-label>
-                                <x-description>
+                                <x-field.label>Role(s) assigned to this user</x-field.label>
+                                <x-field.description>
                                     Roles control what users can do inside of Nova. You can assign as many roles as
                                     needed to users.
-                                </x-description>
+                                </x-field.description>
 
                                 <livewire:users-manage-roles />
                             </x-field>

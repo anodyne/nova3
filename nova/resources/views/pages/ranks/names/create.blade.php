@@ -18,7 +18,10 @@
                 <x-fieldset.group constrained>
                     <x-input label="Name" name="name" :value="old('name')" />
 
-                    <x-switch label="Active" name="status" :checked="old('status')" align="left" />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

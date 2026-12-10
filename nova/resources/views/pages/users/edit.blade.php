@@ -68,7 +68,7 @@
                             <x-input.email label="Email address" name="email" :value="old('email', $user->email)" />
 
                             <x-field>
-                                <x-label>Password</x-label>
+                                <x-field.label>Password</x-field.label>
                                 <x-text>
                                     Only users can update their current password. If a user is unable to sign in, they
                                     can use the reset password page or an admin can force a password reset.
@@ -100,7 +100,7 @@
                             </div>
 
                             <x-field>
-                                <x-label>User photo</x-label>
+                                <x-field.label>User photo</x-field.label>
                                 <livewire:media-upload-avatar :model="$user" />
                             </x-field>
                         </x-fieldset.group>
@@ -109,11 +109,11 @@
                     <x-fieldset>
                         <x-fieldset.group constrained>
                             <x-field>
-                                <x-label>Role(s) assigned to this user</x-label>
-                                <x-description>
+                                <x-field.label>Role(s) assigned to this user</x-field.label>
+                                <x-field.description>
                                     Roles control what users can do inside of Nova. You can assign as many roles as
                                     needed to users.
-                                </x-description>
+                                </x-field.description>
 
                                 <livewire:users-manage-roles :$user />
                             </x-field>
@@ -147,9 +147,9 @@
                                     <div class="ml-8 flex shrink-0 justify-end">
                                         <x-switch
                                             name="moderations[announcements]"
-                                            :value="old('moderations[announcements]', $user->moderations?->announcements ?? false)"
+                                            :default-checked="old('moderations[announcements]', $user->moderations?->announcements ?? false)"
                                             id="moderations_announcements"
-                                        ></x-switch>
+                                        />
                                     </div>
                                 </x-spacing>
 
@@ -164,9 +164,9 @@
                                     <div class="ml-8 flex shrink-0 justify-end">
                                         <x-switch
                                             name="moderations[posts]"
-                                            :value="old('moderations[posts]', $user->moderations?->posts ?? false)"
+                                            :default-checked="old('moderations[posts]', $user->moderations?->posts ?? false)"
                                             id="moderations_posts"
-                                        ></x-switch>
+                                        />
                                     </div>
                                 </x-spacing>
                             </x-panel>

@@ -34,20 +34,21 @@
                         @endforeach
                     </x-select>
 
-                    <x-textarea label="Description" name="description" rows="5">
-                        {{ old('description') }}
-                    </x-textarea>
+                    <x-field name="description">
+                        <x-field.label>Description</x-field.label>
+                        <x-textarea rows="5">{{ old('description') }}</x-textarea>
+                    </x-field>
 
-                    <x-switch label="Active" name="status" :checked="old('status')" align="left" />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
 
-                    <x-textarea
-                        label="Tags"
-                        description="A comma-separated list of tags that can be used for organizing your manifest(s)"
-                        name="tags"
-                        rows="2"
-                    >
-                        {{ old('tags') }}
-                    </x-textarea>
+                    <x-field name="tags">
+                        <x-field.label>Tags</x-field.label>
+                        <x-field.description>A comma-separated list of tags that can be used for organizing your manifest(s)</x-field.description>
+                        <x-textarea rows="2">{{ old('tags') }}</x-textarea>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -74,7 +75,10 @@
 
                 <x-fieldset.group constrained>
                     <div class="w-full sm:w-1/2">
-                        <x-input.number label="Available Slots" name="available" :value="old('available', 0)" />
+                        <x-field name="available">
+                            <x-field.label>Available Slots</x-field.label>
+                            <x-input.number name="available" min="0" :default-value="old('available', 0)" />
+                        </x-field>
                     </div>
                 </x-fieldset.group>
             </x-fieldset>

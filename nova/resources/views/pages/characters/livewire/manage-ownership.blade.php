@@ -36,16 +36,20 @@
 
         <x-panel.group.row class="items-start">
             <div class="flex-1 space-y-8">
-                <x-input.field variant="inline">
-                    <x-label>Link this character to me</x-label>
+                <x-field data-variant="inline">
+                    <div>
+                        <x-field.label>Link this character to me</x-field.label>
 
-                    @cannot('selfAssign', Character::class)
-                        <x-description.warning>
-                            Contact the game master(s) to have this character assigned to your account
-                        </x-description.warning>
-                    @else
-                        <x-description>This character will automatically be linked to your account</x-description>
-                    @endcannot
+                        @cannot('selfAssign', Character::class)
+                            <x-field.description data-variant="warning">
+                                Contact the game master(s) to have this character assigned to your account
+                            </x-field.description>
+                        @else
+                            <x-field.description>
+                                This character will automatically be linked to your account
+                            </x-field.description>
+                        @endcannot
+                    </div>
 
                     <x-switch
                         name="link_to_user"
@@ -53,16 +57,18 @@
                         wire:model.live="linkToUser"
                         :disabled="$linkToUserDisabled"
                     />
-                </x-input.field>
+                </x-field>
 
-                <x-input.field variant="inline">
-                    <x-label>Set as my primary character</x-label>
+                <x-field data-variant="inline">
+                    <div>
+                        <x-field.label>Set as my primary character</x-field.label>
 
-                    @cannot('assignAsPrimary', Character::class)
-                        <x-description.warning>
-                            Contact the game master(s) to set this character as your primary character
-                        </x-description.warning>
-                    @endcannot
+                        @cannot('assignAsPrimary', Character::class)
+                            <x-field.description data-variant="warning">
+                                Contact the game master(s) to set this character as your primary character
+                            </x-field.description>
+                        @endcannot
+                    </div>
 
                     <x-switch
                         name="assign_as_primary"
@@ -70,7 +76,7 @@
                         wire:model.live="assignAsPrimary"
                         :disabled="auth()->user()->cannot(['createSecondary', 'createPrimary'], Character::class)"
                     />
-                </x-input.field>
+                </x-field>
             </div>
         </x-panel.group.row>
     </x-spacing.group>

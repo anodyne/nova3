@@ -48,9 +48,10 @@
                     </x-input.display>
 
                     @if (filled($addon->credits))
-                        <x-input.field label="Credits">
+                        <x-field>
+                            <x-field.label>Credits</x-field.label>
                             <x-text>{{ $addon->credits }}</x-text>
-                        </x-input.field>
+                        </x-field>
                     @endif
                 </x-fieldset.group>
             </x-fieldset>

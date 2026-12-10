@@ -4,7 +4,7 @@
             <x-fieldset.group>
                 @if (! $isReplying)
                     <x-field>
-                        <x-label>To</x-label>
+                        <x-field.label>To</x-field.label>
 
                         <x-select name="to" wire:model.live="recipients" variant="listbox" multiple>
                             @foreach ($users as $user)
@@ -15,21 +15,19 @@
                 @endif
 
                 <x-field>
-                    <x-label>Subject</x-label>
+                    <x-field.label>Subject</x-field.label>
 
                     @if ($isReplying)
                         <x-text>{{ $subject }}</x-text>
                     @else
-                        <x-input name="subject" wire:model.live.debounce.500ms="subject" />
+                        <x-field.input name="subject" wire:model.live.debounce.500ms="subject" />
                     @endif
                 </x-field>
 
-                <x-textarea
-                    label="Message"
-                    name="message"
-                    rows="7"
-                    wire:model.live.debounce.500ms="content"
-                ></x-textarea>
+                <x-field name="message" error="content">
+                    <x-field.label>Message</x-field.label>
+                    <x-textarea rows="7" wire:model.live.debounce.500ms="content" />
+                </x-field>
             </x-fieldset.group>
         </x-fieldset>
     </x-form>

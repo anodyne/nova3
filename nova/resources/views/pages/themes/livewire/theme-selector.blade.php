@@ -1,5 +1,5 @@
 <x-field>
-    <x-label>Public site theme</x-label>
+    <x-field.label>Public site theme</x-field.label>
 
     <div class="flex items-center gap-2" data-slot="control">
         <x-select name="theme" wire:model.live="selected">

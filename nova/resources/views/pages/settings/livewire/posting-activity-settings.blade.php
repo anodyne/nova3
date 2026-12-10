@@ -8,16 +8,16 @@
         </x-fieldset.heading>
 
         <x-fieldset.group constrained>
-            <x-field>
-                <x-label>Posting requirements</x-label>
+            <x-field error="form.requirement">
+                <x-field.label>Posting requirements</x-field.label>
 
-                <x-description>
+                <x-field.description>
                     Players will be expected to meet these posting requirements at the activity timeframe specified
                     below
-                </x-description>
+                </x-field.description>
 
                 <div class="grid grid-cols-2 gap-4">
-                    <x-input.number wire:model.numeric="form.requirement" />
+                    <x-input.number min="0" aria-label="Number of posts" wire:model.numeric="form.requirement" />
 
                     <x-select wire:model="form.target">
                         @foreach (PostingTarget::cases() as $target)
@@ -44,9 +44,10 @@
             </x-radio.group>
 
             @if ($form->timeframe === PostingTimeframe::Rolling)
-                <div class="w-full sm:w-1/2">
-                    <x-input.number label="Number of days" wire:model.numeric="form.rollingDays" />
-                </div>
+                <x-field error="form.rollingDays" class="w-full sm:w-1/2">
+                    <x-field.label>Number of days</x-field.label>
+                    <x-input.number min="0" wire:model.numeric="form.rollingDays" />
+                </x-field>
             @endif
         </x-fieldset.group>
     </x-fieldset>

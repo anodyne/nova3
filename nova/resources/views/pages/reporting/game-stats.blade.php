@@ -5,10 +5,12 @@
 
     <!-- xs to lg -->
     <div class="mx-auto mt-12 max-w-md space-y-8 sm:mt-16 lg:hidden">
-        <x-accordion transition>
+        <x-accordion multiple>
             @foreach ($timeframes as $key => $timeframeLabel)
-                <x-accordion.item :heading="$timeframeLabel">
-                    <x-accordion.content>
+                <x-accordion.item :value="$key">
+                    <x-accordion.trigger>{{ $timeframeLabel }}</x-accordion.trigger>
+
+                    <x-accordion.panel>
                         <ul role="list" class="space-y-4 text-sm/6 text-gray-900 dark:text-white">
                             @foreach ($stats as $category)
                                 <li>
@@ -57,7 +59,7 @@
                                 </li>
                             @endforeach
                         </ul>
-                    </x-accordion.content>
+                    </x-accordion.panel>
                 </x-accordion.item>
             @endforeach
         </x-accordion>

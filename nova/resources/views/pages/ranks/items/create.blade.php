@@ -24,20 +24,23 @@
         <x-form :action="route('admin.ranks.items.store')">
             <x-fieldset>
                 <x-fieldset.group constrained>
-                    <x-input.field>
-                        <x-label>Rank group</x-label>
+                    <x-field error="group_id">
+                        <x-field.label>Rank group</x-field.label>
                         <livewire:rank-groups-dropdown :group="old('group_id')" />
-                    </x-input.field>
+                    </x-field>
 
-                    <x-input.field>
-                        <x-label>Rank name</x-label>
+                    <x-field error="name_id">
+                        <x-field.label>Rank name</x-field.label>
                         <livewire:rank-names-dropdown :name="old('name_id')" />
-                    </x-input.field>
+                    </x-field>
 
-                    <x-switch label="Active" name="status" :checked="old('status')" align="left" />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
 
-                    <x-input.field>
-                        <x-label>Rank preview</x-label>
+                    <x-field>
+                        <x-field.label>Rank preview</x-field.label>
 
                         <x-text x-show="overlay === '' && base === ''" class="h-10">
                             Make a selection below to see a live preview of your rank item
@@ -56,7 +59,7 @@
                                 x-bind:style="`background-image:url(/ranks/overlay/${overlay})`"
                             ></div>
                         </div>
-                    </x-input.field>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

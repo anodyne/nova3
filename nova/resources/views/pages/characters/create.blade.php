@@ -46,17 +46,20 @@
                     <x-tab.panel name="info" class="space-y-12">
                         <x-fieldset>
                             <x-fieldset.group constrained>
-                                <x-input label="Name" name="name" :value="old('name')" />
+                                <x-field>
+                                    <x-field.label>Name</x-field.label>
+                                    <x-input name="name" :value="old('name')" />
+                                </x-field>
 
-                                <x-input.field>
-                                    <x-label>Rank</x-label>
+                                <x-field>
+                                    <x-field.label>Rank</x-field.label>
                                     <livewire:rank-items-dropdown :rank="old('rank_id')" />
-                                </x-input.field>
+                                </x-field>
 
-                                <x-input.field>
-                                    <x-label>Character photo</x-label>
+                                <x-field>
+                                    <x-field.label>Character photo</x-field.label>
                                     <livewire:media-upload-avatar />
-                                </x-input.field>
+                                </x-field>
                             </x-fieldset.group>
                         </x-fieldset>
 

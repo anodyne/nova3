@@ -4,7 +4,7 @@
     @if ($stories->count() > 0)
         <x-spacing>
             <div class="flex items-center gap-8">
-                <x-input.group class="max-w-fit">
+                <div class="flex max-w-fit gap-2">
                     <x-select wire:model.live="sortField" class="max-w-fit">
                         <option value="order_column">Sort by timeline order</option>
                         <option value="started_at">Sort by start date</option>
@@ -15,7 +15,7 @@
                         <option value="desc">Newest first</option>
                         <option value="asc">Oldest first</option>
                     </x-select>
-                </x-input.group>
+                </div>
 
                 @can('viewAny', Story::class)
                     <x-button :href="route('admin.stories.index')">

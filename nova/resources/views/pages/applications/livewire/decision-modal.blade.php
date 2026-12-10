@@ -53,10 +53,10 @@
 
                 @if ($form->result === ApplicationResult::Accept)
                     <x-field>
-                        <x-label>Position(s)</x-label>
-                        <x-description>
+                        <x-field.label>Position(s)</x-field.label>
+                        <x-field.description>
                             Verify the position(s) this character will be assigned upon activation
-                        </x-description>
+                        </x-field.description>
                         <div>
                             <livewire:characters-manage-positions
                                 :character="$application->character"
@@ -66,8 +66,8 @@
                     </x-field>
 
                     <x-field>
-                        <x-label>Rank</x-label>
-                        <x-description>Verify the rank the character will be assigned upon activation</x-description>
+                        <x-field.label>Rank</x-field.label>
+                        <x-field.description>Verify the rank the character will be assigned upon activation</x-field.description>
                         <div>
                             <livewire:rank-items-dropdown
                                 :rank="old('rank_id', $application->character->rank_id)"
@@ -77,12 +77,11 @@
                     </x-field>
                 @endif
 
-                <x-textarea
-                    label="Message"
-                    description="This is the message that will be emailed to the applicant notifying them of your decision."
-                    rows="5"
-                    wire:model.blur="form.message"
-                />
+                <x-field name="form.message">
+                    <x-field.label>Message</x-field.label>
+                    <x-field.description>This is the message that will be emailed to the applicant notifying them of your decision.</x-field.description>
+                    <x-textarea rows="5" wire:model.blur="form.message" />
+                </x-field>
             </x-fieldset.group>
         </x-fieldset>
     </x-form>

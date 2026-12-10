@@ -113,11 +113,7 @@
                 @endif
 
                 <div class="z-10 flex items-center gap-4">
-                    <x-avatar.group class="group-hover:**:ring-gray-50 dark:group-hover:**:ring-gray-900">
-                        @foreach ($post->authors_avatars as $src)
-                            <x-avatar :$src size="md"/>
-                        @endforeach
-                    </x-avatar.group>
+                    <x-avatar.group :avatars="$post->authors_avatars" size="md" max="4" />
 
                     <x-text class="truncate">{{ $post->authors_string }}</x-text>
                 </div>

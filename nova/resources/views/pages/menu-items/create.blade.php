@@ -52,8 +52,8 @@
                     </x-select>
 
                     <x-field x-show="linkType === 'url'" x-cloak>
-                        <x-label>URL</x-label>
-                        <x-input name="url" :value="old('url')"/>
+                        <x-field.label>URL</x-field.label>
+                        <x-field.input name="url" :value="old('url')"/>
                     </x-field>
 
                     <x-select label="Open in" name="target">
@@ -63,7 +63,7 @@
                     </x-select>
 
                     <x-field>
-                        <x-label>Icon</x-label>
+                        <x-field.label>Icon</x-field.label>
                         <livewire:icon-picker :selected="old('icon')"/>
                     </x-field>
 
@@ -78,12 +78,10 @@
                         @endforeach
                     </x-select>
 
-                    <x-switch
-                        label="Active"
-                        name="status"
-                        :checked="old('status')"
-                        align="left"
-                    />
+                    <x-field data-variant="inline">
+                        <x-switch name="status" :default-checked="old('status')" />
+                        <x-field.label>Active</x-field.label>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

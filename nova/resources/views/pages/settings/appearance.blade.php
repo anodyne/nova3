@@ -32,7 +32,7 @@
 
                 <x-fieldset.group constrained>
                     <x-field>
-                        <x-label>Full logo</x-label>
+                        <x-field.label>Full logo</x-field.label>
 
                         <livewire:media-upload-image
                             :model="settings()"
@@ -43,7 +43,7 @@
                     </x-field>
 
                     <x-field>
-                        <x-label>Sidebar logo (light mode)</x-label>
+                        <x-field.label>Sidebar logo (light mode)</x-field.label>
                         <livewire:media-upload-image
                             :model="settings()"
                             media-collection-name="logo-sidebar-light"
@@ -53,11 +53,11 @@
                     </x-field>
 
                     <x-field>
-                        <x-label>Sidebar logo (dark mode)</x-label>
-                        <x-description>
+                        <x-field.label>Sidebar logo (dark mode)</x-field.label>
+                        <x-field.description>
                             If you want to use the same logo for light and dark mode, you can skip uploading a dark mode
                             logo and just add a light mode logo.
-                        </x-description>
+                        </x-field.description>
 
                         <livewire:media-upload-image
                             :model="settings()"
@@ -80,7 +80,7 @@
 
                 <x-fieldset.group constrained>
                     <x-field>
-                        <x-label>Theme</x-label>
+                        <x-field.label>Theme</x-field.label>
 
                         <div class="flex items-center gap-3" data-slot="control">
                             <div class="flex gap-3 *:size-8 *:rounded-full">
@@ -115,25 +115,25 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-input.field>
-                        <x-label>Admin headers font</x-label>
+                    <x-field>
+                        <x-field.label>Admin headers font</x-field.label>
                         <livewire:settings-font-selector
                             section="admin"
                             type="header"
                             :family="$settings->adminFonts->headerFamily"
                             :provider="$settings->adminFonts->headerProvider"
                         />
-                    </x-input.field>
+                    </x-field>
 
-                    <x-input.field>
-                        <x-label>Admin body font</x-label>
+                    <x-field>
+                        <x-field.label>Admin body font</x-field.label>
                         <livewire:settings-font-selector
                             section="admin"
                             type="body"
                             :family="$settings->adminFonts->bodyFamily"
                             :provider="$settings->adminFonts->bodyProvider"
                         />
-                    </x-input.field>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

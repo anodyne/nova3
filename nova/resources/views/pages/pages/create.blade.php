@@ -55,12 +55,12 @@
                     <x-input label="Name" name="name" :value="old('name')"/>
 
                     <x-field>
-                        <x-label>URI</x-label>
+                        <x-field.label>URI</x-field.label>
 
                         <x-input.group>
-                            <x-input.group.prefix>
+                            <span>
                                 {{ str(url('/'))->replace('https://', '')->replace('http://', '')->append('/') }}
-                            </x-input.group.prefix>
+                            </span>
                             <x-input name="uri" :value="old('uri')"/>
                         </x-input.group>
                     </x-field>
@@ -125,9 +125,10 @@
 
                     <x-input label="Sub-heading" name="subheading" :value="old('subheading')"/>
 
-                    <x-textarea label="Intro" name="intro" rows="5">
-                        {{ old('intro') }}
-                    </x-textarea>
+                    <x-field name="intro">
+                        <x-field.label>Intro</x-field.label>
+                        <x-textarea rows="5">{{ old('intro') }}</x-textarea>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -147,26 +148,20 @@
                         :value="old('seo_title')"
                     />
 
-                    <x-textarea
-                        label="Description"
-                        description="Search engines will read your description and display it in the search results. For best results, keep your description between 155 and 160 characters."
-                        name="seo_description"
-                        rows="3"
-                    >
-                        {{ old('seo_description') }}
-                    </x-textarea>
+                    <x-field name="seo_description">
+                        <x-field.label>Description</x-field.label>
+                        <x-field.description>Search engines will read your description and display it in the search results. For best results, keep your description between 155 and 160 characters.</x-field.description>
+                        <x-textarea rows="3">{{ old('seo_description') }}</x-textarea>
+                    </x-field>
 
-                    <x-textarea
-                        label="Keywords"
-                        description="Keywords are the ideas and topics that define what your content is about. In terms of SEO, they’re the words and phrases that searchers enter into search engines to discover content."
-                        name="seo_keywords"
-                        rows="3"
-                    >
-                        {{ old('seo_keywords') }}
-                    </x-textarea>
+                    <x-field name="seo_keywords">
+                        <x-field.label>Keywords</x-field.label>
+                        <x-field.description>Keywords are the ideas and topics that define what your content is about. In terms of SEO, they’re the words and phrases that searchers enter into search engines to discover content.</x-field.description>
+                        <x-textarea rows="3">{{ old('seo_keywords') }}</x-textarea>
+                    </x-field>
 
                     <x-field>
-                        <x-label>Image</x-label>
+                        <x-field.label>Image</x-field.label>
                         <livewire:media-upload-image media-collection-name="seo-image"/>
                     </x-field>
                 </x-fieldset.group>

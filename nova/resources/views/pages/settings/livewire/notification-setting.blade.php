@@ -70,7 +70,7 @@
                     @endif
                 </div>
                 <div class="mt-5 sm:mt-0 sm:ml-6 sm:flex sm:flex-shrink-0 sm:items-center">
-                    <x-switch name="default" id="default1" :value="old('default')"></x-switch>
+                    <x-switch name="default" id="default1" :default-checked="old('default')" />
                 </div>
             </div>
         </x-spacing>
@@ -94,7 +94,7 @@
                     @endif
                 </div>
                 <div class="mt-5 sm:mt-0 sm:ml-6 sm:flex sm:flex-shrink-0 sm:items-center">
-                    <x-switch name="default" id="default2" :value="old('default')"></x-switch>
+                    <x-switch name="default" id="default2" :default-checked="old('default')" />
                 </div>
             </div>
         </x-spacing>
@@ -110,7 +110,7 @@
                         </p>
                     </div>
                     <div class="mt-5 sm:mt-0 sm:ml-6 sm:flex sm:flex-shrink-0 sm:items-center">
-                        <x-switch name="default" id="default3" :value="old('default')"></x-switch>
+                        <x-switch name="default" id="default3" :default-checked="old('default')" />
                     </div>
                 </div>
             </x-spacing>

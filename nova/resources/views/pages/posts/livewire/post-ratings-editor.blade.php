@@ -6,17 +6,17 @@
     <x-form action="">
         <x-fieldset.group>
             <x-field>
-                <x-label>Language</x-label>
+                <x-field.label>Language</x-field.label>
                 <livewire:rating area="language" wire:model.live="language" />
             </x-field>
 
             <x-field>
-                <x-label>Sex</x-label>
+                <x-field.label>Sex</x-field.label>
                 <livewire:rating area="sex" wire:model.live="sex" />
             </x-field>
 
             <x-field>
-                <x-label>Violence</x-label>
+                <x-field.label>Violence</x-field.label>
                 <livewire:rating area="violence" wire:model.live="violence" />
             </x-field>
         </x-fieldset.group>

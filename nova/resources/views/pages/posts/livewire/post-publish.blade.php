@@ -92,7 +92,7 @@
                                 </x-text>
 
                                 <x-field>
-                                    <x-label>Move this post</x-label>
+                                    <x-field.label>Move this post</x-field.label>
 
                                     <x-radio.group wire:model.live="direction" variant="segmented">
                                         <x-radio :value="PositionDirection::Before->value" label="Before this post"/>
@@ -196,17 +196,17 @@
                                                     <x-dropdown.group>
                                                         <x-dropdown.item
                                                             type="button"
-                                                            :icon="Tabler::Trash"
                                                             wire:click="removeParticipant({{ $participatingUser }})"
                                                             variant="danger"
                                                         >
+                                                            <x-dropdown.icon :icon="Tabler::Trash" />
                                                             Remove
                                                         </x-dropdown.item>
                                                         <x-dropdown.item
                                                             type="button"
-                                                            :icon="Tabler::Ban"
                                                             x-on:click.prevent="$dispatch('dropdown-close')"
                                                         >
+                                                            <x-dropdown.icon :icon="Tabler::Ban" />
                                                             Cancel
                                                         </x-dropdown.item>
                                                     </x-dropdown.group>
@@ -241,17 +241,17 @@
                                         <x-dropdown.group>
                                             <x-dropdown.item
                                                 type="button"
-                                                :icon="Tabler::CircleMinus"
                                                 wire:click="removeAllNonParticipants"
                                                 variant="danger"
                                             >
+                                                <x-dropdown.icon :icon="Tabler::CircleMinus" />
                                                 Remove all
                                             </x-dropdown.item>
                                             <x-dropdown.item
                                                 type="button"
-                                                :icon="Tabler::Ban"
                                                 x-on:click.prevent="$dispatch('dropdown-close')"
                                             >
+                                                <x-dropdown.icon :icon="Tabler::Ban" />
                                                 Cancel
                                             </x-dropdown.item>
                                         </x-dropdown.group>

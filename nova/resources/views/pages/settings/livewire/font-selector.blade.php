@@ -54,9 +54,9 @@
 
                     <x-fieldset.group>
                         <x-field>
-                            <x-label>Font family</x-label>
-                            <x-description>Enter the name of the font from Bunny Fonts</x-description>
-                            <x-input name="button_font_bunny" wire:model.live.debounce="family"/>
+                            <x-field.label>Font family</x-field.label>
+                            <x-field.description>Enter the name of the font from Bunny Fonts</x-field.description>
+                            <x-field.input name="button_font_bunny" wire:model.live.debounce="family"/>
                         </x-field>
                     </x-fieldset.group>
                 </x-fieldset>
@@ -77,9 +77,9 @@
 
                     <x-fieldset.group>
                         <x-field>
-                            <x-label>Font family</x-label>
-                            <x-description>Enter the name of the font from Google Fonts</x-description>
-                            <x-input name="button_font_google" wire:model.live.debounce="family"/>
+                            <x-field.label>Font family</x-field.label>
+                            <x-field.description>Enter the name of the font from Google Fonts</x-field.description>
+                            <x-field.input name="button_font_google" wire:model.live.debounce="family"/>
                         </x-field>
                     </x-fieldset.group>
                 </x-fieldset>

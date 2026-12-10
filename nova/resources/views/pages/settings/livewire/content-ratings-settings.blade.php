@@ -12,7 +12,7 @@
 
         <x-fieldset.group constrained>
             <x-field>
-                <x-label>Rating</x-label>
+                <x-field.label>Rating</x-field.label>
                 <livewire:rating :area="$category" wire:model.live="form.rating" />
             </x-field>
         </x-fieldset.group>
@@ -28,7 +28,7 @@
 
         <x-fieldset.group constrained>
             <x-field>
-                <x-label>Warn readers when the post rating is at or above</x-label>
+                <x-field.label>Warn readers when the post rating is at or above</x-field.label>
 
                 @if (filled($form->warningThreshold) && $form->warningThreshold->value < $form->rating->value)
                     <x-callout.warning data-flux-description>
@@ -58,13 +58,25 @@
         </x-fieldset.heading>
 
         <x-fieldset.group constrained>
-            <x-textarea label="Level 0" wire:model.blur="form.description0" rows="auto"></x-textarea>
+            <x-field name="form.description0">
+                <x-field.label>Level 0</x-field.label>
+                <x-textarea wire:model.blur="form.description0" auto-resize />
+            </x-field>
 
-            <x-textarea label="Level 1" wire:model.blur="form.description1" rows="auto"></x-textarea>
+            <x-field name="form.description1">
+                <x-field.label>Level 1</x-field.label>
+                <x-textarea wire:model.blur="form.description1" auto-resize />
+            </x-field>
 
-            <x-textarea label="Level 2" wire:model.blur="form.description2" rows="auto"></x-textarea>
+            <x-field name="form.description2">
+                <x-field.label>Level 2</x-field.label>
+                <x-textarea wire:model.blur="form.description2" auto-resize />
+            </x-field>
 
-            <x-textarea label="Level 3" wire:model.blur="form.description3" rows="auto"></x-textarea>
+            <x-field name="form.description3">
+                <x-field.label>Level 3</x-field.label>
+                <x-textarea wire:model.blur="form.description3" auto-resize />
+            </x-field>
         </x-fieldset.group>
     </x-fieldset>
 

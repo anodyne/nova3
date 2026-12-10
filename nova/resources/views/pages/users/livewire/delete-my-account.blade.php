@@ -112,10 +112,12 @@
                 </x-dropdown.text>
             </x-dropdown.group>
             <x-dropdown.group>
-                <x-dropdown.item type="button" :icon="Tabler::Trash" wire:click="delete" variant="danger">
+                <x-dropdown.item type="button" wire:click="delete" variant="danger">
+                    <x-dropdown.icon :icon="Tabler::Trash" />
                     Delete
                 </x-dropdown.item>
-                <x-dropdown.item type="button" :icon="Tabler::Ban" x-on:click.prevent="$dispatch('dropdown-close')">
+                <x-dropdown.item type="button" x-on:click.prevent="$dispatch('dropdown-close')">
+                    <x-dropdown.icon :icon="Tabler::Ban" />
                     Cancel
                 </x-dropdown.item>
             </x-dropdown.group>

@@ -10,49 +10,46 @@
                 <section aria-labelledby="profile-overview-title">
                     <h2 class="sr-only" id="profile-overview-title">Profile Overview</h2>
 
-                    <x-panel variant="well">
-                        <x-panel>
-                            <x-spacing size="md">
-                                <div class="flex flex-col items-center gap-8 md:flex-row md:justify-between">
-                                    <div class="flex items-center gap-4">
-                                        <div class="shrink-0">
-                                            <x-avatar size="xl" :src="auth()->user()->avatar_url" />
-                                        </div>
-                                        <div>
-                                            <div class="text-sm text-gray-500">Welcome back,</div>
-                                            <x-h1>
-                                                {{ auth()->user()->name }}
-                                            </x-h1>
-                                        </div>
+                    <x-frame>
+                        <x-frame.panel>
+                            <div class="flex flex-col items-center gap-8 md:flex-row md:justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="shrink-0">
+                                        <x-avatar size="xl" :src="auth()->user()->avatar_url" />
                                     </div>
+                                    <div>
+                                        <div class="text-sm text-gray-500">Welcome back,</div>
+                                        <x-h1>
+                                            {{ auth()->user()->name }}
+                                        </x-h1>
+                                    </div>
+                                </div>
 
-                                    <div class="mt-5 md:mt-0">
-                                        <div
-                                            @class([
-                                                'flex items-center gap-x-2 rounded-full bg-gradient-to-b from-white py-1 pr-1 pl-3.5 shadow ring-1 ring-inset dark:from-gray-950',
-                                                'to-success-50 dark:to-success-950 text-success-600 dark:text-success-400 shadow-success-600/10 ring-success-600/20 dark:ring-success-900' => $activityPercentage >= 100,
-                                                'to-warning-50 dark:to-warning-950 text-warning-600 dark:text-warning-400 shadow-warning-600/10 ring-warning-600/20 dark:ring-warning-900' => $activityPercentage > 25 && $activityPercentage < 100,
-                                                'to-danger-50 dark:to-danger-950 text-danger-600 dark:text-danger-400 shadow-danger-600/10 ring-danger-600/20 dark:ring-danger-900' => $activityPercentage <= 25,
-                                            ])
-                                        >
-                                            <div class="flex items-center gap-x-4 text-sm/6 font-medium">
-                                                {{ $activityStatement }}
-                                            </div>
+                                <div class="mt-5 md:mt-0">
+                                    <div
+                                        @class([
+                                            'flex items-center gap-x-2 rounded-full bg-gradient-to-b from-white py-1 pr-1 pl-3.5 shadow ring-1 ring-inset dark:from-gray-950',
+                                            'to-success-50 dark:to-success-950 text-success-600 dark:text-success-400 shadow-success-600/10 ring-success-600/20 dark:ring-success-900' => $activityPercentage >= 100,
+                                            'to-warning-50 dark:to-warning-950 text-warning-600 dark:text-warning-400 shadow-warning-600/10 ring-warning-600/20 dark:ring-warning-900' => $activityPercentage > 25 && $activityPercentage < 100,
+                                            'to-danger-50 dark:to-danger-950 text-danger-600 dark:text-danger-400 shadow-danger-600/10 ring-danger-600/20 dark:ring-danger-900' => $activityPercentage <= 25,
+                                        ])
+                                    >
+                                        <div class="flex items-center gap-x-4 text-sm/6 font-medium">
+                                            {{ $activityStatement }}
+                                        </div>
 
-                                            <div class="shrink-0">
-                                                @if ($activityPercentage >= 100)
-                                                    <x-icon :name="Tabler::CircleCheckFilled" size="size-7" />
-                                                @else
-                                                    <x-icon :name="Tabler::AlertCircleFilled" size="size-7" />
-                                                @endif
-                                            </div>
+                                        <div class="shrink-0">
+                                            @if ($activityPercentage >= 100)
+                                                <x-icon :name="Tabler::CircleCheckFilled" size="size-7" />
+                                            @else
+                                                <x-icon :name="Tabler::AlertCircleFilled" size="size-7" />
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
-                            </x-spacing>
-                        </x-panel>
-
-                        <x-panel.footer>
+                            </div>
+                        </x-frame.panel>
+                        <x-frame.footer>
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 <x-button :href="route('admin.account.edit')" variant="ghost" inset="top bottom">
                                     <x-icon :name="Tabler::UserCircle" size="sm" />
@@ -78,8 +75,8 @@
                                     @endif
                                 </x-button>
                             </div>
-                        </x-panel.footer>
-                    </x-panel>
+                        </x-frame.footer>
+                    </x-frame>
                 </section>
 
                 <!-- Onboarding panel -->

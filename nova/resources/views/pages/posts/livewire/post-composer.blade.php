@@ -155,74 +155,74 @@
                 @endcan
             </div>
 
-            <x-accordion>
-                <x-accordion.item expanded transition>
-                    <x-accordion.heading>
+            <x-accordion multiple default-value="authors,ratings,summary,position,info">
+                <x-accordion.item value="authors">
+                    <x-accordion.trigger>
                         <div class="flex items-center gap-x-2">
                             <x-icon :name="Tabler::MasksTheater" size="sm"/>
                             <span>Authors</span>
                         </div>
-                    </x-accordion.heading>
+                    </x-accordion.trigger>
 
-                    <x-accordion.content>
+                    <x-accordion.panel>
                         <livewire:posts-authors :$post @post-updated="handleUpdateFromChild"/>
-                    </x-accordion.content>
+                    </x-accordion.panel>
                 </x-accordion.item>
 
                 @if ($post?->postType?->fields?->rating?->enabled ?? false)
-                    <x-accordion.item expanded transition>
-                        <x-accordion.heading>
+                    <x-accordion.item value="ratings">
+                        <x-accordion.trigger>
                             <div class="flex items-center gap-x-2">
                                 <x-icon :name="Tabler::Rating18Plus" size="sm"/>
                                 <span>Content ratings</span>
                             </div>
-                        </x-accordion.heading>
+                        </x-accordion.trigger>
 
-                        <x-accordion.content>
+                        <x-accordion.panel>
                             <livewire:posts-ratings :$post @post-updated="handleUpdateFromChild"/>
-                        </x-accordion.content>
+                        </x-accordion.panel>
                     </x-accordion.item>
                 @endif
 
                 @if ($post?->postType?->fields?->summary?->enabled ?? false)
-                    <x-accordion.item expanded transition>
-                        <x-accordion.heading>
+                    <x-accordion.item value="summary">
+                        <x-accordion.trigger>
                             <div class="flex items-center gap-x-2">
                                 <x-icon :name="Tabler::Blockquote" size="sm"/>
                                 <span>Summary</span>
                             </div>
-                        </x-accordion.heading>
+                        </x-accordion.trigger>
 
-                        <x-accordion.content>
+                        <x-accordion.panel>
                             <livewire:posts-summary :$post @post-updated="handleUpdateFromChild"/>
-                        </x-accordion.content>
+                        </x-accordion.panel>
                     </x-accordion.item>
                 @endif
 
                 @if ($post->exists)
-                    <x-accordion.item expanded transition>
-                        <x-accordion.heading>
+                    <x-accordion.item value="position">
+                        <x-accordion.trigger>
                             <div class="flex items-center gap-x-2">
                                 <x-icon :name="Tabler::TimelineEvent" size="sm"/>
                                 <span>Post position</span>
                             </div>
-                        </x-accordion.heading>
+                        </x-accordion.trigger>
 
-                        <x-accordion.content>
+                        <x-accordion.panel>
                             <livewire:posts-position :$post @post-updated="handleUpdateFromChild"/>
-                        </x-accordion.content>
+                        </x-accordion.panel>
                     </x-accordion.item>
                 @endif
 
-                <x-accordion.item expanded transition>
-                    <x-accordion.heading>
+                <x-accordion.item value="info">
+                    <x-accordion.trigger>
                         <div class="flex items-center gap-x-2">
                             <x-icon :name="Tabler::InfoCircle" size="sm"/>
                             <span>Post info</span>
                         </div>
-                    </x-accordion.heading>
+                    </x-accordion.trigger>
 
-                    <x-accordion.content>
+                    <x-accordion.panel>
                         <dl class="text-sm/6">
                             <div
                                 class="flex w-full items-center justify-between gap-4 rounded-md px-2 py-1 odd:bg-gray-950/5 dark:odd:bg-white/[.07]"
@@ -268,7 +268,7 @@
                                 @endif
                             </div>
                         </dl>
-                    </x-accordion.content>
+                    </x-accordion.panel>
                 </x-accordion.item>
             </x-accordion>
         </aside>

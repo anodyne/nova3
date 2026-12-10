@@ -37,27 +37,26 @@
 
                         <x-input label="Key" name="name" x-model="name" x-on:change="suggestName = false" />
 
-                        <x-textarea label="Description" name="description" rows="3">
-                            {{ old('description') }}
-                        </x-textarea>
+                        <x-field name="description">
+                            <x-field.label>Description</x-field.label>
+                            <x-textarea rows="3">{{ old('description') }}</x-textarea>
+                        </x-field>
 
-                        <x-switch
-                            label="Assign this role to new users"
-                            name="is_default"
-                            :checked="old('is_default')"
-                            align="left"
-                        />
+                        <x-field data-variant="inline">
+                            <x-switch name="is_default" :default-checked="old('is_default')" />
+                            <x-field.label>Assign this role to new users</x-field.label>
+                        </x-field>
                     </x-fieldset.group>
                 </x-fieldset>
 
                 <x-fieldset>
                     <x-fieldset.group constrained>
                         <x-field>
-                            <x-label>Permissions assigned to this role</x-label>
-                            <x-description>
+                            <x-field.label>Permissions assigned to this role</x-field.label>
+                            <x-field.description>
                                 Our recommendation is to give roles as few permissions as possible and compose user
                                 authorization from multiple roles
-                            </x-description>
+                            </x-field.description>
 
                             <livewire:roles-manage-permissions />
                         </x-field>

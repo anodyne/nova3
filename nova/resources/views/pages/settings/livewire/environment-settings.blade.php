@@ -16,11 +16,13 @@
                 </x-callout.warning>
             @endif
 
-            <x-switch
-                label="Debug mode"
-                description="Enabling debug mode will allow informational messages, warnings, and errors to be displayed on screen"
-                wire:model.live="form.debugMode"
-            />
+            <x-field data-variant="inline">
+                <div>
+                    <x-field.label>Debug mode</x-field.label>
+                    <x-field.description>Enabling debug mode will allow informational messages, warnings, and errors to be displayed on screen</x-field.description>
+                </div>
+                <x-switch wire:model.live="form.debugMode" />
+            </x-field>
 
             @if ($form->debugMode === true && $form->environment === ServerEnvironment::Production)
                 <x-callout.danger>

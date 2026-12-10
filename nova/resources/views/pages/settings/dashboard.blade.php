@@ -41,12 +41,16 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-switch
-                        label="Enabled"
-                        description="Enable a listing for posting contributions that can be customized to what you want to highlight"
-                        name="leaderboard[enabled]"
-                        :checked="old('leaderboard[enabled]', $settings->leaderboard->enabled)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Enabled</x-field.label>
+                            <x-field.description>Enable a listing for posting contributions that can be customized to what you want to highlight</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[enabled]"
+                            :default-checked="old('leaderboard[enabled]', $settings->leaderboard->enabled)"
+                        />
+                    </x-field>
 
                     <x-input
                         label="Title"
@@ -55,7 +59,7 @@
                     />
 
                     <x-field>
-                        <x-label>Icon</x-label>
+                        <x-field.label>Icon</x-field.label>
                         <div>
                             <livewire:icon-picker
                                 field="leaderboard[icon]"
@@ -64,12 +68,16 @@
                         </div>
                     </x-field>
 
-                    <x-switch
-                        label="Only show active users"
-                        description="Only calculate contributions based on users who are currently active"
-                        name="leaderboard[onlyActiveUsers]"
-                        :checked="old('leaderboard[onlyActiveUsers]', $settings->leaderboard->onlyActiveUsers)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Only show active users</x-field.label>
+                            <x-field.description>Only calculate contributions based on users who are currently active</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[onlyActiveUsers]"
+                            :default-checked="old('leaderboard[onlyActiveUsers]', $settings->leaderboard->onlyActiveUsers)"
+                        />
+                    </x-field>
 
                     <x-select
                         label="Calculate contributions based on"
@@ -86,12 +94,16 @@
                         @endforeach
                     </x-select>
 
-                    <x-switch
-                        label="Allow users to change the timeframe"
-                        description="Give users the ability to change the timeframe used for measuring contribution stats"
-                        name="leaderboard[userSelectableTimeframe]"
-                        :checked="old('leaderboard[userSelectableTimeframe]', $settings->leaderboard->userSelectableTimeframe)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Allow users to change the timeframe</x-field.label>
+                            <x-field.description>Give users the ability to change the timeframe used for measuring contribution stats</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[userSelectableTimeframe]"
+                            :default-checked="old('leaderboard[userSelectableTimeframe]', $settings->leaderboard->userSelectableTimeframe)"
+                        />
+                    </x-field>
 
                     <x-select
                         label="Timeframe"
@@ -109,34 +121,49 @@
                     </x-select>
 
                     <div class="w-full sm:w-1/2">
-                        <x-input.number
-                            label="Number of spots to show"
-                            description="To show all users, set the number to zero"
-                            name="leaderboard[numberOfSpotsToShow]"
-                            :value="old('leaderboard[numberOfSpotsToShow]', $settings->leaderboard->numberOfSpotsToShow)"
-                        />
+                        <x-field error="leaderboard.numberOfSpotsToShow">
+                            <x-field.label>Number of spots to show</x-field.label>
+                            <x-field.description>To show all users, set the number to zero</x-field.description>
+                            <x-input.number
+                                name="leaderboard[numberOfSpotsToShow]"
+                                min="0"
+                                :default-value="old('leaderboard.numberOfSpotsToShow', $settings->leaderboard->numberOfSpotsToShow)"
+                            />
+                        </x-field>
                     </div>
 
-                    <x-switch
-                        label="Show rank numbers"
-                        description="Show numbers next to users that correspond to their placement on the list"
-                        name="leaderboard[showRankNumbers]"
-                        :checked="old('leaderboard[showRankNumbers]', $settings->leaderboard->showRankNumbers)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Show rank numbers</x-field.label>
+                            <x-field.description>Show numbers next to users that correspond to their placement on the list</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[showRankNumbers]"
+                            :default-checked="old('leaderboard[showRankNumbers]', $settings->leaderboard->showRankNumbers)"
+                        />
+                    </x-field>
 
-                    <x-switch
-                        label="Hide users with no data"
-                        description="Don’t show users with no available data"
-                        name="leaderboard[hideUsersWithZero]"
-                        :checked="old('leaderboard[hideUsersWithZero]', $settings->leaderboard->hideUsersWithZero)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Hide users with no data</x-field.label>
+                            <x-field.description>Don’t show users with no available data</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[hideUsersWithZero]"
+                            :default-checked="old('leaderboard[hideUsersWithZero]', $settings->leaderboard->hideUsersWithZero)"
+                        />
+                    </x-field>
 
-                    <x-switch
-                        label="Show podium"
-                        description="Show a podium representation for the top 3 posting contributors"
-                        name="leaderboard[showPodium]"
-                        :checked="old('leaderboard[showPodium]', $settings->leaderboard->showPodium)"
-                    ></x-switch>
+                    <x-field data-variant="inline">
+                        <div>
+                            <x-field.label>Show podium</x-field.label>
+                            <x-field.description>Show a podium representation for the top 3 posting contributors</x-field.description>
+                        </div>
+                        <x-switch
+                            name="leaderboard[showPodium]"
+                            :default-checked="old('leaderboard[showPodium]', $settings->leaderboard->showPodium)"
+                        />
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

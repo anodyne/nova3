@@ -53,7 +53,10 @@
                     </button>
                 </div>
 
-                <x-textarea label="Comments" rows="5" wire:model.live.debounce="form.comments"></x-textarea>
+                <x-field name="form.comments">
+                    <x-field.label>Comments</x-field.label>
+                    <x-textarea rows="5" wire:model.live.debounce="form.comments" />
+                </x-field>
             </x-fieldset.group>
 
             <x-fieldset.group>
