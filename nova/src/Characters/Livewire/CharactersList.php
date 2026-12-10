@@ -82,6 +82,9 @@ class CharactersList extends TableComponent
                 ViewColumn::make('name')
                     ->view('filament.tables.columns.character-avatar')
                     ->searchable(query: fn (CharacterBuilder $query, string $search): CharacterBuilder => $query->searchFor($search)),
+                TextColumn::make('positions.name')
+                    ->label('Position')
+                    ->listWithLineBreaks(),
                 TextColumn::make('activeUsers.name')
                     ->visible($user->can('viewAny', Character::class))
                     ->label('Played by')
@@ -94,7 +97,7 @@ class CharactersList extends TableComponent
                     ->badge()
                     ->color(fn (Character $record): string => $record->trashed() ? 'danger' : $record->status->getColor())
                     ->formatStateUsing(fn (Character $record): string => $record->trashed() ? 'Deleted' : $record->status->getLabel())
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->recordActions([
                 ActionGroup::make([
