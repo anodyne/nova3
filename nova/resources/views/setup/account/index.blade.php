@@ -32,11 +32,10 @@
 
                     <x-input.email label="Email address" wire:model="email" placeholder="me@example.com" />
 
-                    <x-input.password
-                        label="Password"
-                        wire:model="password"
-                        placeholder="Your password or a passphrase"
-                    />
+                    <x-field error="password">
+                        <x-field.label>Password</x-field.label>
+                        <x-input.password wire:model="password" placeholder="Your password or a passphrase" />
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

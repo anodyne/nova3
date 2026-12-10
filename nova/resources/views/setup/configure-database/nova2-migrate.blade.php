@@ -77,21 +77,24 @@
                     <x-fieldset.group>
                         <x-input label="Username" placeholder="Your database username" wire:model="username" />
 
-                        <x-input.password label="Password" placeholder="Your database password" wire:model="password" />
+                        <x-field error="password">
+                            <x-field.label>Password</x-field.label>
+                            <x-input.password placeholder="Your database password" wire:model="password" />
+                        </x-field>
 
                         <x-input label="Database name" placeholder="The name of your database" wire:model="database" />
 
                         <x-field>
-                            <x-label>Database table prefix</x-label>
-                            <x-description>
+                            <x-field.label>Database table prefix</x-field.label>
+                            <x-field.description>
                                 If you’re planning to install other applications into the same database
                                 <strong class="text-gray-600">or</strong>
                                 you’re migrating from Nova 2 and using the same database, you’ll want to add a table
                                 prefix such as
                                 <strong class="text-gray-600">nova3_</strong>
-                            </x-description>
+                            </x-field.description>
 
-                            <x-input placeholder="The database table prefix (optional)" wire:model="prefix" />
+                            <x-field.input placeholder="The database table prefix (optional)" wire:model="prefix" />
                         </x-field>
                     </x-fieldset.group>
                 </x-fieldset>

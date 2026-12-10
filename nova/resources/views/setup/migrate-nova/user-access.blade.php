@@ -25,11 +25,11 @@
                             @endforeach
                         </x-select>
 
-                        <x-input.password
-                            label="Password"
-                            description="Set your new account password"
-                            wire:model.live="password"
-                        />
+                        <x-field error="password">
+                            <x-field.label>Password</x-field.label>
+                            <x-field.description>Set your new account password</x-field.description>
+                            <x-input.password wire:model.live="password" />
+                        </x-field>
                     </x-fieldset.group>
                 </x-spacing>
             </x-setup::panel>

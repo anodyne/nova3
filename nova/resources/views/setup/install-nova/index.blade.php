@@ -31,11 +31,13 @@
                     </x-select>
 
                     @env('local')
-                        <x-switch
-                            label="Install with demo data"
-                            description="Automatically create users, characters, stories, posts, and other game data to simulate how Nova would work with a fully operational game"
-                            wire:model.live="shouldSeed"
-                        />
+                        <x-field data-variant="inline">
+                            <div>
+                                <x-field.label>Install with demo data</x-field.label>
+                                <x-field.description>Automatically create users, characters, stories, posts, and other game data to simulate how Nova would work with a fully operational game</x-field.description>
+                            </div>
+                            <x-switch wire:model.live="shouldSeed" />
+                        </x-field>
                     @endenv
                 </x-fieldset.group>
             </x-fieldset>
