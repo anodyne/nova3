@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Anodyne\KeylineIcons\KeylineIcon;
 use Anodyne\TablerIcons\Tabler;
 use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Support\Facades\Facade;
@@ -155,6 +156,7 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         'CacheKeys' => CacheKeys::class,
         'Illustration' => Illustration::class,
+        'Keyline' => KeylineIcon::class,
         'NotificationIcon' => NotificationIcon::class,
         'Nova' => Nova::class,
         'NovaView' => NovaView::class,

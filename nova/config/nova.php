@@ -8,4 +8,6 @@ return [
 
     'demo-mode' => env('NOVA_DEMO_MODE', false),
 
+    'inverted_menus' => true,
+
 ];
