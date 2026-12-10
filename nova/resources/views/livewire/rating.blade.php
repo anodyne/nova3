@@ -1,29 +1,26 @@
 @use('Nova\Stories\Enums\ContentRatingValue')
 
 <div data-slot="control">
-    <x-field>
-        <x-slider
-            wire:model.live="value"
-            min="0"
-            max="3"
-            track:class="h-5"
-            thumb:class="size-5"
-            @class([
-                '**:data-flux-slider-indicator:bg-gray-300 dark:**:data-flux-slider-indicator:bg-white/15' => $value === ContentRatingValue::Level0,
-                '**:data-flux-slider-indicator:bg-yellow-300 dark:**:data-flux-slider-indicator:bg-yellow-300' => $value === ContentRatingValue::Level1,
-                '**:data-flux-slider-indicator:bg-orange-400 dark:**:data-flux-slider-indicator:bg-orange-400' => $value === ContentRatingValue::Level2,
-                '**:data-flux-slider-indicator:bg-red-500 dark:**:data-flux-slider-indicator:bg-red-500' => $value === ContentRatingValue::Level3,
-            ])
-        >
+    {{-- The slider ignores Livewire updates, so the colour for the level lives on this wrapper --}}
+    <div
+        @class([
+            '**:data-[slot=slider-track]:h-5 **:data-[slot=slider-thumb]:size-5',
+            '**:data-[slot=slider-indicator]:bg-gray-300 dark:**:data-[slot=slider-indicator]:bg-white/15' => $value === ContentRatingValue::Level0,
+            '**:data-[slot=slider-indicator]:bg-yellow-300' => $value === ContentRatingValue::Level1,
+            '**:data-[slot=slider-indicator]:bg-orange-400' => $value === ContentRatingValue::Level2,
+            '**:data-[slot=slider-indicator]:bg-red-500' => $value === ContentRatingValue::Level3,
+        ])
+    >
+        <x-slider wire:model.live="value" min="0" max="3" :default-value="$value->value">
             @foreach (range(0, 3) as $i)
                 <x-slider.tick :value="$i">{{ $i }}</x-slider.tick>
             @endforeach
         </x-slider>
+    </div>
 
-        <x-field.description>
-            {{ settings("ratings.{$area}.description{$value->value}") }}
-        </x-field.description>
-    </x-field>
+    <x-field.description class="mt-3">
+        {{ settings("ratings.{$area}.description{$value->value}") }}
+    </x-field.description>
 
     <div class="hidden flex items-center gap-x-[3px] overflow-hidden rounded-full">
         @foreach (ContentRatingValue::casesForRatings() as $rating)

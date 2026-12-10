@@ -55,7 +55,7 @@
                 <x-field.description>{{ $description }}</x-field.description>
             @endif
 
-            <x-textarea
+            <x-input.textarea
                 :id="$uid"
                 :name="$inputName"
                 :attributes="$attributesBag"

@@ -28,7 +28,9 @@ import '@ui-sdk/web/menu';
 import "@ui-sdk/web/number-input";
 import "@ui-sdk/web/password-input";
 import "@ui-sdk/web/segmented-control";
+import "@ui-sdk/web/slider";
 import "@ui-sdk/web/switch";
+import "@ui-sdk/web/tabs";
 
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('carousel', Carousel);
