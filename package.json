@@ -30,6 +30,8 @@
         "@tiptap/pm": "^2.27.3",
         "@tiptap/starter-kit": "^2.27.3",
         "@toolwind/corner-shape": "^0.0.8-3",
+        "@ui-sdk/core": "^0.1.0-beta.24",
+        "@ui-sdk/web": "^0.1.0-beta.23",
         "@yaireo/tagify": "^4.39.0",
         "alpinejs": "^3.17.5",
         "axios": "^1.20.0",

@@ -342,3 +342,9 @@ Key config options in `config/activitylog.php`:
 - Always activate the `medialibrary-development` skill when working with media uploads, conversions, collections, responsive images, or any code that uses the `HasMedia` interface or `InteractsWithMedia` trait.
 
 </laravel-boost-guidelines>
+
+## ui-sdk
+
+- Before using ui-sdk (`@ui-sdk/web`, `@ui-sdk/core`), follow the `ui-sdk` skill if it's installed, and read `node_modules/@ui-sdk/web/docs/llms.txt`.
+- Each component registers its custom element tags when you import its entry, e.g. `@ui-sdk/web/dialog`.
+- To build a new component, also search `node_modules/@ui-sdk/web/docs/core.md` by heading, and read `node_modules/@ui-sdk/web/docs/rendering.md`.
