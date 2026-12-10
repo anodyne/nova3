@@ -1,9 +1,13 @@
+@props([
+    'variant' => 'default',
+])
+
 <div
     data-slot="frame"
+    data-variant="{{ $variant }}"
     {{
         $attributes->class([
-            'relative flex flex-col rounded-2xl bg-gray-100 p-1 w-full',
-            '*:[[data-slot=frame-panel]+[data-slot=frame-panel]]:mt-1'
+            '[--frame-overlap:--spacing(2)] [--frame-padding:--spacing(5)] [--frame-spacing:--spacing(5)]',
         ])
     }}
 >

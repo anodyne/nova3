@@ -1,0 +1,20 @@
+<p
+    data-slot="frame-header-subheading"
+    {{
+        $attributes->class([
+            'text-sm',
+            'text-gray-600',
+            'in-data-[variant=danger]:text-danger-600/75',
+            'in-data-[variant=info]:text-info-600/75',
+            'in-data-[variant=success]:text-success-600/75',
+            'in-data-[variant=warning]:text-warning-600/75',
+            'dark:text-zinc-400',
+            'dark:in-data-[variant=danger]:text-danger-300/75',
+            'dark:in-data-[variant=info]:text-info-300/75',
+            'dark:in-data-[variant=success]:text-success-300/75',
+            'dark:in-data-[variant=warning]:text-warning-300/75',
+        ])
+    }}
+>
+    {{ $slot }}
+</p>

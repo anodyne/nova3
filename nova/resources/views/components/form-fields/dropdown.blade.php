@@ -64,11 +64,11 @@
     @else
         <x-field>
             @if (filled($label))
-                <x-label>{{ $label }}</x-label>
+                <x-field.label>{{ $label }}</x-field.label>
             @endif
 
             @if (filled($description))
-                <x-description>{{ $description }}</x-description>
+                <x-field.description>{{ $description }}</x-field.description>
             @endif
 
             <x-select

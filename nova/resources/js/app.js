@@ -17,6 +17,19 @@ import TailwindScaleRange from './components/tailwind-scale-range';
 import SwitchToggle from './components/switch-toggle';
 import WordCount from './components/word-count';
 
+import "@ui-sdk/web/accordion";
+import "@ui-sdk/web/avatar";
+import "@ui-sdk/web/field";
+import "@ui-sdk/web/date-picker";
+import "@ui-sdk/web/input";
+import "@ui-sdk/web/textarea";
+import "@ui-sdk/web/label";
+import '@ui-sdk/web/menu';
+import "@ui-sdk/web/number-input";
+import "@ui-sdk/web/password-input";
+import "@ui-sdk/web/segmented-control";
+import "@ui-sdk/web/switch";
+
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('carousel', Carousel);
     window.Alpine.data('colorPicker', ColorPicker);

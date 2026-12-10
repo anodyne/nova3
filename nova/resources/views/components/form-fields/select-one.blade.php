@@ -40,9 +40,9 @@
         @endif
     @else
         <x-field>
-            <x-label>{{ $label }}</x-label>
+            <x-field.label>{{ $label }}</x-field.label>
 
-            <x-description>{{ $description }}</x-description>
+            <x-field.description>{{ $description }}</x-field.description>
 
             <x-radio.group :error="$error" :required="$required" :id="$uid">
                 @foreach ((array) $options as $option)

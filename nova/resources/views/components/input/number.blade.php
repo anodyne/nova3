@@ -1,81 +1,77 @@
 @php
-    $min = $attributes->pluck('min') ?? 0;
-    $max = $attributes->pluck('max');
-    $step = $attributes->pluck('step') ?? 1;
-    $value = $attributes->pluck('value') ?? 0;
+    $rootAttributes = [
+        'name',
+        'form',
+        'required',
+        'disabled',
+        'read-only',
+        'default-value',
+        'value',
+        'min',
+        'max',
+        'step',
+        'large-step',
+        'small-step',
+        'locale',
+        'wheel',
+        'class',
+    ];
+    $isModeled = $attributes->whereStartsWith(['wire:model', 'x-model'])->isNotEmpty();
+    $isLivewire = $attributes->whereStartsWith('wire:model')->isNotEmpty();
+    $modelAttributes = $attributes->whereStartsWith(['wire:model', 'x-model']);
+    $buttonClasses = 'flex items-center justify-center px-2.5 text-zinc-400 outline-none hover:text-zinc-600 data-disabled:pointer-events-none data-disabled:opacity-50 dark:text-zinc-500 dark:hover:text-zinc-200';
 @endphp
 
-<div
-    x-data="{
-        @if ($attributes->hasStartsWith('wire:model'))
-            value: @entangle($attributes->wire('model'))
-            .live,
-        @elseif ($attributes->hasStartsWith('x-model'))
-            value: {{ $attributes->first('x-model') }},
-        @else
-            value: @js($value ?? 0)
-            ,
-        @endif
-        min: @js($min ?? 0),
-        max: @js($max ?? null),
-        step: @js($step ?? 1),
-
-        increment() {
-            const newValue = parseInt(this.value) + this.step;
-            this.value = this.max !== null ? Math.min(newValue, this.max) : newValue;
-        },
-
-        decrement() {
-            const newValue = parseInt(this.value) - this.step;
-            this.value = Math.max(newValue, this.min);
-        },
-
-        validateInput() {
-            this.value = Math.max(this.min, parseInt(this.value) || this.min);
-            if (this.max !== null) {
-                this.value = Math.min(this.value, this.max);
-            }
-        }
-    }"
+<ui-number-input
+    @if ($isModeled)
+        x-data="{ numberValue: null }"
+        x-modelable="numberValue"
+        x-effect="if ($el.value !== numberValue) $el.value = numberValue"
+        x-on:input.self="numberValue = $el.value"
+        x-on:change.self="numberValue = $el.value"
+    @endif
+    @if ($isLivewire)
+        wire:ignore
+        wire:key="number-input-{{ $attributes->get('disabled') ? 'disabled' : 'enabled' }}"
+    @endif
+    {{ $modelAttributes }}
+    {{ $attributes->only($rootAttributes)->class('block w-full') }}
 >
-    <flux:field>
-        @if ($attributes->has('label'))
-            <x-label>{{ $attributes->pluck('label') }}</x-label>
-        @endif
+    <ui-number-input-group
+        @class([
+            'flex h-10 w-full items-stretch overflow-hidden rounded-lg border',
+            'bg-white shadow-xs dark:bg-white/10 dark:shadow-none',
+            'border-zinc-200 border-b-zinc-300/80 dark:border-white/10',
+            'has-[input:focus-visible]:[outline-style:auto] has-[input:focus-visible]:outline-primary-600',
+            'has-data-invalid:border-red-500 dark:has-data-invalid:border-red-500',
+            'data-disabled:shadow-none dark:data-disabled:bg-white/[7%]',
+        ])
+    >
+        <ui-number-input-decrement>
+            <button type="button" aria-label="Decrease" class="{{ $buttonClasses }}">
+                <x-icon :name="Tabler::Minus" size="size-4" />
+            </button>
+        </ui-number-input-decrement>
 
-        @if ($attributes->has('description'))
-            <flux:description>{{ $attributes->pluck('description') }}</flux:description>
-        @endif
-
-        <x-input.group>
-            <x-button x-on:click.prevent="decrement()" x-bind:disabled="max !== null && value <= min" type="button">
-                <x-icon :name="Tabler::Minus" size="sm" />
-            </x-button>
-
-            <x-input
-                type="number"
-                inputmode="numeric"
-                x-model.number="value"
-                x-on:blur="validateInput()"
-                x-on:keydown.arrow-up.prevent="increment()"
-                x-on:keydown.arrow-down.prevent="decrement()"
-                :min="$min"
-                :max="$max"
-                :step="$step"
-                class:input="text-center [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [-moz-appearance:textfield]"
-                role="spinbutton"
-                :aria-label="$attributes->get('label', 'Number input')"
-                :aria-valuemin="$min"
-                :aria-valuemax="$max"
-                :aria-valuenow="$value"
-                {{ $attributes->except(['label', 'description', 'min', 'max', 'step']) }}
+        <ui-number-input-control>
+            {{-- ui-sdk writes the formatted value here; the default is here for the first paint --}}
+            <input
+                @if ($attributes->has('default-value')) value="{{ $attributes->get('default-value') }}" @endif
+                {{
+                    $attributes->except([...$rootAttributes, ...array_keys($modelAttributes->getAttributes())])->class([
+                        'block h-full min-w-0 flex-1 appearance-none bg-transparent px-1 text-center outline-none',
+                        'text-base leading-[1.375rem] tabular-nums sm:text-sm',
+                        'text-zinc-700 placeholder-zinc-400 disabled:text-zinc-500 disabled:placeholder-zinc-400/70',
+                        'dark:text-zinc-300 dark:placeholder-zinc-400 dark:disabled:text-zinc-400 dark:disabled:placeholder-zinc-500',
+                    ])
+                }}
             />
+        </ui-number-input-control>
 
-            <x-button x-on:click.prevent="increment()" x-bind:disabled="max !== null && value >= max" type="button">
-                <x-icon :name="Tabler::Plus" size="sm" />
-            </x-button>
-        </x-input.group>
-
-        <flux:error :name="$attributes->wire('model')->value() ?? $attributes->get('name') ?? ''" />
-    </flux:field>
-</div>
+        <ui-number-input-increment>
+            <button type="button" aria-label="Increase" class="{{ $buttonClasses }}">
+                <x-icon :name="Tabler::Plus" size="size-4" />
+            </button>
+        </ui-number-input-increment>
+    </ui-number-input-group>
+</ui-number-input>
