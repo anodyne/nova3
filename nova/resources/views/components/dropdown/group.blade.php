@@ -1,3 +1,3 @@
-<flux:menu.group {{ $attributes }}>
+<ui-menu-group {{ $attributes }}>
     {{ $slot }}
-</flux:menu.group>
+</ui-menu-group>

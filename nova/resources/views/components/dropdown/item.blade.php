@@ -1,32 +1,54 @@
 @props([
-    'icon' => false,
-    'postToUrl' => null,
+    'href' => null,
+    'form' => null,
 ])
 
 @php
-    // If posting, make a unique form id and wire the button to it.
-    $formId = $postToUrl ? ('btn-form-'.Str::uuid()) : null;
+    $isInverted = config()->boolean('nova.inverted_menus');
 
-    // Button attrs differ depending on whether we’re posting.
-    $menuAttrs = [
-        'type' => $postToUrl ? 'submit' : 'button',
+    /**
+     * Options the SDK reads from the <ui-menu-item> element itself, even when it renders as its child link.
+     *
+     * @var list<string> $itemOptions
+     */
+    $itemOptions = ['value', 'label', 'disabled', 'destructive', 'shortcut', 'close-on-select'];
+
+    $itemClasses = [
+        'flex items-center gap-2 h-8 pl-2 pr-3',
+        'select-none outline-none cursor-default',
+        'rounded-[calc(var(--radius-xl)-var(--dropdown-menu-padding))]',
+
+        // Text color
+        'text-white' => $isInverted,
+        'text-zinc-950 dark:text-white' => ! $isInverted,
+        'data-destructive:text-red-400' => $isInverted,
+        'data-destructive:text-red-600 dark:data-destructive:text-red-400' => ! $isInverted,
+
+        // Highlight
+        'data-highlighted:bg-white/10 data-destructive:data-highlighted:bg-red-400/15' => $isInverted,
+        'data-highlighted:bg-zinc-950/5 dark:data-highlighted:bg-white/10' => ! $isInverted,
+        'data-destructive:data-highlighted:bg-red-500/10 dark:data-destructive:data-highlighted:bg-red-400/15' => ! $isInverted,
+
+        // Disabled and pending
+        'data-disabled:opacity-50',
+        'data-pending:opacity-60 data-pending:cursor-progress',
     ];
-
-    if ($postToUrl) {
-        $menuAttrs['form'] = $formId;
-    }
 @endphp
 
-<flux:menu.item {{ $attributes->merge($menuAttrs) }}>
-    @if ($icon)
-        <x-icon :name="$icon" size="sm" class="me-2" data-flux-menu-item-icon="data-flux-menu-item-icon" />
-    @endif
-
-    {{ $slot }}
-</flux:menu.item>
-
-@if ($postToUrl)
-    <form id="{{ $formId }}" action="{{ $postToUrl }}" method="POST" class="hidden">
-        @csrf
-    </form>
+@if ($href)
+    <ui-menu-item as-child {{ $attributes->only($itemOptions) }}>
+        <a href="{{ $href }}" {{ $attributes->except($itemOptions)->class($itemClasses) }}>
+            {{ $slot }}
+        </a>
+    </ui-menu-item>
+@elseif ($form)
+    <ui-menu-item as-child {{ $attributes->only($itemOptions) }}>
+        <button type="submit" form="{{ $form }}" {{ $attributes->except($itemOptions)->class(['w-full', ...$itemClasses]) }}>
+            {{ $slot }}
+        </button>
+    </ui-menu-item>
+@else
+    <ui-menu-item {{ $attributes->class($itemClasses) }}>
+        {{ $slot }}
+    </ui-menu-item>
 @endif
