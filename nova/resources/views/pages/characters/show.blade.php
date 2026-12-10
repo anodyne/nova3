@@ -18,21 +18,21 @@
             </x-slot>
         </x-page-heading>
 
-        <div class="space-y-12" x-data="tabsList('info')">
+        <div class="space-y-12">
             @if (filled($form->published_fields))
-                <x-tab.group>
-                    <x-slot name="tabs">
-                        <x-tab name="info">
-                            <x-icon :name="Tabler::InfoCircle" size="sm" />
+                <x-tabs>
+                    <x-tabs.list>
+                        <x-tabs.tab value="info">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::InfoCircle" size="sm" /></x-tabs.tab-icon>
                             Basic info
-                        </x-tab>
-                        <x-tab name="bio">
-                            <x-icon :name="Tabler::UserCircle" size="sm" />
+                        </x-tabs.tab>
+                        <x-tabs.tab value="bio">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::UserCircle" size="sm" /></x-tabs.tab-icon>
                             Bio
-                        </x-tab>
-                    </x-slot>
+                        </x-tabs.tab>
+                    </x-tabs.list>
 
-                    <x-tab.panel name="info" class="space-y-12">
+                    <x-tabs.panel value="info" class="space-y-12">
                         <x-fieldset>
                             <x-fieldset.group constrained>
                                 <div>
@@ -114,9 +114,9 @@
                                 </x-spacing.group>
                             </x-panel>
                         </x-panel>
-                    </x-tab.panel>
+                    </x-tabs.panel>
 
-                    <x-tab.panel name="bio" class="prose dark:prose-invert w-full max-w-md">
+                    <x-tabs.panel value="bio" class="prose dark:prose-invert w-full max-w-md">
                         <livewire:dynamic-form
                             :form="$form"
                             :submission="$character->characterFormSubmission"
@@ -124,8 +124,8 @@
                             :admin="true"
                             :static="true"
                         />
-                    </x-tab.panel>
-                </x-tab.group>
+                    </x-tabs.panel>
+                </x-tabs>
             @endif
         </div>
     </x-spacing>

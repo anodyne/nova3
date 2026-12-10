@@ -59,7 +59,7 @@
 
                     <x-field name="description">
                         <x-field.label>Description</x-field.label>
-                        <x-textarea rows="5">{{ old('description') }}</x-textarea>
+                        <x-input.textarea rows="5">{{ old('description') }}</x-input.textarea>
                     </x-field>
 
                     <x-field data-variant="inline">

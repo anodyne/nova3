@@ -72,7 +72,7 @@
 
                     <x-field name="comment">
                         <x-field.label>Comments</x-field.label>
-                        <x-textarea>{{ old('comment') }}</x-textarea>
+                        <x-input.textarea>{{ old('comment') }}</x-input.textarea>
                     </x-field>
                 </x-fieldset.group>
             </x-fieldset>

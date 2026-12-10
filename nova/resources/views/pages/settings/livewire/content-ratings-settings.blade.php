@@ -60,22 +60,22 @@
         <x-fieldset.group constrained>
             <x-field name="form.description0">
                 <x-field.label>Level 0</x-field.label>
-                <x-textarea wire:model.blur="form.description0" auto-resize />
+                <x-input.textarea wire:model.blur="form.description0" auto-resize />
             </x-field>
 
             <x-field name="form.description1">
                 <x-field.label>Level 1</x-field.label>
-                <x-textarea wire:model.blur="form.description1" auto-resize />
+                <x-input.textarea wire:model.blur="form.description1" auto-resize />
             </x-field>
 
             <x-field name="form.description2">
                 <x-field.label>Level 2</x-field.label>
-                <x-textarea wire:model.blur="form.description2" auto-resize />
+                <x-input.textarea wire:model.blur="form.description2" auto-resize />
             </x-field>
 
             <x-field name="form.description3">
                 <x-field.label>Level 3</x-field.label>
-                <x-textarea wire:model.blur="form.description3" auto-resize />
+                <x-input.textarea wire:model.blur="form.description3" auto-resize />
             </x-field>
         </x-fieldset.group>
     </x-fieldset>

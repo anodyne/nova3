@@ -80,7 +80,7 @@
                 <x-field name="form.message">
                     <x-field.label>Message</x-field.label>
                     <x-field.description>This is the message that will be emailed to the applicant notifying them of your decision.</x-field.description>
-                    <x-textarea rows="5" wire:model.blur="form.message" />
+                    <x-input.textarea rows="5" wire:model.blur="form.message" />
                 </x-field>
             </x-fieldset.group>
         </x-fieldset>

@@ -20,7 +20,7 @@
 
                     <x-field name="description">
                         <x-field.label>Description</x-field.label>
-                        <x-textarea>{{ old('description') }}</x-textarea>
+                        <x-input.textarea>{{ old('description') }}</x-input.textarea>
                     </x-field>
 
                     <x-field>

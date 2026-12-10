@@ -26,7 +26,7 @@
 
                 <x-field name="message" error="content">
                     <x-field.label>Message</x-field.label>
-                    <x-textarea rows="7" wire:model.live.debounce.500ms="content" />
+                    <x-input.textarea rows="7" wire:model.live.debounce.500ms="content" />
                 </x-field>
             </x-fieldset.group>
         </x-fieldset>

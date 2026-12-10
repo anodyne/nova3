@@ -3,7 +3,7 @@
 @use('Nova\Users\Models\User')
 
 <x-admin-layout>
-    <x-spacing x-data="tabsList('info')" constrained>
+    <x-spacing constrained>
         <x-page-heading :heading="$user->name">
             <x-slot name="description">
                 <x-metadata.group size="md" gap="lg">
@@ -32,26 +32,26 @@
             </x-slot>
         </x-page-heading>
 
-        <x-tab.group class="mb-12">
-            <x-slot name="tabs">
-                <x-tab name="info">
-                    <x-icon :name="Tabler::InfoCircle" size="sm" />
+        <x-tabs class="mb-12">
+            <x-tabs.list>
+                <x-tabs.tab value="info">
+                    <x-tabs.tab-icon><x-icon :name="Tabler::InfoCircle" size="sm" /></x-tabs.tab-icon>
                     Basic info
-                </x-tab>
-                <x-tab name="stats">
-                    <x-icon :name="Tabler::ChartBar" size="sm" />
+                </x-tabs.tab>
+                <x-tabs.tab value="stats">
+                    <x-tabs.tab-icon><x-icon :name="Tabler::ChartBar" size="sm" /></x-tabs.tab-icon>
                     Stats
-                </x-tab>
+                </x-tabs.tab>
 
                 @if (filled($form->published_fields))
-                    <x-tab name="bio">
-                        <x-icon :name="Tabler::UserCircle" size="sm" />
+                    <x-tabs.tab value="bio">
+                        <x-tabs.tab-icon><x-icon :name="Tabler::UserCircle" size="sm" /></x-tabs.tab-icon>
                         Bio
-                    </x-tab>
+                    </x-tabs.tab>
                 @endif
-            </x-slot>
+            </x-tabs.list>
 
-            <x-tab.panel name="info" class="space-y-12">
+            <x-tabs.panel value="info" class="space-y-12">
                 <x-fieldset>
                     <x-fieldset.group constrained>
                         <x-input.display label="Email address">
@@ -63,9 +63,9 @@
                         </x-input.display>
                     </x-fieldset.group>
                 </x-fieldset>
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="stats" class="space-y-12">
+            <x-tabs.panel value="stats" class="space-y-12">
                 <x-panel variant="well">
                     <x-panel.header title="Characters"></x-panel.header>
 
@@ -142,9 +142,9 @@
                         </x-spacing>
                     </x-panel>
                 </x-panel>
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="bio" class="w-full max-w-md">
+            <x-tabs.panel value="bio" class="w-full max-w-md">
                 <livewire:dynamic-form
                     :form="$form"
                     :submission="$user->userFormSubmission"
@@ -152,7 +152,7 @@
                     :admin="true"
                     :static="true"
                 />
-            </x-tab.panel>
-        </x-tab.group>
+            </x-tabs.panel>
+        </x-tabs>
     </x-spacing>
 </x-admin-layout>

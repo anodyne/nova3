@@ -36,9 +36,9 @@
 
                     <x-field name="description">
                         <x-field.label>Description</x-field.label>
-                        <x-textarea rows="5">
+                        <x-input.textarea rows="5">
                             {{ old('description', $position->description) }}
-                        </x-textarea>
+                        </x-input.textarea>
                     </x-field>
 
                     <x-field data-variant="inline">
@@ -49,9 +49,9 @@
                     <x-field name="tags">
                         <x-field.label>Tags</x-field.label>
                         <x-field.description>A comma-separated list of tags that can be used for organizing your manifest(s)</x-field.description>
-                        <x-textarea rows="2">
+                        <x-input.textarea rows="2">
                             {{ old('tags', $position->tags_as_string) }}
-                        </x-textarea>
+                        </x-input.textarea>
                     </x-field>
                 </x-fieldset.group>
             </x-fieldset>

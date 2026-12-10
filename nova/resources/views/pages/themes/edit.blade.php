@@ -54,7 +54,7 @@
                     <x-field name="credits">
                         <x-field.label>Credits</x-field.label>
                         <x-field.description>We strongly encourage providing detailed credits for your theme. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit.</x-field.description>
-                        <x-textarea>{{ old('credits', $theme->credits) }}</x-textarea>
+                        <x-input.textarea>{{ old('credits', $theme->credits) }}</x-input.textarea>
                     </x-field>
 
                     <x-field data-variant="inline">

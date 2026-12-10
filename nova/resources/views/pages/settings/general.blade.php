@@ -40,9 +40,9 @@
                     <x-field name="contact_form_disabled_message">
                         <x-field.label>Disabled message</x-field.label>
                         <x-field.description>This is the message users will see when the contact form is disabled</x-field.description>
-                        <x-textarea rows="3">
+                        <x-input.textarea rows="3">
                             {{ $settings->contactFormDisabledMessage }}
-                        </x-textarea>
+                        </x-input.textarea>
                     </x-field>
 
                     <x-field>

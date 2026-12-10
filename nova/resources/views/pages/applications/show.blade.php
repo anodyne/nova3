@@ -38,25 +38,25 @@
 
         <div class="grid gap-12 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                <x-tab.group class="mb-12">
-                    <x-slot name="tabs">
-                        <x-tab name="application">
-                            <x-icon :name="Tabler::Progress" size="sm"/>
+                <x-tabs class="mb-12">
+                    <x-tabs.list>
+                        <x-tabs.tab value="application">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::Progress" size="sm"/></x-tabs.tab-icon>
                             Application
-                        </x-tab>
+                        </x-tabs.tab>
 
-                        <x-tab name="review">
-                            <x-icon :name="Tabler::Messages" size="sm"/>
+                        <x-tabs.tab value="review">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::Messages" size="sm"/></x-tabs.tab-icon>
                             Review
-                        </x-tab>
+                        </x-tabs.tab>
 
-                        <x-tab name="history">
-                            <x-icon :name="Tabler::History" size="sm"/>
+                        <x-tabs.tab value="history">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::History" size="sm"/></x-tabs.tab-icon>
                             History
-                        </x-tab>
-                    </x-slot>
+                        </x-tabs.tab>
+                    </x-tabs.list>
 
-                    <x-tab.panel name="application" class="space-y-6">
+                    <x-tabs.panel value="application" class="space-y-6">
                         {{-- User details --}}
                         <x-panel class="overflow-hidden" variant="well" x-data="{ expanded: true }" x-cloak>
                             <x-panel.header
@@ -293,16 +293,16 @@
                                 </x-panel>
                             </x-panel>
                         @endif
-                    </x-tab.panel>
+                    </x-tabs.panel>
 
-                    <x-tab.panel name="review">
+                    <x-tabs.panel value="review">
                         <livewire:application-discussion :$application/>
-                    </x-tab.panel>
+                    </x-tabs.panel>
 
-                    <x-tab.panel name="history">
+                    <x-tabs.panel value="history">
                         <livewire:application-history :$application/>
-                    </x-tab.panel>
-                </x-tab.group>
+                    </x-tabs.panel>
+                </x-tabs>
             </div>
 
             <div>

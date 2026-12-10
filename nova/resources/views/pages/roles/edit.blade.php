@@ -29,9 +29,9 @@
 
                     <x-field name="description">
                         <x-field.label>Description</x-field.label>
-                        <x-textarea rows="3">
+                        <x-input.textarea rows="3">
                             {{ old('description', $role->description) }}
-                        </x-textarea>
+                        </x-input.textarea>
                     </x-field>
 
                     <x-field data-variant="inline">

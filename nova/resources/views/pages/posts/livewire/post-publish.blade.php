@@ -1,24 +1,20 @@
 @use('Nova\Stories\Enums\PositionDirection')
 
 <x-modal.slide-over :size-class="$this->sizeClass()" title="Publish post" :icon="Tabler::ProgressCheck">
-    <x-tab.group>
-        <x-slot name="tabs">
-            <x-tab name="participants">
-                <div class="flex items-center gap-x-1.5">
-                    <x-icon :name="Tabler::UserScan" size="sm"/>
-                    Review participants
-                </div>
-            </x-tab>
+    <x-tabs default-value="participants">
+        <x-tabs.list>
+            <x-tabs.tab value="participants">
+                <x-tabs.tab-icon><x-icon :name="Tabler::UserScan" size="sm" /></x-tabs.tab-icon>
+                Review participants
+            </x-tabs.tab>
 
-            <x-tab name="position">
-                <div class="flex items-center gap-x-1.5">
-                    <x-icon :name="Tabler::TimelineEvent" size="sm"/>
-                    Set post position
-                </div>
-            </x-tab>
-        </x-slot>
+            <x-tabs.tab value="position">
+                <x-tabs.tab-icon><x-icon :name="Tabler::TimelineEvent" size="sm" /></x-tabs.tab-icon>
+                Set post position
+            </x-tabs.tab>
+        </x-tabs.list>
 
-        <x-tab.panel name="position">
+        <x-tabs.panel value="position">
             @if ($shouldShowPositionPanel)
                 <x-radio.group wire:model.live="direction" variant="segmented">
                     <x-radio value="after">
@@ -108,9 +104,9 @@
                     This is the first post in the story
                 </x-callout.primary>
             @endif
-        </x-tab.panel>
+        </x-tabs.panel>
 
-        <x-tab.panel name="participants" class="space-y-6">
+        <x-tabs.panel value="participants" class="space-y-6">
             @if ($shouldShowParticipantsPanel)
                 <x-fieldset>
                     <x-fieldset.heading :icon="Tabler::UserScan" heading="Review participants">
@@ -266,8 +262,8 @@
                     No participants to review
                 </x-callout.primary>
             @endif
-        </x-tab.panel>
-    </x-tab.group>
+        </x-tabs.panel>
+    </x-tabs>
 
     <x-slot name="footer">
         <x-button type="button" wire:click="publish" variant="primary">Publish</x-button>

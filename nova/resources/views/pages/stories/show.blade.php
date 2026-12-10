@@ -38,21 +38,21 @@
             </x-slot>
         </x-page-heading>
 
-        <x-tab.group>
-            <x-slot name="tabs">
-                <x-tab name="details">Details</x-tab>
-                <x-tab name="posts">Published posts</x-tab>
+        <x-tabs>
+            <x-tabs.list>
+                <x-tabs.tab value="details">Details</x-tabs.tab>
+                <x-tabs.tab value="posts">Published posts</x-tabs.tab>
 
                 @if ($story->has_summary)
-                    <x-tab name="summary">Summary</x-tab>
+                    <x-tabs.tab value="summary">Summary</x-tabs.tab>
                 @endif
 
                 @if ($story->children->count() > 0)
-                    <x-tab name="stories">Additional stories</x-tab>
+                    <x-tabs.tab value="stories">Additional stories</x-tabs.tab>
                 @endif
-            </x-slot>
+            </x-tabs.list>
 
-            <x-tab.panel name="details" class="space-y-12">
+            <x-tabs.panel value="details" class="space-y-12">
                 <div class="space-y-4">
                     <div
                         class="prose prose-lg dark:prose-invert prose-a:text-primary-500 hover:prose-a:text-primary-600 dark:hover:prose-a:text-primary-400 max-w-3xl"
@@ -111,22 +111,22 @@
                     @endif
                     @endmysql
                 </div>
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="stories">
+            <x-tabs.panel value="stories">
                 <x-stories.timeline :stories="$story->children->loadCount('posts')" expanded></x-stories.timeline>
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="posts">
+            <x-tabs.panel value="posts">
                 <livewire:stories-published-posts-list :story="$story"/>
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel
-                name="summary"
+            <x-tabs.panel
+                value="summary"
                 class="prose prose-lg dark:prose-invert prose-a:text-primary-500 hover:prose-a:text-primary-600 dark:hover:prose-a:text-primary-400 max-w-none"
             >
                 {!! $story->summary !!}
-            </x-tab.panel>
-        </x-tab.group>
+            </x-tabs.panel>
+        </x-tabs>
     </x-spacing>
 </x-admin-layout>

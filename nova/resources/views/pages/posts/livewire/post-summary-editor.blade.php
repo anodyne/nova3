@@ -7,7 +7,7 @@
         <x-fieldset.group>
             <x-field name="summary">
                 <x-field.label>Summary</x-field.label>
-                <x-textarea wire:model.blur="summary" rows="15" />
+                <x-input.textarea wire:model.blur="summary" rows="15" />
             </x-field>
         </x-fieldset.group>
     </x-form>

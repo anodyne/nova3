@@ -24,14 +24,14 @@
         </x-page-heading>
 
         <x-form :action="route('admin.post-types.store')" :space="false" class="mt-8">
-            <x-tab.group>
-                <x-slot name="tabs">
-                    <x-tab name="details">Details</x-tab>
-                    <x-tab name="fields">Fields</x-tab>
-                    <x-tab name="options">Options</x-tab>
-                </x-slot>
+            <x-tabs>
+                <x-tabs.list>
+                    <x-tabs.tab value="details">Details</x-tabs.tab>
+                    <x-tabs.tab value="fields">Fields</x-tabs.tab>
+                    <x-tabs.tab value="options">Options</x-tabs.tab>
+                </x-tabs.list>
 
-                <x-tab.panel name="details" class="space-y-12">
+                <x-tabs.panel value="details" class="space-y-12">
                     <x-fieldset>
                         <x-fieldset.group constrained>
                             <x-input label="Name" name="name" x-model="name" />
@@ -40,7 +40,7 @@
 
                             <x-field name="description">
                                 <x-field.label>Description</x-field.label>
-                                <x-textarea rows="3">{{ old('description') }}</x-textarea>
+                                <x-input.textarea rows="3">{{ old('description') }}</x-input.textarea>
                             </x-field>
 
                             <x-input
@@ -81,9 +81,9 @@
                         <x-switch name="status" :default-checked="old('status')" />
                         <x-field.label>Active</x-field.label>
                     </x-field>
-                </x-tab.panel>
+                </x-tabs.panel>
 
-                <x-tab.panel name="fields" class="space-y-12">
+                <x-tabs.panel value="fields" class="space-y-12">
                     <x-fieldset>
                         <x-fieldset.heading :icon="Tabler::Forms" heading="Fields">
                             <x-description>
@@ -180,9 +180,9 @@
                             @endforeach
                         </x-fieldset.group>
                     </x-fieldset>
-                </x-tab.panel>
+                </x-tabs.panel>
 
-                <x-tab.panel name="options" class="space-y-12">
+                <x-tabs.panel value="options" class="space-y-12">
                     <x-fieldset>
                         <x-fieldset.heading :icon="Tabler::Adjustments" heading="Options">
                             <x-description>
@@ -271,8 +271,8 @@
                             </x-select>
                         </x-fieldset.group>
                     </x-fieldset>
-                </x-tab.panel>
-            </x-tab.group>
+                </x-tabs.panel>
+            </x-tabs>
 
             <x-fieldset.controls class="mt-12">
                 <x-button type="submit" variant="primary">Add</x-button>

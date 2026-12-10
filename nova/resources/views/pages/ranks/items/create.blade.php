@@ -72,13 +72,13 @@
                 </x-fieldset.heading>
 
                 <div class="mt-8">
-                    <x-tab.group>
-                        <x-slot name="tabs">
-                            <x-tab name="base">Base images</x-tab>
-                            <x-tab name="overlay">Overlay images</x-tab>
-                        </x-slot>
+                    <x-tabs>
+                        <x-tabs.list>
+                            <x-tabs.tab value="base">Base images</x-tabs.tab>
+                            <x-tabs.tab value="overlay">Overlay images</x-tabs.tab>
+                        </x-tabs.list>
 
-                        <x-tab.panel name="base">
+                        <x-tabs.panel value="base">
                             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
                                 @foreach ($baseImages as $baseImage)
                                     <label
@@ -104,9 +104,9 @@
                                     </label>
                                 @endforeach
                             </div>
-                        </x-tab.panel>
+                        </x-tabs.panel>
 
-                        <x-tab.panel name="overlay">
+                        <x-tabs.panel value="overlay">
                             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
                                 @foreach ($overlayImages as $overlayImage)
                                     <label
@@ -132,8 +132,8 @@
                                     </label>
                                 @endforeach
                             </div>
-                        </x-tab.panel>
-                    </x-tab.group>
+                        </x-tabs.panel>
+                    </x-tabs>
                 </div>
             </x-fieldset>
 

@@ -127,7 +127,7 @@
 
                     <x-field name="intro">
                         <x-field.label>Intro</x-field.label>
-                        <x-textarea rows="5">{{ old('intro') }}</x-textarea>
+                        <x-input.textarea rows="5">{{ old('intro') }}</x-input.textarea>
                     </x-field>
                 </x-fieldset.group>
             </x-fieldset>
@@ -151,13 +151,13 @@
                     <x-field name="seo_description">
                         <x-field.label>Description</x-field.label>
                         <x-field.description>Search engines will read your description and display it in the search results. For best results, keep your description between 155 and 160 characters.</x-field.description>
-                        <x-textarea rows="3">{{ old('seo_description') }}</x-textarea>
+                        <x-input.textarea rows="3">{{ old('seo_description') }}</x-input.textarea>
                     </x-field>
 
                     <x-field name="seo_keywords">
                         <x-field.label>Keywords</x-field.label>
                         <x-field.description>Keywords are the ideas and topics that define what your content is about. In terms of SEO, they’re the words and phrases that searchers enter into search engines to discover content.</x-field.description>
-                        <x-textarea rows="3">{{ old('seo_keywords') }}</x-textarea>
+                        <x-input.textarea rows="3">{{ old('seo_keywords') }}</x-input.textarea>
                     </x-field>
 
                     <x-field>

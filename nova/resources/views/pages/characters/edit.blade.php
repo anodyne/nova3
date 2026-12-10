@@ -15,29 +15,29 @@
 
         <x-form :action="route('admin.characters.update', $character)" method="PUT">
             @if (filled($form->published_fields))
-                <x-tab.group>
-                    <x-slot name="tabs">
-                        <x-tab name="info">
-                            <x-icon :name="Tabler::InfoCircle" size="sm" />
+                <x-tabs>
+                    <x-tabs.list>
+                        <x-tabs.tab value="info">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::InfoCircle" size="sm" /></x-tabs.tab-icon>
                             Basic info
                             @if ($errors->has('name'))
                                 <span class="text-danger-500 shrink-0">
                                     <x-icon.micro.alert />
                                 </span>
                             @endif
-                        </x-tab>
-                        <x-tab name="bio">
-                            <x-icon :name="Tabler::UserCircle" size="sm" />
+                        </x-tabs.tab>
+                        <x-tabs.tab value="bio">
+                            <x-tabs.tab-icon><x-icon :name="Tabler::UserCircle" size="sm" /></x-tabs.tab-icon>
                             Bio
                             @if ($errors->has('characterBio.*'))
                                 <span class="text-danger-500 shrink-0">
                                     <x-icon.micro.alert />
                                 </span>
                             @endif
-                        </x-tab>
-                    </x-slot>
+                        </x-tabs.tab>
+                    </x-tabs.list>
 
-                    <x-tab.panel name="info" class="space-y-12">
+                    <x-tabs.panel value="info" class="space-y-12">
                         <x-fieldset>
                             <x-fieldset.group constrained>
                                 <x-field>
@@ -126,17 +126,17 @@
                                 </x-panel>
                             </x-fieldset>
                         @endcan
-                    </x-tab.panel>
+                    </x-tabs.panel>
 
-                    <x-tab.panel name="bio" class="prose dark:prose-invert w-full max-w-md">
+                    <x-tabs.panel value="bio" class="prose dark:prose-invert w-full max-w-md">
                         <livewire:dynamic-form
                             :form="$form"
                             :submission="$character->characterFormSubmission"
                             :owner="$character"
                             :admin="true"
                         />
-                    </x-tab.panel>
-                </x-tab.group>
+                    </x-tabs.panel>
+                </x-tabs>
             @endif
 
             <x-fieldset.controls>

@@ -65,7 +65,7 @@
                         <x-field.description>
                             We strongly encourage providing detailed credits for your add-on. If you used an icon set or borrowed code from someone or even got inspiration from another site, this is the place to provide the appropriate credit.
                         </x-field.description>
-                        <x-textarea name="credits">{{ old('credits') }}</x-textarea>
+                        <x-input.textarea name="credits">{{ old('credits') }}</x-input.textarea>
                     </x-field>
 
                     <x-field data-variant="inline">

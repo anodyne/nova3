@@ -55,7 +55,7 @@
                     <x-field name="disabled_message">
                         <x-field.label>Disabled message</x-field.label>
                         <x-field.description>This is the message users will see when applications are disabled</x-field.description>
-                        <x-textarea id="disabled_message" rows="3">{{ $settings->disabledMessage }}</x-textarea>
+                        <x-input.textarea id="disabled_message" rows="3">{{ $settings->disabledMessage }}</x-input.textarea>
                     </x-field>
                 </x-fieldset.group>
             </x-fieldset>

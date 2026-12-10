@@ -6,24 +6,24 @@
             </x-slot>
         </x-page-heading>
 
-        <x-tab.group>
-            <x-slot name="tabs">
-                <x-tab name="language">Language</x-tab>
-                <x-tab name="sex">Sex</x-tab>
-                <x-tab name="violence">Violence</x-tab>
-            </x-slot>
+        <x-tabs>
+            <x-tabs.list>
+                <x-tabs.tab value="language">Language</x-tabs.tab>
+                <x-tabs.tab value="sex">Sex</x-tabs.tab>
+                <x-tabs.tab value="violence">Violence</x-tabs.tab>
+            </x-tabs.list>
 
-            <x-tab.panel name="language">
+            <x-tabs.panel value="language">
                 <livewire:settings-content-ratings category="language" />
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="sex">
+            <x-tabs.panel value="sex">
                 <livewire:settings-content-ratings category="sex" />
-            </x-tab.panel>
+            </x-tabs.panel>
 
-            <x-tab.panel name="violence">
+            <x-tabs.panel value="violence">
                 <livewire:settings-content-ratings category="violence" />
-            </x-tab.panel>
-        </x-tab.group>
+            </x-tabs.panel>
+        </x-tabs>
     </x-spacing>
 </x-admin-layout>
