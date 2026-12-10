@@ -20,9 +20,9 @@
             @endforeach
         </x-slider>
 
-        <x-description>
+        <x-field.description>
             {{ settings("ratings.{$area}.description{$value->value}") }}
-        </x-description>
+        </x-field.description>
     </x-field>
 
     <div class="hidden flex items-center gap-x-[3px] overflow-hidden rounded-full">

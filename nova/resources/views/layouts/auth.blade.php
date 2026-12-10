@@ -64,7 +64,6 @@
         {{ NovaView::renderHook('auth::scripts.before') }}
 
         @filamentScripts(withCore: true)
-        @fluxScripts
         @novaAdminScripts
         @stack('scripts')
 
