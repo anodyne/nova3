@@ -31,6 +31,11 @@
     {{ NovaView::renderHook('admin::styles.after') }}
     {{ NovaView::renderHook('admin::head-scripts.before') }}
 
+    {{-- Filament's script toggles the dark class from this key, so keep it in step with the user's preference --}}
+    <script>
+        localStorage.setItem('filament:theme:mode', @js(auth()->user()->preferences->appearance->value));
+    </script>
+
     @stack('headScripts')
 
     {{ NovaView::renderHook('admin::head-scripts.after') }}
@@ -283,38 +288,67 @@
         </x-sidebar.item>
     </x-sidebar.nav>
 
-    <x-dropdown position="top" align="start" class="max-lg:hidden">
-        <x-slot name="trigger">
-            <flux:sidebar.profile
-                :avatar="auth()->user()->avatar_url"
+    <x-dropdown class="max-lg:hidden">
+        <x-dropdown.trigger
+            unstyled
+            class="group flex w-full items-center rounded-lg p-1 outline-none hover:bg-zinc-800/5 focus-visible:outline-2 focus-visible:outline-zinc-950 data-open:bg-zinc-800/5 dark:hover:bg-white/10 dark:focus-visible:outline-white dark:data-open:bg-white/10"
+        >
+            <flux:avatar
+                size="sm"
+                :src="auth()->user()->avatar_url"
                 :name="auth()->user()->name"
                 :circle="settings('appearance.avatarShape') === AvatarShape::Circle"
-                icon:trailing="chevron-up-down"
+                class="shrink-0"
             />
-        </x-slot>
 
-        <x-dropdown.item :href="route('admin.account.edit')" :icon="Tabler::User">My account</x-dropdown.item>
-        <x-dropdown.item :href="route('admin.account.notifications')" :icon="Tabler::Bell">
-            My notifications
-        </x-dropdown.item>
+            <span
+                class="mx-2 truncate text-sm font-medium text-zinc-500 group-hover:text-zinc-800 dark:text-white/80 dark:group-hover:text-white"
+            >
+                {{ auth()->user()->name }}
+            </span>
 
-        <flux:menu.separator/>
+            <span class="ms-auto flex size-8 shrink-0 items-center justify-center">
+                <x-icon
+                    :name="Tabler::Selector"
+                    size="size-4"
+                    class="text-zinc-400 group-hover:text-zinc-800 dark:text-white/80 dark:group-hover:text-white"
+                />
+            </span>
+        </x-dropdown.trigger>
 
-        <livewire:users-admin-appearance/>
+        <x-dropdown.menu side="top" align="start">
+            <x-dropdown.item :href="route('admin.account.edit')">
+                <x-dropdown.icon :icon="Tabler::User" />
+                My account
+            </x-dropdown.item>
+            <x-dropdown.item :href="route('admin.account.notifications')">
+                <x-dropdown.icon :icon="Tabler::Bell" />
+                My notifications
+            </x-dropdown.item>
 
-        <flux:menu.separator/>
+            <x-dropdown.separator />
 
-        <x-dropdown.item
-            :href="route('admin.characters.index', ['only_my_characters' => true])"
-            :icon="Tabler::MasksTheater"
-        >
-            My characters
-        </x-dropdown.item>
+            <livewire:users-admin-appearance />
 
-        <flux:menu.separator/>
+            <x-dropdown.separator />
 
-        <x-dropdown.item :post-to-url="route('logout')" :icon="Tabler::Logout">Sign out</x-dropdown.item>
+            <x-dropdown.item :href="route('admin.characters.index', ['only_my_characters' => true])">
+                <x-dropdown.icon :icon="Tabler::MasksTheater" />
+                My characters
+            </x-dropdown.item>
+
+            <x-dropdown.separator />
+
+            <x-dropdown.item form="admin-logout-form">
+                <x-dropdown.icon :icon="Tabler::Logout" />
+                Sign out
+            </x-dropdown.item>
+        </x-dropdown.menu>
     </x-dropdown>
+
+    <form id="admin-logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+        @csrf
+    </form>
 </x-sidebar>
 
 <main class="flex flex-1 flex-col pb-2 [grid-area:main] lg:min-w-0 lg:pt-2 lg:pr-2" data-flux-main>
@@ -347,7 +381,6 @@
 {{ NovaView::renderHook('admin::scripts.before') }}
 
 @filamentScripts(withCore: true)
-@fluxScripts
 @novaAdminScripts
 @stack('scripts')
 
