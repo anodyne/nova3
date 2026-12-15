@@ -12,22 +12,27 @@ use function Pest\Livewire\livewire;
 uses()->group('foundation', 'modals');
 
 describe('modal chrome', function () {
-    it('renders a modal inside the overlay stack', function () {
+    it('renders a modal as a dialog named by its title', function () {
         livewire(AvatarEditor::class)
             ->assertOk()
-            ->assertSeeHtml('x-bind="modalAttributes"');
+            ->assertSeeHtml('<ui-dialog')
+            ->assertSeeHtml('<ui-dialog-content')
+            ->assertSeeHtml('<ui-dialog-title');
     });
 
-    it('renders a slide over inside the overlay stack', function () {
+    it('renders a slide over as a drawer from the trailing edge', function () {
         livewire(PostSummaryEditor::class, ['summary' => null])
             ->assertOk()
-            ->assertSeeHtml('x-bind="modalAttributes"');
+            ->assertSeeHtml('<ui-drawer')
+            ->assertSeeHtml('side="end"')
+            ->assertSeeHtml('<ui-drawer-title');
     });
 
-    it('renders a chrome-less modal inside the overlay stack', function () {
+    it('renders a chrome-less modal as a dialog with its own label', function () {
         livewire(GlobalSearch::class)
             ->assertOk()
-            ->assertSeeHtml('x-bind="modalAttributes"');
+            ->assertSeeHtml('<ui-dialog')
+            ->assertSeeHtml('aria-label="Search"');
     });
 
     it('opens global search without a search term', function () {
@@ -54,12 +59,12 @@ describe('modal chrome', function () {
     it('renders a slide over full height so it spans the trailing edge', function () {
         livewire(PostSummaryEditor::class, ['summary' => null])
             ->assertOk()
-            ->assertSeeHtml('h-full');
+            ->assertSeeHtml('h-dvh');
     });
 
-    it('renders a close control wired to the overlay', function () {
+    it('renders a close control that closes the dialog', function () {
         livewire(AvatarEditor::class)
             ->assertOk()
-            ->assertSeeHtml('x-modal:close');
+            ->assertSeeHtml('<ui-dialog-close>');
     });
 });

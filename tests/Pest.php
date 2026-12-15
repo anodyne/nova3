@@ -13,7 +13,7 @@ pest()
         $this->withoutVite();
         $this->freezeTime();
     })
-    ->in('Feature', 'Unit');
+    ->in('Browser', 'Feature', 'Unit');
 
 function createUser(array $attributes = [], mixed $permissions = '', bool $admin = false)
 {

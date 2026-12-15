@@ -24,6 +24,8 @@ import "@ui-sdk/web/checkbox";
 import "@ui-sdk/web/combobox";
 import "@ui-sdk/web/field";
 import "@ui-sdk/web/date-picker";
+import "@ui-sdk/web/dialog";
+import "@ui-sdk/web/drawer";
 import "@ui-sdk/web/input";
 import "@ui-sdk/web/textarea";
 import "@ui-sdk/web/label";

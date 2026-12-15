@@ -351,7 +351,8 @@
     </form>
 </x-sidebar>
 
-<main class="flex flex-1 flex-col pb-2 [grid-area:main] lg:min-w-0 lg:pt-2 lg:pr-2" data-flux-main>
+{{-- An Alpine scope, so x-on and other Alpine attributes work in page content outside Livewire components --}}
+<main x-data class="flex flex-1 flex-col pb-2 [grid-area:main] lg:min-w-0 lg:pt-2 lg:pr-2" data-flux-main>
     <div
         class="relative grow lg:rounded-xl lg:bg-white lg:shadow-sm lg:ring-1 lg:ring-gray-950/5 dark:lg:bg-gray-950 dark:lg:ring-white/5"
     >

@@ -1,4 +1,4 @@
-<x-modal.bare :size-class="$this->sizeClass()">
+<x-modal.bare :size-class="$this->sizeClass()" aria-label="Search">
     <x-panel variant="well" class="transform shadow-2xl">
         <x-panel>
             <div class="grid grid-cols-[auto_1fr_auto] px-4">
