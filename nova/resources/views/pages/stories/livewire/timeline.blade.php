@@ -5,15 +5,15 @@
         <x-spacing>
             <div class="flex items-center gap-8">
                 <div class="flex max-w-fit gap-2">
-                    <x-select wire:model.live="sortField" class="max-w-fit">
-                        <option value="order_column">Sort by timeline order</option>
-                        <option value="started_at">Sort by start date</option>
-                        <option value="ended_at">Sort by end date</option>
+                    <x-select wire:model.live="sortField" class="max-w-fit" aria-label="Sort by">
+                        <x-select.item value="order_column">Sort by timeline order</x-select.item>
+                        <x-select.item value="started_at">Sort by start date</x-select.item>
+                        <x-select.item value="ended_at">Sort by end date</x-select.item>
                     </x-select>
 
-                    <x-select wire:model.live="sortDirection" class="max-w-fit">
-                        <option value="desc">Newest first</option>
-                        <option value="asc">Oldest first</option>
+                    <x-select wire:model.live="sortDirection" class="max-w-fit" aria-label="Sort direction">
+                        <x-select.item value="desc">Newest first</x-select.item>
+                        <x-select.item value="asc">Oldest first</x-select.item>
                     </x-select>
                 </div>
 

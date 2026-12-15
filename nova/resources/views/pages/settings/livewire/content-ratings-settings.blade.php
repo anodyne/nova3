@@ -39,11 +39,15 @@
                     </x-callout.warning>
                 @endif
 
-                <x-radio.group wire:model.numeric.live="form.warningThreshold" variant="segmented">
-                    @foreach (ContentRatingValue::casesForGameThreshold() as $rating)
-                        <x-radio :value="$rating->value" :label="$rating->getLabelForThreshold()" />
-                    @endforeach
-                </x-radio.group>
+                <div>
+                    <x-segmented-control wire:model.numeric.live="form.warningThreshold">
+                        @foreach (ContentRatingValue::casesForGameThreshold() as $rating)
+                            <x-segmented-control.item :value="$rating->value">
+                                {{ $rating->getLabelForThreshold() }}
+                            </x-segmented-control.item>
+                        @endforeach
+                    </x-segmented-control>
+                </div>
             </x-field>
 
             <x-input label="Warning message" wire:model.blur="form.warningThresholdMessage" />

@@ -13,13 +13,17 @@
                 <x-input.email name="email" wire:model.live.debounce="form.email" />
             </x-field>
 
-            <x-select label="Pronouns" name="pronouns" class="w-auto" wire:model.live="form.pronouns">
-                <option value="none">Prefer not to share</option>
-                <option value="male">He/Him</option>
-                <option value="female">She/Her</option>
-                <option value="neutral">They/Them</option>
-                <option value="other">Other pronouns not listed (please specify)</option>
-            </x-select>
+            <x-field name="pronouns">
+                <x-field.label>Pronouns</x-field.label>
+
+                <x-select class="max-w-fit" wire:model.live="form.pronouns">
+                    <x-select.item value="none">Prefer not to share</x-select.item>
+                    <x-select.item value="male">He/Him</x-select.item>
+                    <x-select.item value="female">She/Her</x-select.item>
+                    <x-select.item value="neutral">They/Them</x-select.item>
+                    <x-select.item value="other">Other pronouns not listed (please specify)</x-select.item>
+                </x-select>
+            </x-field>
 
             @if ($form->pronouns === 'other')
                 <div class="space-y-6">
@@ -95,11 +99,24 @@
         </x-fieldset.heading>
 
         <x-fieldset.group constrained>
-            <x-select variant="listbox" placeholder="Choose a timezone" wire:model="form.timezone" searchable>
-                @foreach ($timezones as $tz)
-                    <option value="{{ $tz->id }}">{{ $tz->name }}</option>
-                @endforeach
-            </x-select>
+            <x-field>
+                <x-field.label>Timezone</x-field.label>
+
+                <x-select wire:model="form.timezone" placeholder="Choose a timezone">
+                    <x-select.trigger />
+
+                    <x-select.content>
+                        <x-select.input placeholder="Search timezones..." />
+                        <x-select.empty>No timezones found</x-select.empty>
+
+                        <x-select.list>
+                            @foreach ($timezones as $tz)
+                                <x-select.item value="{{ $tz->id }}">{{ $tz->name }}</x-select.item>
+                            @endforeach
+                        </x-select.list>
+                    </x-select.content>
+                </x-select>
+            </x-field>
 
             <x-field>
                 <x-field.label>Admin appearance mode</x-field.label>

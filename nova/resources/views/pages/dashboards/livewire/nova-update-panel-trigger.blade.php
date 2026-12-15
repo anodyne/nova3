@@ -4,7 +4,7 @@
         'group relative isolate inline-flex items-center gap-3 text-sm',
         '-mr-3' => $trailingText,
     ])
-    wire:slide-over="nova-update-panel"
+    wire:click="$dispatch('modal-open', { modal: 'nova-update-panel' })"
 >
     <div
         @class([

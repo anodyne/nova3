@@ -25,7 +25,7 @@ readonly class AssignUserRolesData extends Bag
     protected static function fromRequest(Request $request): array
     {
         return [
-            'roles' => explode(',', $request->input('assigned_roles', '') ?? ''),
+            'roles' => array_values(array_filter($request->array('assigned_roles'), filled(...))),
         ];
     }
 }

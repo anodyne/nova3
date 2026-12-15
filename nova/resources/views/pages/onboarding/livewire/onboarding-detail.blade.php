@@ -19,7 +19,7 @@
                 >
                     <div class="mr-4 flex shrink-0">
                         <div class="flex h-8 items-center">
-                            <x-checkbox wire:model.live="stepsData.{{ $step->key() }}"></x-checkbox>
+                            <x-checkbox wire:model.live="stepsData.{{ $step->key() }}" :aria-label="$step->label()" />
                         </div>
                     </div>
 
@@ -62,29 +62,31 @@
     </x-panel>
 
     <x-panel.footer>
-        <x-dropdown class="max-w-80">
-            <x-slot name="trigger">
+        <x-dropdown>
+            <x-dropdown.trigger>
                 <x-button type="button" variant="subtle" inset="left top bottom">Finish onboarding process</x-button>
-            </x-slot>
+            </x-dropdown.trigger>
 
-            <x-dropdown.group>
-                @if ($percentComplete < 100)
-                    <x-dropdown.text>
-                        You have not completed all the steps of this checklist. Are you sure you want to complete this
-                        onboarding checklist?
-                    </x-dropdown.text>
-                @else
-                    <x-dropdown.text>Are you sure you want to complete this onboarding checklist?</x-dropdown.text>
-                @endif
-            </x-dropdown.group>
+            <x-dropdown.menu class="max-w-80">
+                <x-dropdown.group>
+                    @if ($percentComplete < 100)
+                        <x-dropdown.text>
+                            You have not completed all the steps of this checklist. Are you sure you want to complete this
+                            onboarding checklist?
+                        </x-dropdown.text>
+                    @else
+                        <x-dropdown.text>Are you sure you want to complete this onboarding checklist?</x-dropdown.text>
+                    @endif
+                </x-dropdown.group>
 
-            <x-dropdown.group>
-                <x-dropdown.item type="button" wire:click="finish"><x-dropdown.icon :icon="Tabler::Check" />Finish</x-dropdown.item>
-                <x-dropdown.item type="button" x-on:click.prevent="$dispatch('dropdown-close')">
-                    <x-dropdown.icon :icon="Tabler::Ban" />
-                    Cancel
-                </x-dropdown.item>
-            </x-dropdown.group>
+                <x-dropdown.group>
+                    <x-dropdown.item wire:select="finish"><x-dropdown.icon :icon="Tabler::Check" />Finish</x-dropdown.item>
+                    <x-dropdown.item>
+                        <x-dropdown.icon :icon="Tabler::Ban" />
+                        Cancel
+                    </x-dropdown.item>
+                </x-dropdown.group>
+            </x-dropdown.menu>
         </x-dropdown>
     </x-panel.footer>
 </x-panel>

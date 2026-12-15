@@ -22,57 +22,56 @@
                     x-data="{ linkType: {{ Js::from(old('link_type', $menuItem->link_type->value)) }} }"
                     constrained
                 >
-                    <x-radio.group x-model="linkType">
-                        <x-radio
-                            label="Link to a Nova page"
-                            description="Choose a Nova page to link to"
-                            name="link_type"
-                            :value="LinkType::Page->value"
-                        />
+                    <x-radio.group x-model="linkType" name="link_type" aria-label="Link type">
+                        <x-field data-variant="inline">
+                            <x-radio :value="LinkType::Page->value" />
+                            <div>
+                                <x-field.label>Link to a Nova page</x-field.label>
+                                <x-field.description>Choose a Nova page to link to</x-field.description>
+                            </div>
+                        </x-field>
 
-                        <x-radio
-                            label="Link to a URL"
-                            description="Create a link directly to a URL"
-                            name="link_type"
-                            :value="LinkType::Url->value"
-                        />
+                        <x-field data-variant="inline">
+                            <x-radio :value="LinkType::Url->value" />
+                            <div>
+                                <x-field.label>Link to a URL</x-field.label>
+                                <x-field.description>Create a link directly to a URL</x-field.description>
+                            </div>
+                        </x-field>
                     </x-radio.group>
 
                     <x-input label="Label" name="label" :value="old('label', $menuItem->label)"/>
 
-                    <x-select
-                        label="Page"
-                        description="You can only choose pages intended for the public site to link to"
-                        name="page_id"
-                        x-show="linkType === 'page'"
-                        x-cloak
-                    >
-                        <option value="">Do not use a page</option>
-                        @foreach ($pages as $page)
-                            <option
-                                value="{{ $page->id }}"
-                                @selected(old('page_id', $menuItem->page_id) === $page->id)
-                            >
-                                {{ $page->name }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="page_id" x-show="linkType === 'page'" x-cloak>
+                        <x-field.label>Page</x-field.label>
+                        <x-field.description>You can only choose pages intended for the public site to link to</x-field.description>
+
+                        <x-select placeholder="Do not use a page" :default-value="old('page_id', $menuItem->page_id)">
+                            <x-select.item value="">Do not use a page</x-select.item>
+                            @foreach ($pages as $page)
+                                <x-select.item value="{{ $page->id }}">
+                                    {{ $page->name }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-field x-show="linkType === 'url'" x-cloak>
                         <x-field.label>URL</x-field.label>
                         <x-field.input name="url" :value="old('url', $menuItem->url)"/>
                     </x-field>
 
-                    <x-select label="Open in" name="target">
-                        @foreach (LinkTarget::toOptions() as $value => $target)
-                            <option
-                                value="{{ $value }}"
-                                @selected(old('target', $menuItem->target->value === $value))
-                            >
-                                {{ $target }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="target">
+                        <x-field.label>Open in</x-field.label>
+
+                        <x-select :default-value="old('target', $menuItem->target->value)">
+                            @foreach (LinkTarget::toOptions() as $value => $target)
+                                <x-select.item value="{{ $value }}">
+                                    {{ $target }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-field>
                         <x-field.label>Icon</x-field.label>
@@ -81,21 +80,19 @@
                         </div>
                     </x-field>
 
-                    <x-select
-                        label="Parent menu item"
-                        description="You can nest menu items and create a simple dropdown menu (one level deep only) by selecting a parent menu item"
-                        name="parent_id"
-                    >
-                        <option value="">No parent menu item</option>
-                        @foreach ($parentMenuItems as $parentItem)
-                            <option
-                                value="{{ $parentItem->id }}"
-                                @selected(old('parent_id', $menuItem->parent_id) === $parentItem->id)
-                            >
-                                {{ $parentItem->label }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="parent_id">
+                        <x-field.label>Parent menu item</x-field.label>
+                        <x-field.description>You can nest menu items and create a simple dropdown menu (one level deep only) by selecting a parent menu item</x-field.description>
+
+                        <x-select placeholder="No parent menu item" :default-value="old('parent_id', $menuItem->parent_id)">
+                            <x-select.item value="">No parent menu item</x-select.item>
+                            @foreach ($parentMenuItems as $parentItem)
+                                <x-select.item value="{{ $parentItem->id }}">
+                                    {{ $parentItem->label }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-field data-variant="inline">
                         <x-switch name="status" :default-checked="old('status', $menuItem->status === BasicStatus::Active)" />

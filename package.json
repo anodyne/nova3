@@ -19,7 +19,6 @@
         "@jaames/iro": "^5.5.2",
         "@nextapps-be/livewire-sortablejs": "^0.2.3",
         "@ryangjchandler/alpine-clipboard": "^2.3.0",
-        "@ryangjchandler/alpine-tooltip": "^2.0.1",
         "@tailwindcss/postcss": "^4.3.3",
         "@tailwindplus/elements": "^1.0.22",
         "@tiptap/core": "^2.27.3",
@@ -51,7 +50,6 @@
         "resolve-url-loader": "^5.0.0",
         "shepherd.js": "^14.5.1",
         "sortablejs": "^1.15.7",
-        "tippy.js": "^6.3.7",
         "truecropper": "^1.0.3"
     },
     "devDependencies": {

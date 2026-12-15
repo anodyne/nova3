@@ -1,31 +1,34 @@
 <div>
     <x-dropdown>
-        <x-slot name="trigger">
-            <x-button icon:trailing="chevron-down">
-                <div class="flex items-center gap-2">
-                    @if ($selectedRank)
-                        <x-rank :rank="$selectedRank" />
-                    @endif
+        <x-dropdown.trigger>
+            @if ($selectedRank)
+                <x-rank :rank="$selectedRank" />
+            @endif
 
-                    <x-heading>{{ $selectedRank->name?->name ?? 'Choose a rank' }}</x-heading>
-                </div>
-            </x-button>
-        </x-slot>
+            <span>{{ $selectedRank->name?->name ?? 'Choose a rank' }}</span>
 
-        @foreach ($rankGroups as $group)
-            <flux:menu.submenu :heading="$group->name">
-                <flux:menu.radio.group wire:model.live="selected">
-                    @foreach ($group->ranks as $rank)
-                        <flux:menu.radio :value="$rank->id">
-                            <div class="flex items-center gap-2">
-                                <x-rank :$rank />
-                                <span>{{ $rank->name?->name }}</span>
-                            </div>
-                        </flux:menu.radio>
-                    @endforeach
-                </flux:menu.radio.group>
-            </flux:menu.submenu>
-        @endforeach
+            <x-icon :name="Tabler::ChevronDown" size="sm" class="text-zinc-400" />
+        </x-dropdown.trigger>
+
+        <x-dropdown.menu>
+            @foreach ($rankGroups as $group)
+                <x-dropdown.sub>
+                    <x-dropdown.sub-trigger>{{ $group->name }}</x-dropdown.sub-trigger>
+
+                    <x-dropdown.sub-content>
+                        {{-- Each group shares the model, so a rank chosen in one group clears the others --}}
+                        <x-dropdown.radio-group wire:model.live="selected">
+                            @foreach ($group->ranks as $rank)
+                                <x-dropdown.radio-item :value="$rank->id" :label="$rank->name?->name">
+                                    <x-rank :$rank />
+                                    <span>{{ $rank->name?->name }}</span>
+                                </x-dropdown.radio-item>
+                            @endforeach
+                        </x-dropdown.radio-group>
+                    </x-dropdown.sub-content>
+                </x-dropdown.sub>
+            @endforeach
+        </x-dropdown.menu>
     </x-dropdown>
 
     <input type="hidden" name="rank_id" value="{{ $selected }}" />

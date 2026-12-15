@@ -77,11 +77,11 @@
         <x-panel.footer class="flex flex-wrap items-center gap-2 text-xs" size="row-sm">
             <p class="font-medium">Show results for:</p>
     
-            <x-checkbox.group wire:model.live="categories" variant="pills">
-                <x-checkbox class="text-xs" value="announcements" label="Announcements"/>
-                <x-checkbox class="text-xs" value="characters" label="Characters"/>
-                <x-checkbox class="text-xs" value="stories" label="Stories"/>
-                <x-checkbox class="text-xs" value="posts" label="Story posts"/>
+            <x-checkbox.group wire:model.live="categories" class="flex-row flex-wrap gap-2" aria-label="Show results for">
+                <x-checkbox.pill value="announcements">Announcements</x-checkbox.pill>
+                <x-checkbox.pill value="characters">Characters</x-checkbox.pill>
+                <x-checkbox.pill value="stories">Stories</x-checkbox.pill>
+                <x-checkbox.pill value="posts">Story posts</x-checkbox.pill>
             </x-checkbox.group>
         </x-panel.footer>
     </x-panel>

@@ -9,54 +9,54 @@
         </x-input>
 
         <x-dropdown>
-            <x-slot name="trigger">
-                <x-button>
-                    <x-icon :name="Tabler::ArrowsSort" size="sm"/>
-                    Sort by
-                </x-button>
-            </x-slot>
+            <x-dropdown.trigger>
+                <x-icon :name="Tabler::ArrowsSort" size="sm"/>
+                Sort by
+            </x-dropdown.trigger>
 
-            <flux:menu.radio.group wire:model.live="sort">
-                @foreach (PostSorting::cases() as $sorting)
-                    <flux:menu.radio :value="$sorting->value">{{ $sorting->getLabel() }}</flux:menu.radio>
-                @endforeach
-            </flux:menu.radio.group>
+            <x-dropdown.menu>
+                <x-dropdown.radio-group wire:model.live="sort">
+                    @foreach (PostSorting::cases() as $sorting)
+                        <x-dropdown.radio-item :value="$sorting->value">{{ $sorting->getLabel() }}</x-dropdown.radio-item>
+                    @endforeach
+                </x-dropdown.radio-group>
+            </x-dropdown.menu>
         </x-dropdown>
 
         <x-dropdown>
-            <x-slot name="trigger">
-                <x-button>
-                    <x-icon :name="Tabler::PencilCog" size="sm"/>
-                    Post types
-                    <x-badge>{{ count($types) }}</x-badge>
-                </x-button>
-            </x-slot>
+            <x-dropdown.trigger>
+                <x-icon :name="Tabler::PencilCog" size="sm"/>
+                Post types
+                <x-badge>{{ count($types) }}</x-badge>
+            </x-dropdown.trigger>
 
-            <flux:menu.checkbox.group wire:model.live="types" keep-open>
-                @foreach ($postTypes as $types)
-                    <flux:menu.checkbox :value="$types->id">{{ $types->name }}</flux:menu.checkbox>
-                @endforeach
-            </flux:menu.checkbox.group>
+            <x-dropdown.menu>
+                <x-dropdown.group wire:model.live="types">
+                    @foreach ($postTypes as $types)
+                        <x-dropdown.checkbox-item :value="$types->id">{{ $types->name }}</x-dropdown.checkbox-item>
+                    @endforeach
+                </x-dropdown.group>
+            </x-dropdown.menu>
         </x-dropdown>
 
         @if ($multiStory)
             <x-dropdown>
-                <x-slot name="trigger">
-                    <x-button>
-                        <x-icon :name="Tabler::Book2" size="sm"/>
-                        Story
+                <x-dropdown.trigger>
+                    <x-icon :name="Tabler::Book2" size="sm"/>
+                    Story
 
-                        @if (filled($selected))
-                            <x-icon.micro.check-circle class="text-primary-500 size-4"/>
-                        @endif
-                    </x-button>
-                </x-slot>
+                    @if (filled($selected))
+                        <x-icon :name="Tabler::CircleCheckFilled" size="sm" class="text-primary-500" />
+                    @endif
+                </x-dropdown.trigger>
 
-                <flux:menu.radio.group wire:model.numeric.live="selected">
-                    @foreach ($stories as $filterStory)
-                        <flux:menu.radio :value="$filterStory->id">{{ $filterStory->title }}</flux:menu.radio>
-                    @endforeach
-                </flux:menu.radio.group>
+                <x-dropdown.menu>
+                    <x-dropdown.radio-group wire:model.live="selected">
+                        @foreach ($stories as $filterStory)
+                            <x-dropdown.radio-item :value="$filterStory->id">{{ $filterStory->title }}</x-dropdown.radio-item>
+                        @endforeach
+                    </x-dropdown.radio-group>
+                </x-dropdown.menu>
             </x-dropdown>
         @endif
 

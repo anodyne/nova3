@@ -23,16 +23,17 @@
                 <x-fieldset.group constrained>
                     <x-input label="Name" name="name" :value="old('name', $position->name)" />
 
-                    <x-select label="Department" name="department_id">
-                        @foreach ($departments as $department)
-                            <option
-                                value="{{ $department->id }}"
-                                @selected($department->id == old('department_id', $position->department_id))
-                            >
-                                {{ $department->name }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="department_id">
+                        <x-field.label>Department</x-field.label>
+
+                        <x-select :default-value="old('department_id', $position->department_id)">
+                            @foreach ($departments as $department)
+                                <x-select.item value="{{ $department->id }}">
+                                    {{ $department->name }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-field name="description">
                         <x-field.label>Description</x-field.label>

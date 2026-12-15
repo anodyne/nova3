@@ -148,11 +148,18 @@
                                     {{ $category->label }}
 
                                     @if (filled($category->hint))
-                                        <div x-tooltip.raw="{{ $category->hint }}">
-                                            <x-icon.micro.question-mark-circle
-                                                class="text-gray-400 dark:text-gray-500"
-                                            ></x-icon.micro.question-mark-circle>
-                                        </div>
+                                        <x-tooltip toggleable>
+                                            <x-tooltip.trigger>
+                                                <button
+                                                    type="button"
+                                                    class="flex rounded-full text-gray-400 outline-offset-1 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-primary-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                                >
+                                                    <x-icon.micro.question-mark-circle></x-icon.micro.question-mark-circle>
+                                                </button>
+                                            </x-tooltip.trigger>
+
+                                            <x-tooltip.content>{{ $category->hint }}</x-tooltip.content>
+                                        </x-tooltip>
                                     @endif
                                 </div>
                                 <div class="absolute inset-x-8 mt-4 h-px bg-gray-900/10 dark:bg-white/10"></div>

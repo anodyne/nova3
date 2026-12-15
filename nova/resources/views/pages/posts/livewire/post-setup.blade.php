@@ -43,15 +43,11 @@
                     @else
                         <div>
                             <div class="flex items-center gap-2">
-                                <x-select wire:model.live="storyId">
-                                    <option value="">Choose a story</option>
+                                <x-select wire:model.live="storyId" placeholder="Choose a story" aria-label="Story">
                                     @foreach ($currentStories as $currentStory)
-                                        <option
-                                            value="{{ $currentStory->id }}"
-                                            wire:key="story-{{ $currentStory->id }}"
-                                        >
+                                        <x-select.item value="{{ $currentStory->id }}" wire:key="story-{{ $currentStory->id }}">
                                             {{ $currentStory->title }}
-                                        </option>
+                                        </x-select.item>
                                     @endforeach
                                 </x-select>
                             </div>
@@ -100,15 +96,11 @@
                     @else
                         <div>
                             <div class="flex items-center gap-2">
-                                <x-select wire:model.live="postTypeId">
-                                    <option value="">Choose a post type</option>
+                                <x-select wire:model.live="postTypeId" placeholder="Choose a post type" aria-label="Post type">
                                     @foreach ($availablePostTypes as $availablePostType)
-                                        <option
-                                            value="{{ $availablePostType->id }}"
-                                            wire:key="post-type-{{ $availablePostType->id }}"
-                                        >
+                                        <x-select.item value="{{ $availablePostType->id }}" wire:key="post-type-{{ $availablePostType->id }}">
                                             {{ $availablePostType->name }}
-                                        </option>
+                                        </x-select.item>
                                     @endforeach
                                 </x-select>
                             </div>
@@ -164,15 +156,11 @@
                     @else
                         <div>
                             <div class="flex items-center gap-2">
-                                <x-select wire:model.live="characterId">
-                                    <option value="">Choose a character</option>
+                                <x-select wire:model.live="characterId" placeholder="Choose a character" aria-label="Character">
                                     @foreach ($characters as $character)
-                                        <option
-                                            value="{{ $character->id }}"
-                                            wire:key="character-{{ $character->id }}"
-                                        >
+                                        <x-select.item value="{{ $character->id }}" wire:key="character-{{ $character->id }}">
                                             {{ $character->display_name }}
-                                        </option>
+                                        </x-select.item>
                                     @endforeach
                                 </x-select>
                             </div>

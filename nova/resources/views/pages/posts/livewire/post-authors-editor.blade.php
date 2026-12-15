@@ -19,17 +19,21 @@
                     <x-panel variant="inset">
                         @if ($canAddAuthors)
                             <x-spacing size="3xs" class="relative">
-                                <x-select
-                                    wire:model.live.debounce="selected"
-                                    variant="combobox"
-                                    :placeholder="$authorSearchPlaceholder"
-                                    clearable
-                                >
-                                    @foreach ($filteredCharacters as $model)
-                                        <x-select.option :value="$model->id">
-                                            {{ $model->display_name }}
-                                        </x-select.option>
-                                    @endforeach
+                                <x-select wire:model.live="selected" :placeholder="$authorSearchPlaceholder">
+                                    <x-select.trigger />
+
+                                    <x-select.content>
+                                        <x-select.input placeholder="Search characters..." />
+                                        <x-select.empty>No characters found</x-select.empty>
+
+                                        <x-select.list>
+                                            @foreach ($filteredCharacters as $model)
+                                                <x-select.item :value="$model->id">
+                                                    {{ $model->display_name }}
+                                                </x-select.item>
+                                            @endforeach
+                                        </x-select.list>
+                                    </x-select.content>
                                 </x-select>
                             </x-spacing>
                         @endif
@@ -52,13 +56,15 @@
                                             @if ($characterAuthor->type === 'support')
                                                 <x-select
                                                     wire:model.live="characterAuthorsPivotData.{{ $characterAuthor->id }}.user_id"
+                                                    placeholder="Select a user (optional)"
+                                                    aria-label="User for {{ $characterAuthor->name }}"
                                                 >
-                                                    <option value="">Select a user (optional)</option>
+                                                    <x-select.item value="">No user</x-select.item>
 
                                                     @foreach ($allUsers as $user)
-                                                        <option value="{{ $user->id }}">
+                                                        <x-select.item value="{{ $user->id }}">
                                                             {{ $user->name }}
-                                                        </option>
+                                                        </x-select.item>
                                                     @endforeach
                                                 </x-select>
                                             @else
@@ -68,16 +74,13 @@
                                                     <div>
                                                         <x-select
                                                             wire:model.live="characterAuthorsPivotData.{{ $characterAuthor->id }}.user_id"
+                                                            placeholder="Select an assigned user"
+                                                            aria-label="User for {{ $characterAuthor->name }}"
                                                         >
-                                                            <option value="">Select an assigned user</option>
-
                                                             @foreach ($characterAuthor->activeUsers as $user)
-                                                                <option
-                                                                    value="{{ $user->id }}"
-                                                                    wire:key="c-{{ $characterAuthor->id }}-u-{{ $user->id }}"
-                                                                >
+                                                                <x-select.item value="{{ $user->id }}" wire:key="c-{{ $characterAuthor->id }}-u-{{ $user->id }}">
                                                                     {{ $user->name }}
-                                                                </option>
+                                                                </x-select.item>
                                                             @endforeach
                                                         </x-select>
 
@@ -90,8 +93,8 @@
                                                 @endif
                                             @endif
 
-                                            <x-dropdown placement="bottom end">
-                                                <x-slot name="trigger">
+                                            <x-dropdown>
+                                                <x-dropdown.trigger>
                                                     <x-button
                                                         type="button"
                                                         variant="subtle"
@@ -101,35 +104,30 @@
                                                     >
                                                         <x-icon :name="Tabler::Trash" size="md" />
                                                     </x-button>
-                                                </x-slot>
+                                                </x-dropdown.trigger>
 
-                                                <x-dropdown.group>
-                                                    <x-dropdown.text>
-                                                        Are you sure you want to remove
-                                                        <strong>
-                                                            {{ $characterAuthor->name }}
-                                                        </strong>
-                                                        as an author of this post?
-                                                    </x-dropdown.text>
-                                                </x-dropdown.group>
+                                                <x-dropdown.menu align="end">
+                                                    <x-dropdown.group>
+                                                        <x-dropdown.text>
+                                                            Are you sure you want to remove
+                                                            <strong>
+                                                                {{ $characterAuthor->name }}
+                                                            </strong>
+                                                            as an author of this post?
+                                                        </x-dropdown.text>
+                                                    </x-dropdown.group>
 
-                                                <x-dropdown.group>
-                                                    <x-dropdown.item
-                                                        type="button"
-                                                        wire:click="removeCharacterAuthor({{ $characterAuthor->id }})"
-                                                        variant="danger"
-                                                    >
-                                                        <x-dropdown.icon :icon="Tabler::Trash" />
-                                                        Remove
-                                                    </x-dropdown.item>
-                                                    <x-dropdown.item
-                                                        type="button"
-                                                        x-on:click.prevent="$dispatch('dropdown-close')"
-                                                    >
-                                                        <x-dropdown.icon :icon="Tabler::Ban" />
-                                                        Cancel
-                                                    </x-dropdown.item>
-                                                </x-dropdown.group>
+                                                    <x-dropdown.group>
+                                                        <x-dropdown.item wire:select="removeCharacterAuthor({{ $characterAuthor->id }})" destructive>
+                                                            <x-dropdown.icon :icon="Tabler::Trash" />
+                                                            Remove
+                                                        </x-dropdown.item>
+                                                        <x-dropdown.item>
+                                                            <x-dropdown.icon :icon="Tabler::Ban" />
+                                                            Cancel
+                                                        </x-dropdown.item>
+                                                    </x-dropdown.group>
+                                                </x-dropdown.menu>
                                             </x-dropdown>
                                         </div>
                                     </x-spacing>
@@ -148,8 +146,8 @@
                                         <div class="flex items-center gap-4">
                                             <span>{{ $userAuthor->name }}</span>
 
-                                            <x-dropdown placement="bottom end">
-                                                <x-slot name="trigger">
+                                            <x-dropdown>
+                                                <x-dropdown.trigger>
                                                     <x-button
                                                         type="button"
                                                         variant="subtle"
@@ -159,34 +157,29 @@
                                                     >
                                                         <x-icon :name="Tabler::Trash" size="md" />
                                                     </x-button>
-                                                </x-slot>
+                                                </x-dropdown.trigger>
 
-                                                <x-dropdown.group>
-                                                    <x-dropdown.text>
-                                                        Are you sure you want to remove
-                                                        <strong>
-                                                            {{ $userAuthor->name }}
-                                                        </strong>
-                                                        as an author of this post?
-                                                    </x-dropdown.text>
-                                                </x-dropdown.group>
-                                                <x-dropdown.group>
-                                                    <x-dropdown.item
-                                                        type="button"
-                                                        wire:click="removeUserAuthor({{ $userAuthor->id }})"
-                                                        variant="danger"
-                                                    >
-                                                        <x-dropdown.icon :icon="Tabler::Trash" />
-                                                        Remove
-                                                    </x-dropdown.item>
-                                                    <x-dropdown.item
-                                                        type="button"
-                                                        x-on:click.prevent="$dispatch('dropdown-close')"
-                                                    >
-                                                        <x-dropdown.icon :icon="Tabler::Ban" />
-                                                        Cancel
-                                                    </x-dropdown.item>
-                                                </x-dropdown.group>
+                                                <x-dropdown.menu align="end">
+                                                    <x-dropdown.group>
+                                                        <x-dropdown.text>
+                                                            Are you sure you want to remove
+                                                            <strong>
+                                                                {{ $userAuthor->name }}
+                                                            </strong>
+                                                            as an author of this post?
+                                                        </x-dropdown.text>
+                                                    </x-dropdown.group>
+                                                    <x-dropdown.group>
+                                                        <x-dropdown.item wire:select="removeUserAuthor({{ $userAuthor->id }})" destructive>
+                                                            <x-dropdown.icon :icon="Tabler::Trash" />
+                                                            Remove
+                                                        </x-dropdown.item>
+                                                        <x-dropdown.item>
+                                                            <x-dropdown.icon :icon="Tabler::Ban" />
+                                                            Cancel
+                                                        </x-dropdown.item>
+                                                    </x-dropdown.group>
+                                                </x-dropdown.menu>
                                             </x-dropdown>
                                         </div>
                                     </x-spacing>

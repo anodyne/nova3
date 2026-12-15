@@ -2,17 +2,17 @@
 
 <x-modal.slide-over :size-class="$this->sizeClass()" title="Notifications" :icon="Tabler::Bell">
     <nav class="flex items-center justify-between">
-        <x-radio.group wire:model.live="status" variant="segmented" class="max-w-fit">
+        <x-segmented-control wire:model.live="status" aria-label="Notifications to show">
             @foreach (NotificationStatus::cases() as $notificationStatus)
-                <x-radio :value="$notificationStatus->value">
+                <x-segmented-control.item :value="$notificationStatus->value">
                     {{ $notificationStatus->getLabel() }}
 
                     @if ($notificationStatus === NotificationStatus::Unread && $unreadCount > 0)
                         <x-badge color="primary">{{ $unreadCount }}</x-badge>
                     @endif
-                </x-radio>
+                </x-segmented-control.item>
             @endforeach
-        </x-radio.group>
+        </x-segmented-control>
 
         @if ($unreadCount > 0)
             <x-button

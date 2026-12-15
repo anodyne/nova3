@@ -43,3 +43,8 @@ test('it can remove a role', function () {
         ->set('assigned', [$role2->id])
         ->assertSet('assigned', [$role2->id]);
 });
+
+test('it always submits an empty roles entry so clearing every role is saved', function () {
+    livewire(ManageRoles::class)
+        ->assertSeeHtml('<input type="hidden" name="assigned_roles[]" value="" />');
+});

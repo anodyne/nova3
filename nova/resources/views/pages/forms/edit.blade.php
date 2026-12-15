@@ -101,21 +101,18 @@
                                 />
                             </x-field>
 
-                            <x-select
-                                label="Submission title field"
-                                description="Choose the field that will be used in the form submissions list as the title field"
-                                name="options[submissionTitleField]"
-                            >
-                                <option value="">Select a field</option>
-                                @foreach ($fields as $uid => $label)
-                                    <option
-                                        value="{{ $uid }}"
-                                        @selected($form->options?->submissionTitleField === $uid)
-                                    >
-                                        {{ $label }}
-                                    </option>
-                                @endforeach
-                            </x-select>
+                            <x-field name="options[submissionTitleField]">
+                                <x-field.label>Submission title field</x-field.label>
+                                <x-field.description>Choose the field that will be used in the form submissions list as the title field</x-field.description>
+
+                                <x-select placeholder="Select a field" :default-value="$form->options?->submissionTitleField">
+                                    @foreach ($fields as $uid => $label)
+                                        <x-select.item value="{{ $uid }}">
+                                            {{ $label }}
+                                        </x-select.item>
+                                    @endforeach
+                                </x-select>
+                            </x-field>
                         </div>
 
                         <x-field data-variant="inline">

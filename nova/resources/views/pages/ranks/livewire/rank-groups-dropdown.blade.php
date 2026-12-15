@@ -2,10 +2,19 @@
 
 <div>
     <div class="flex w-full items-center gap-2">
-        <x-select variant="listbox" wire:model.live="group" placeholder="Select a rank group" searchable>
-            @foreach ($rankGroups as $rankGroup)
-                <x-select.option :value="$rankGroup->id">{{ $rankGroup->name }}</x-select.option>
-            @endforeach
+        <x-select wire:model.live="group" placeholder="Select a rank group">
+            <x-select.trigger />
+
+            <x-select.content>
+                <x-select.input placeholder="Search rank groups..." />
+                <x-select.empty>No rank groups found</x-select.empty>
+
+                <x-select.list>
+                    @foreach ($rankGroups as $rankGroup)
+                        <x-select.item :value="$rankGroup->id">{{ $rankGroup->name }}</x-select.item>
+                    @endforeach
+                </x-select.list>
+            </x-select.content>
         </x-select>
 
         @can('create', RankGroup::class)

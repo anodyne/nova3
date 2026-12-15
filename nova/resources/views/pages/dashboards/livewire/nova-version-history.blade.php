@@ -12,32 +12,37 @@
                 <div class="w-px bg-gray-200 dark:bg-gray-700"></div>
             </div>
 
-            <flux:tooltip
-                :content="($loop->first || $loop->last || str($version->version)->endsWith('.0')) ? null : $version->version"
-                position="top"
-            >
-                <div class="relative flex h-6 w-14 flex-none items-center justify-center bg-white dark:bg-gray-950">
-                    @if (str($version->version)->endsWith('.0'))
-                        <div
-                            class="rounded-lg bg-gray-950 px-2.5 text-xs/6 font-medium text-white dark:bg-white dark:text-gray-950"
-                        >
-                            {{ $version->series }}
-                        </div>
-                    @else
-                        @if ($loop->first || $loop->last)
-                            <div
-                                class="rounded-lg bg-gray-100 px-2.5 text-xs/6 font-medium text-gray-600 ring-1 ring-gray-300 dark:bg-gray-700 dark:text-gray-400 dark:ring-gray-500"
+            <div class="relative flex h-6 w-14 flex-none items-center justify-center bg-white dark:bg-gray-950">
+                @if (str($version->version)->endsWith('.0'))
+                    <div
+                        class="rounded-lg bg-gray-950 px-2.5 text-xs/6 font-medium text-white dark:bg-white dark:text-gray-950"
+                    >
+                        {{ $version->series }}
+                    </div>
+                @elseif ($loop->first || $loop->last)
+                    <div
+                        class="rounded-lg bg-gray-100 px-2.5 text-xs/6 font-medium text-gray-600 ring-1 ring-gray-300 dark:bg-gray-700 dark:text-gray-400 dark:ring-gray-500"
+                    >
+                        {{ $version->version }}
+                    </div>
+                @else
+                    {{-- The dot's only job is to show its version, so tapping it shows the tip on touch screens --}}
+                    <x-tooltip toggleable>
+                        <x-tooltip.trigger>
+                            <button
+                                type="button"
+                                class="flex size-6 items-center justify-center rounded-full outline-offset-1 focus-visible:outline-2 focus-visible:outline-primary-600"
                             >
-                                {{ $version->version }}
-                            </div>
-                        @else
-                            <div
-                                class="h-1.5 w-1.5 rounded-full bg-gray-100 ring-1 ring-gray-300 dark:bg-gray-700 dark:ring-gray-500"
-                            ></div>
-                        @endif
-                    @endif
-                </div>
-            </flux:tooltip>
+                                <span
+                                    class="size-1.5 rounded-full bg-gray-100 ring-1 ring-gray-300 dark:bg-gray-700 dark:ring-gray-500"
+                                ></span>
+                            </button>
+                        </x-tooltip.trigger>
+
+                        <x-tooltip.content side="top">{{ $version->version }}</x-tooltip.content>
+                    </x-tooltip>
+                @endif
+            </div>
 
             <div class="flex-auto space-y-2 py-0.5">
                 @if ($version->severity !== ReleaseSeverity::Dependency)

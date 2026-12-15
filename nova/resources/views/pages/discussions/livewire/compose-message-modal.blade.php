@@ -6,9 +6,9 @@
                     <x-field>
                         <x-field.label>To</x-field.label>
 
-                        <x-select name="to" wire:model.live="recipients" variant="listbox" multiple>
+                        <x-select name="to" wire:model.live="recipients" multiple placeholder="Choose recipients">
                             @foreach ($users as $user)
-                                <x-select.option value="{{ $user->id }}">{{ $user->name }}</x-select.option>
+                                <x-select.item value="{{ $user->id }}">{{ $user->name }}</x-select.item>
                             @endforeach
                         </x-select>
                     </x-field>

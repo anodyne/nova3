@@ -146,6 +146,23 @@ describe('PostPositionEditor', function () {
             ->assertSet('nextPostId', $nextPost->id);
     });
 
+    test('lists matching posts while searching', function () {
+        $post = Post::factory()->published()->create([
+            'story_id' => $this->post->story_id,
+            'title' => 'Searchable neighbor',
+        ]);
+
+        livewire(PostPositionEditor::class, [
+            'postId' => $this->post->id,
+            'previousId' => null,
+            'nextId' => null,
+        ])
+            ->assertDontSeeHtml("wire:click=\"add('{$post->id}')\"")
+            ->set('search', 'Searchable')
+            ->assertSeeText('Searchable neighbor')
+            ->assertSeeHtml("wire:click=\"add('{$post->id}')\"");
+    });
+
     test('can add a neighbor post', function () {
         $post = Post::factory()->published()->create(['story_id' => $this->post->story_id]);
 

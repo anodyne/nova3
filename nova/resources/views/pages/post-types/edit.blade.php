@@ -64,15 +64,13 @@
                             </x-description>
                         </x-fieldset.heading>
 
-                        <x-radio.group name="visibility" variant="segmented" class="max-w-fit">
-                            @foreach (PostTypeVisibility::cases() as $visibility)
-                                <x-radio
-                                    :label="$visibility->getLabel()"
-                                    :value="$visibility->value"
-                                    :checked="old('visibility', $postType->visibility->value === $visibility->value)"
-                                />
-                            @endforeach
-                        </x-radio.group>
+                        <div>
+                            <x-segmented-control name="visibility" :default-value="old('visibility', $postType->visibility->value)" aria-label="Visibility">
+                                @foreach (PostTypeVisibility::cases() as $visibility)
+                                    <x-segmented-control.item :value="$visibility->value">{{ $visibility->getLabel() }}</x-segmented-control.item>
+                                @endforeach
+                            </x-segmented-control>
+                        </div>
                     </x-fieldset>
 
                     <x-field data-variant="inline">
@@ -244,35 +242,32 @@
                                 />
                             </x-field>
 
-                            <x-select
-                                label="Restrict posting"
-                                description="You can set a specific role a user must have in order to use certain post types"
-                                name="role_id"
-                                class="w-full md:w-2/3"
-                            >
-                                <option value="">No role restrictions</option>
-                                @foreach ($roles as $role)
-                                    <option value="{{ $role->id }}" @selected($postType->role_id === $role->id)>
-                                        {{ $role->display_name }}
-                                    </option>
-                                @endforeach
-                            </x-select>
+                            <x-field name="role_id" class="w-full md:w-2/3">
+                                <x-field.label>Restrict posting</x-field.label>
+                                <x-field.description>You can set a specific role a user must have in order to use certain post types</x-field.description>
 
-                            <x-select
-                                label="Published post editing timeframe"
-                                description="You can set how long after publishing authors can edit the post"
-                                name="options[editTimeframe]"
-                                class="w-full md:w-2/3"
-                            >
-                                @foreach ($editTimeframes as $timeframe => $text)
-                                    <option
-                                        value="{{ $timeframe }}"
-                                        @selected($postType->options->editTimeframe->value === $timeframe)
-                                    >
-                                        {{ $text }}
-                                    </option>
-                                @endforeach
-                            </x-select>
+                                <x-select placeholder="No role restrictions" :default-value="old('role_id', $postType->role_id)">
+                                    <x-select.item value="">No role restrictions</x-select.item>
+                                    @foreach ($roles as $role)
+                                        <x-select.item value="{{ $role->id }}">
+                                            {{ $role->display_name }}
+                                        </x-select.item>
+                                    @endforeach
+                                </x-select>
+                            </x-field>
+
+                            <x-field name="options[editTimeframe]" class="w-full md:w-2/3">
+                                <x-field.label>Published post editing timeframe</x-field.label>
+                                <x-field.description>You can set how long after publishing authors can edit the post</x-field.description>
+
+                                <x-select :default-value="old('options.editTimeframe', $postType->options->editTimeframe->value)">
+                                    @foreach ($editTimeframes as $timeframe => $text)
+                                        <x-select.item value="{{ $timeframe }}">
+                                            {{ $text }}
+                                        </x-select.item>
+                                    @endforeach
+                                </x-select>
+                            </x-field>
                         </x-fieldset.group>
                     </x-fieldset>
                 </x-tabs.panel>

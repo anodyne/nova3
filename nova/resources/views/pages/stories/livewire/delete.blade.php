@@ -42,39 +42,39 @@
                             <x-spacing size="row">
                                 <x-radio.group
                                     x-model="storyAction"
-                                    variant="cards"
                                     :disabled="$loop->first"
-                                    class="w-full"
+                                    class="w-full sm:flex-row"
+                                    aria-label="What to do with this story"
                                 >
-                                    <x-radio value="delete" :indicator="false" :accent="false">
-                                        <x-slot name="label">
+                                    <x-radio.card value="delete">
+                                        <x-icon :name="Tabler::Trash" size="sm" />
+                                        <span class="font-medium text-zinc-800 dark:text-white">
                                             Delete
                                             <em>{{ $story->title }}</em>
-                                        </x-slot>
-                                        <x-slot name="icon">
-                                            <x-icon :name="Tabler::Trash" size="sm" />
-                                        </x-slot>
-                                    </x-radio>
-                                    <x-radio value="move" :indicator="false" :accent="false">
-                                        <x-slot name="label">
+                                        </span>
+                                    </x-radio.card>
+
+                                    <x-radio.card value="move">
+                                        <x-icon :name="Tabler::CircleArrowRight" size="sm" />
+                                        <span class="font-medium text-zinc-800 dark:text-white">
                                             Move
                                             <em>{{ $story->title }}</em>
-                                        </x-slot>
-                                        <x-slot name="icon">
-                                            <x-icon :name="Tabler::CircleArrowRight" size="sm" />
-                                        </x-slot>
-                                    </x-radio>
+                                        </span>
+                                    </x-radio.card>
                                 </x-radio.group>
 
                                 <div x-show="storyAction === 'move'" x-cloak class="mt-8">
-                                    <x-select name="move_story" label="Move story to" x-model="storyActionId">
-                                        <option value="">Choose a story</option>
-                                        @foreach ($this->getStoriesForMovingStories($story->id) as $moveStoriesStory)
-                                            <option value="{{ $moveStoriesStory->id }}">
-                                                {{ $moveStoriesStory->title }}
-                                            </option>
-                                        @endforeach
-                                    </x-select>
+                                    <x-field name="move_story">
+                                        <x-field.label>Move story to</x-field.label>
+
+                                        <x-select x-model="storyActionId" placeholder="Choose a story">
+                                            @foreach ($this->getStoriesForMovingStories($story->id) as $moveStoriesStory)
+                                                <x-select.item value="{{ $moveStoriesStory->id }}">
+                                                    {{ $moveStoriesStory->title }}
+                                                </x-select.item>
+                                            @endforeach
+                                        </x-select>
+                                    </x-field>
                                 </div>
                             </x-spacing>
 
@@ -93,44 +93,40 @@
 
                             <x-spacing size="row">
                                 <div x-show="storyAction === 'delete'" x-cloak>
-                                    <x-radio.group x-model="postsAction" variant="cards" class="w-full">
-                                        <x-radio value="delete" :indicator="false" :accent="false">
-                                            <x-slot name="label">
+                                    <x-radio.group x-model="postsAction" class="w-full sm:flex-row" aria-label="What to do with this story’s posts">
+                                        <x-radio.card value="delete">
+                                            <x-icon :name="Tabler::Trash" size="sm" />
+                                            <span class="font-medium text-zinc-800 dark:text-white">
                                                 Delete
                                                 {{-- format-ignore-start --}}
                                                 <em>{{ $story->title }}</em>’s posts
                                                 {{-- format-ignore-end --}}
-                                            </x-slot>
-                                            <x-slot name="icon">
-                                                <x-icon :name="Tabler::Trash" size="sm" />
-                                            </x-slot>
-                                        </x-radio>
-                                        <x-radio value="move" :indicator="false" :accent="false">
-                                            <x-slot name="label">
+                                            </span>
+                                        </x-radio.card>
+
+                                        <x-radio.card value="move">
+                                            <x-icon :name="Tabler::CircleArrowRight" size="sm" />
+                                            <span class="font-medium text-zinc-800 dark:text-white">
                                                 Move
                                                 {{-- format-ignore-start --}}
                                                 <em>{{ $story->title }}</em>’s posts
                                                 {{-- format-ignore-end --}}
-                                            </x-slot>
-                                            <x-slot name="icon">
-                                                <x-icon :name="Tabler::CircleArrowRight" size="sm" />
-                                            </x-slot>
-                                        </x-radio>
+                                            </span>
+                                        </x-radio.card>
                                     </x-radio.group>
 
                                     <div x-show="postsAction === 'move'" x-cloak class="mt-8">
-                                        <x-select
-                                            label="Move this story’s posts to"
-                                            name="move_posts"
-                                            x-model="postsActionId"
-                                        >
-                                            <option value="">Choose a story</option>
-                                            @foreach ($this->getStoriesForMovingPosts($story->id) as $movePostsStory)
-                                                <option value="{{ $movePostsStory->id }}">
-                                                    {{ $movePostsStory->title }}
-                                                </option>
-                                            @endforeach
-                                        </x-select>
+                                        <x-field name="move_posts">
+                                            <x-field.label>Move this story’s posts to</x-field.label>
+
+                                            <x-select x-model="postsActionId" placeholder="Choose a story">
+                                                @foreach ($this->getStoriesForMovingPosts($story->id) as $movePostsStory)
+                                                    <x-select.item value="{{ $movePostsStory->id }}">
+                                                        {{ $movePostsStory->title }}
+                                                    </x-select.item>
+                                                @endforeach
+                                            </x-select>
+                                        </x-field>
                                     </div>
                                 </div>
 

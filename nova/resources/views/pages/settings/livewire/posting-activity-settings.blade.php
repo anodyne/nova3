@@ -19,29 +19,32 @@
                 <div class="grid grid-cols-2 gap-4">
                     <x-input.number min="0" aria-label="Number of posts" wire:model.numeric="form.requirement" />
 
-                    <x-select wire:model="form.target">
+                    <x-select wire:model="form.target" aria-label="Measured in">
                         @foreach (PostingTarget::cases() as $target)
-                            <option value="{{ $target->value }}">
+                            <x-select.item value="{{ $target->value }}">
                                 {{ $target->getLabel() }}
-                            </option>
+                            </x-select.item>
                         @endforeach
                     </x-select>
                 </div>
             </x-field>
 
-            <x-radio.group
-                label="Activity timeframe"
-                description="Players will be required to meet the above posting requirements at this interval"
-                wire:model.live="form.timeframe"
-            >
-                @foreach (PostingTimeframe::cases() as $timeframe)
-                    <x-radio
-                        :label="$timeframe->getLabel()"
-                        :description="$timeframe->getDescription()"
-                        :value="$timeframe->value"
-                    />
-                @endforeach
-            </x-radio.group>
+            <x-field>
+                <x-field.label>Activity timeframe</x-field.label>
+                <x-field.description>Players will be required to meet the above posting requirements at this interval</x-field.description>
+
+                <x-radio.group wire:model.live="form.timeframe">
+                    @foreach (PostingTimeframe::cases() as $timeframe)
+                        <x-field data-variant="inline">
+                            <x-radio :value="$timeframe->value" />
+                            <div>
+                                <x-field.label>{{ $timeframe->getLabel() }}</x-field.label>
+                                <x-field.description>{{ $timeframe->getDescription() }}</x-field.description>
+                            </div>
+                        </x-field>
+                    @endforeach
+                </x-radio.group>
+            </x-field>
 
             @if ($form->timeframe === PostingTimeframe::Rolling)
                 <x-field error="form.rollingDays" class="w-full sm:w-1/2">

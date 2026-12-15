@@ -9,11 +9,11 @@
 
         <div class="flex items-center gap-2">
             @if ($settings->userSelectableTimeframe)
-                <x-select size="sm" wire:model.live="timeframe">
+                <x-select wire:model.live="timeframe" class="max-w-fit" aria-label="Timeframe">
                     @foreach (LeaderboardTimeframe::cases() as $t)
-                        <option value="{{ $t->value }}">
+                        <x-select.item value="{{ $t->value }}">
                             {{ $t->getLabel() }}
-                        </option>
+                        </x-select.item>
                     @endforeach
                 </x-select>
             @endif

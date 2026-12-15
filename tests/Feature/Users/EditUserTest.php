@@ -20,6 +20,7 @@ use Nova\Users\Livewire\UsersList;
 use Nova\Users\Models\User;
 
 use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\from;
 use function Pest\Laravel\get;
 use function Pest\Laravel\put;
@@ -273,12 +274,43 @@ describe('user updates', function () {
 
         $data = array_merge(
             $this->user->toArray(),
-            ['assigned_roles' => implode(',', $assignedRoles)]
+            ['assigned_roles' => $assignedRoles]
         );
 
         from(route('admin.users.edit', $this->user))
             ->followingRedirects()
             ->put(route('admin.users.update', $this->user), $data)
+            ->assertSuccessful();
+
+        assertDatabaseHas('role_user', [
+            'role_id' => $role->id,
+            'user_id' => $this->user->id,
+        ]);
+    });
+
+    test('can remove every role from a user', function () {
+        $this->user->addRole(Role::first());
+
+        $data = array_merge(
+            $this->user->toArray(),
+            ['assigned_roles' => ['']]
+        );
+
+        from(route('admin.users.edit', $this->user))
+            ->followingRedirects()
+            ->put(route('admin.users.update', $this->user), $data)
+            ->assertSuccessful();
+
+        assertDatabaseMissing('role_user', ['user_id' => $this->user->id]);
+    });
+
+    test('leaves roles unchanged when no roles are submitted', function () {
+        $role = Role::first();
+        $this->user->addRole($role);
+
+        from(route('admin.users.edit', $this->user))
+            ->followingRedirects()
+            ->put(route('admin.users.update', $this->user), $this->user->toArray())
             ->assertSuccessful();
 
         assertDatabaseHas('role_user', [

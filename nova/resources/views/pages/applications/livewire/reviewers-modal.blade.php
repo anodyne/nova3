@@ -1,7 +1,10 @@
 <x-modal :size-class="$this->sizeClass()" title="Manage application reviewers" :icon="Tabler::Users">
-    <x-checkbox.group wire:model="selectedReviewers">
+    <x-checkbox.group wire:model="selectedReviewers" aria-label="Reviewers">
         @foreach ($users as $user)
-            <x-checkbox :value="$user->id" :label="$user->name" />
+            <x-field data-variant="inline">
+                <x-checkbox :value="$user->id" />
+                <x-field.label>{{ $user->name }}</x-field.label>
+            </x-field>
         @endforeach
     </x-checkbox.group>
 

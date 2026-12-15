@@ -11,12 +11,11 @@
     'as' => 'div',
 ])
 
-<{{ $as }}
-    data-slot="container"
-    {{
-        $attributes->class([
-            'relative w-full',
-            match ($size) {
+@php
+    // Only the props that were set add a class, so no class is ever keyed by null
+    $paddingClasses = array_filter([
+        filled($size)
+            ? match ($size) {
                 'none' => 'p-0',
                 'px' => 'p-px',
                 '3xs' => 'p-1',
@@ -29,8 +28,10 @@
                 'row' => 'px-6 py-4',
                 'row-sm' => 'px-4 py-2.5',
                 default => null,
-            } => filled($size),
-            match ($height) {
+            }
+            : null,
+        filled($height) && blank($size)
+            ? match ($height) {
                 'none' => 'py-0',
                 'px' => 'py-px',
                 '3xs' => 'py-1',
@@ -41,8 +42,10 @@
                 'lg' => 'py-8',
                 'xl' => 'py-12',
                 default => null,
-            } => filled($height) && blank($size),
-            match ($width) {
+            }
+            : null,
+        filled($width) && blank($size)
+            ? match ($width) {
                 'none' => 'px-0',
                 'px' => 'px-px',
                 '3xs' => 'px-1',
@@ -53,8 +56,10 @@
                 'lg' => 'px-8',
                 'xl' => 'px-12',
                 default => null,
-            } => filled($width) && blank($size),
-            match ($top) {
+            }
+            : null,
+        filled($top) && blank($height) && blank($size)
+            ? match ($top) {
                 'none' => 'pt-0',
                 'px' => 'pt-px',
                 '3xs' => 'pt-1',
@@ -65,8 +70,10 @@
                 'lg' => 'pt-8',
                 'xl' => 'pt-12',
                 default => null,
-            } => filled($top) && blank($height) && blank($size),
-            match ($bottom) {
+            }
+            : null,
+        filled($bottom) && blank($height) && blank($size)
+            ? match ($bottom) {
                 'none' => 'pb-0',
                 'px' => 'pb-px',
                 '3xs' => 'pb-1',
@@ -77,8 +84,10 @@
                 'lg' => 'pb-8',
                 'xl' => 'pb-12',
                 default => null,
-            } => filled($bottom) && blank($height) && blank($size),
-            match ($left) {
+            }
+            : null,
+        filled($left) && blank($width) && blank($size)
+            ? match ($left) {
                 'none' => 'pl-0',
                 'px' => 'pl-px',
                 '3xs' => 'pl-1',
@@ -89,8 +98,10 @@
                 'lg' => 'pl-8',
                 'xl' => 'pl-12',
                 default => null,
-            } => filled($left) && blank($width) && blank($size),
-            match ($right) {
+            }
+            : null,
+        filled($right) && blank($width) && blank($size)
+            ? match ($right) {
                 'none' => 'pr-0',
                 'px' => 'pr-px',
                 '3xs' => 'pr-1',
@@ -101,7 +112,17 @@
                 'lg' => 'pr-8',
                 'xl' => 'pr-12',
                 default => null,
-            } => filled($right) && blank($width) && blank($size),
+            }
+            : null,
+    ]);
+@endphp
+
+<{{ $as }}
+    data-slot="container"
+    {{
+        $attributes->class([
+            'relative w-full',
+            ...$paddingClasses,
             'mx-auto max-w-2xl' => $constrained,
             'mx-auto max-w-3xl' => $constrainedLg,
         ])

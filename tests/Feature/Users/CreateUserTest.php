@@ -179,7 +179,7 @@ describe('user creation', function () {
 
         $data = array_merge(
             User::factory()->make()->toArray(),
-            ['assigned_roles' => implode(',', $assignedRoles)]
+            ['assigned_roles' => $assignedRoles]
         );
 
         from(route('admin.users.create'))

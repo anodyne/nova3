@@ -16,38 +16,37 @@
         <x-form :action="route('admin.bans.store')" x-data="{ type: null }">
             <x-fieldset>
                 <x-fieldset.group constrained>
-                    <x-radio.group class="flex-col" variant="cards" :indicator="false" x-model="type">
-                        <x-radio
-                            value="user"
-                            label="Ban user"
-                            description="Ban an existing user account from accessing the site"
-                        >
-                            <x-slot name="icon">
-                                <x-icon :name="Tabler::UserOff" size="lg" />
-                            </x-slot>
-                        </x-radio>
+                    <x-radio.group x-model="type" aria-label="Ban type">
+                        <x-radio.card value="user">
+                            <x-icon :name="Tabler::UserOff" size="lg" />
+                            <div class="flex flex-col gap-1">
+                                <span class="font-medium text-zinc-800 dark:text-white">Ban user</span>
+                                <span class="text-zinc-500 dark:text-zinc-400">Ban an existing user account from accessing the site</span>
+                            </div>
+                        </x-radio.card>
 
-                        <x-radio
-                            value="ip"
-                            label="Ban IP address"
-                            description="Ban an IP address from accessing the site"
-                        >
-                            <x-slot name="icon">
-                                <x-icon :name="Tabler::Network" size="lg" />
-                            </x-slot>
-                        </x-radio>
+                        <x-radio.card value="ip">
+                            <x-icon :name="Tabler::Network" size="lg" />
+                            <div class="flex flex-col gap-1">
+                                <span class="font-medium text-zinc-800 dark:text-white">Ban IP address</span>
+                                <span class="text-zinc-500 dark:text-zinc-400">Ban an IP address from accessing the site</span>
+                            </div>
+                        </x-radio.card>
                     </x-radio.group>
                 </x-fieldset.group>
 
                 <x-fieldset.group constrained x-show="type === 'user'" x-cloak>
-                    <x-select label="User" name="bannable_id">
-                        <option value="">Choose a user to ban</option>
-                        @foreach ($users as $user)
-                            <option value="{{ $user->id }}" @selected($user->id === old('bannable_id'))>
-                                {{ $user->name }} ({{ $user->email }})
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="bannable_id">
+                        <x-field.label>User</x-field.label>
+
+                        <x-select placeholder="Choose a user to ban" :default-value="old('bannable_id')">
+                            @foreach ($users as $user)
+                                <x-select.item value="{{ $user->id }}">
+                                    {{ $user->name }} ({{ $user->email }})
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
                 </x-fieldset.group>
 
                 <x-fieldset.group constrained x-show="type === 'ip'" x-cloak>

@@ -1,4 +1,4 @@
-<ui-menu-separator
+<ui-menu-separator wire:ignore.self
     {{
         $attributes->class([
             '-mx-1 my-1 h-px',

@@ -19,17 +19,18 @@
                         </x-button>
                     </div>
 
-                    <x-select
-                        label="Calculate milestones based on"
-                        description="Choose whether you’d like to have the posting milestones widget calculate based on posts or post words."
-                        name="milestonesTarget"
-                    >
-                        @foreach (PostingTarget::cases() as $target)
-                            <option value="{{ $target->value }}" @selected($target === $settings->milestonesTarget)>
-                                {{ $target->getLabel() }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="milestonesTarget">
+                        <x-field.label>Calculate milestones based on</x-field.label>
+                        <x-field.description>Choose whether you’d like to have the posting milestones widget calculate based on posts or post words.</x-field.description>
+
+                        <x-select :default-value="$settings->milestonesTarget->value">
+                            @foreach (PostingTarget::cases() as $target)
+                                <x-select.item value="{{ $target->value }}">
+                                    {{ $target->getLabel() }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 
@@ -79,20 +80,18 @@
                         />
                     </x-field>
 
-                    <x-select
-                        label="Calculate contributions based on"
-                        description="Choose whether you’d like to have the contributions widget calculate based on posts or post words."
-                        name="leaderboard[target]"
-                    >
-                        @foreach (PostingTarget::cases() as $target)
-                            <option
-                                value="{{ $target->value }}"
-                                @selected($target === $settings->leaderboard->target)
-                            >
-                                {{ $target->getLabel() }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="leaderboard[target]">
+                        <x-field.label>Calculate contributions based on</x-field.label>
+                        <x-field.description>Choose whether you’d like to have the contributions widget calculate based on posts or post words.</x-field.description>
+
+                        <x-select :default-value="$settings->leaderboard->target->value">
+                            @foreach (PostingTarget::cases() as $target)
+                                <x-select.item value="{{ $target->value }}">
+                                    {{ $target->getLabel() }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-field data-variant="inline">
                         <div>
@@ -105,20 +104,18 @@
                         />
                     </x-field>
 
-                    <x-select
-                        label="Timeframe"
-                        description="Choose what timeframe you’d like to use for contribution stats"
-                        name="leaderboard[timeframe]"
-                    >
-                        @foreach (LeaderboardTimeframe::cases() as $timeframe)
-                            <option
-                                value="{{ $timeframe->value }}"
-                                @selected($timeframe === $settings->leaderboard->timeframe)
-                            >
-                                {{ $timeframe->getLabel() }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="leaderboard[timeframe]">
+                        <x-field.label>Timeframe</x-field.label>
+                        <x-field.description>Choose what timeframe you’d like to use for contribution stats</x-field.description>
+
+                        <x-select :default-value="$settings->leaderboard->timeframe->value">
+                            @foreach (LeaderboardTimeframe::cases() as $timeframe)
+                                <x-select.item value="{{ $timeframe->value }}">
+                                    {{ $timeframe->getLabel() }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <div class="w-full sm:w-1/2">
                         <x-field error="leaderboard.numberOfSpotsToShow">

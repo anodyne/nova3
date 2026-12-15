@@ -1,13 +1,7 @@
-<flux:pillbox
-    name="assigned_permissions"
-    placeholder="Choose permissions"
-    wire:model.live="assigned"
-    multiple
-    searchable
->
+<x-combobox name="assigned_permissions[]" placeholder="Choose permissions" wire:model.live="assigned" multiple>
     @foreach ($permissions as $permission)
-        <flux:pillbox.option :value="$permission->id">
+        <x-combobox.item :value="$permission->id">
             {{ $permission->display_name }}
-        </flux:pillbox.option>
+        </x-combobox.item>
     @endforeach
-</flux:pillbox>
+</x-combobox>

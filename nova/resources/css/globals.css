@@ -1,0 +1,7 @@
+:root {
+    --color-primary-base: var(--color-primary-600);
+}
+
+.dark {
+    --color-primary-base: var(--color-primary-500);
+}

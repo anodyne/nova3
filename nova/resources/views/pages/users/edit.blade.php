@@ -71,13 +71,17 @@
                                     </x-text>
                                 </x-field>
 
-                                <x-select label="Pronouns" name="pronouns[value]" class="w-auto" x-model="pronouns">
-                                    <option value="none">Prefer not to share</option>
-                                    <option value="male">He/Him</option>
-                                    <option value="female">She/Her</option>
-                                    <option value="neutral">They/Them</option>
-                                    <option value="other">Other pronouns not listed (please specify)</option>
-                                </x-select>
+                                <x-field name="pronouns[value]">
+                                    <x-field.label>Pronouns</x-field.label>
+
+                                    <x-select x-model="pronouns" class="max-w-fit">
+                                        <x-select.item value="none">Prefer not to share</x-select.item>
+                                        <x-select.item value="male">He/Him</x-select.item>
+                                        <x-select.item value="female">She/Her</x-select.item>
+                                        <x-select.item value="neutral">They/Them</x-select.item>
+                                        <x-select.item value="other">Other pronouns not listed (please specify)</x-select.item>
+                                    </x-select>
+                                </x-field>
 
                                 <div x-show="pronouns === 'other'" class="space-y-6" x-cloak>
                                     <x-input

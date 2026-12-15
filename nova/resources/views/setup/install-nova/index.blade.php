@@ -23,12 +23,13 @@
                 <x-fieldset.group>
                     <x-input label="What’s the name of your game?" wire:model="name" />
 
-                    <x-select label="What genre are you playing in?" wire:model="genre">
+                    {{-- The setup layout loads Flux, which defines the ui-select elements before ui-sdk can --}}
+                    <flux:select label="What genre are you playing in?" wire:model="genre">
                         <option value="">Do not install any genre data</option>
                         @foreach ($availableGenres as $genre => $name)
                             <option value="{{ $genre }}">{{ $name }}</option>
                         @endforeach
-                    </x-select>
+                    </flux:select>
 
                     @env('local')
                         <x-field data-variant="inline">

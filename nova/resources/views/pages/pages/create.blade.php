@@ -30,20 +30,22 @@
         >
             <x-fieldset>
                 <x-fieldset.group constrained>
-                    <x-radio.group x-model="type">
-                        <x-radio
-                            label="Basic page"
-                            description="A simple page that uses the page builder to create the content of the page"
-                            name="type"
-                            value="basic"
-                        />
+                    <x-radio.group x-model="type" name="type" aria-label="Page type">
+                        <x-field data-variant="inline">
+                            <x-radio value="basic" />
+                            <div>
+                                <x-field.label>Basic page</x-field.label>
+                                <x-field.description>A simple page that uses the page builder to create the content of the page</x-field.description>
+                            </div>
+                        </x-field>
 
-                        <x-radio
-                            label="Advanced page"
-                            description="A page that requires a controller and code to create the content / action of the page"
-                            name="type"
-                            value="advanced"
-                        />
+                        <x-field data-variant="inline">
+                            <x-radio value="advanced" />
+                            <div>
+                                <x-field.label>Advanced page</x-field.label>
+                                <x-field.description>A page that requires a controller and code to create the content / action of the page</x-field.description>
+                            </div>
+                        </x-field>
                     </x-radio.group>
 
                     <input type="hidden" name="status" value="active"/>
@@ -72,20 +74,22 @@
                         :value="old('key')"
                     />
 
-                    <x-radio.group name="layout">
-                        <x-radio
-                            label="Public page"
-                            description="A page that is accessible to any site visitor"
-                            value="public"
-                            :checked="old('layout') === 'public'"
-                        />
+                    <x-radio.group name="layout" :default-value="old('layout')" aria-label="Layout">
+                        <x-field data-variant="inline">
+                            <x-radio value="public" />
+                            <div>
+                                <x-field.label>Public page</x-field.label>
+                                <x-field.description>A page that is accessible to any site visitor</x-field.description>
+                            </div>
+                        </x-field>
 
-                        <x-radio
-                            label="Admin page"
-                            description="A page that is only accessible to authenticated users"
-                            value="admin"
-                            :checked="old('layout') === 'admin'"
-                        />
+                        <x-field data-variant="inline">
+                            <x-radio value="admin" />
+                            <div>
+                                <x-field.label>Admin page</x-field.label>
+                                <x-field.description>A page that is only accessible to authenticated users</x-field.description>
+                            </div>
+                        </x-field>
                     </x-radio.group>
                 </x-fieldset.group>
             </x-fieldset>
@@ -99,11 +103,15 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-select label="Verb" name="verb" x-model="verb">
-                        @foreach (PageVerb::toOptions() as $verb => $label)
-                            <option value="{{ $verb }}">{{ $label }}</option>
-                        @endforeach
-                    </x-select>
+                    <x-field name="verb">
+                        <x-field.label>Verb</x-field.label>
+
+                        <x-select x-model="verb">
+                            @foreach (PageVerb::toOptions() as $verb => $label)
+                                <x-select.item value="{{ $verb }}">{{ $label }}</x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     <x-input
                         label="Resource"

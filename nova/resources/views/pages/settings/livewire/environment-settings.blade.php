@@ -3,11 +3,18 @@
 <x-modal.slide-over :size-class="$this->sizeClass()" title="Environment settings" color="success" :icon="Tabler::Leaf">
     <x-form action="">
         <x-fieldset.group>
-            <x-radio.group label="Environment" wire:model.live="form.environment" variant="segmented">
-                @foreach (ServerEnvironment::cases() as $environment)
-                    <x-radio :value="$environment->value" :label="$environment->getLabel()" />
-                @endforeach
-            </x-radio.group>
+            <x-field>
+                <x-field.label>Environment</x-field.label>
+                <div>
+                    <x-segmented-control wire:model.live="form.environment">
+                        @foreach (ServerEnvironment::cases() as $environment)
+                            <x-segmented-control.item :value="$environment->value">
+                                {{ $environment->getLabel() }}
+                            </x-segmented-control.item>
+                        @endforeach
+                    </x-segmented-control>
+                </div>
+            </x-field>
 
             @if ($form->environment === ServerEnvironment::Local)
                 <x-callout.warning>

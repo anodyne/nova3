@@ -19,26 +19,27 @@
                 <x-fieldset.group constrained>
                     <x-input label="Title" name="title" :value="old('title', $announcement->title)" />
 
-                    <flux:autocomplete
-                        label="Category"
-                        description="You can select any existing category that you’ve used in the past, or you can create a new category."
-                        name="category"
-                        :value="old('category', $announcement->category)"
-                    >
-                        @foreach ($categories as $category)
-                            <flux:autocomplete.item>{{ $category }}</flux:autocomplete.item>
-                        @endforeach
-                    </flux:autocomplete>
+                    <x-field name="category">
+                        <x-field.label>Category</x-field.label>
+                        <x-field.description>You can select any existing category that you’ve used in the past, or you can create a new category.</x-field.description>
 
-                    <x-radio.group label="Status" name="status" variant="segmented" class="max-w-fit">
-                        @foreach (PublishStatus::options(withPending: $announcement->status === PublishStatus::Pending) as $status)
-                            <x-radio
-                                :label="$status->getLabel()"
-                                value="{{ $status->value }}"
-                                :checked="old('status', $announcement->status->value) === $status->value"
-                            />
-                        @endforeach
-                    </x-radio.group>
+                        <x-autocomplete :default-value="old('category', $announcement->category)" open-on-focus>
+                            @foreach ($categories as $category)
+                                <x-autocomplete.item :value="$category">{{ $category }}</x-autocomplete.item>
+                            @endforeach
+                        </x-autocomplete>
+                    </x-field>
+
+                    <x-field>
+                        <x-field.label>Status</x-field.label>
+                        <div>
+                            <x-segmented-control name="status" :default-value="old('status', $announcement->status->value)">
+                                @foreach (PublishStatus::options(withPending: $announcement->status === PublishStatus::Pending) as $status)
+                                    <x-segmented-control.item :value="$status->value">{{ $status->getLabel() }}</x-segmented-control.item>
+                                @endforeach
+                            </x-segmented-control>
+                        </div>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

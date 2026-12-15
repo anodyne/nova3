@@ -16,29 +16,11 @@
 
         <x-tabs.panel value="position">
             @if ($shouldShowPositionPanel)
-                <x-radio.group wire:model.live="direction" variant="segmented">
-                    <x-radio value="after">
-                        <x-slot name="icon">
-                            <x-icon :name="Tabler::ArrowsSort" size="sm"/>
-                        </x-slot>
-
-                        Custom position
-                    </x-radio>
-                    <x-radio value="start">
-                        <x-slot name="icon">
-                            <x-icon :name="Tabler::ArrowBarToUp" size="sm"/>
-                        </x-slot>
-
-                        Start of the story
-                    </x-radio>
-                    <x-radio value="end">
-                        <x-slot name="icon">
-                            <x-icon :name="Tabler::ArrowBarToDown" size="sm"/>
-                        </x-slot>
-
-                        End of the story
-                    </x-radio>
-                </x-radio.group>
+                <x-segmented-control wire:model.live="direction" aria-label="Post position">
+                    <x-segmented-control.item value="after" :icon="Tabler::ArrowsSort">Custom position</x-segmented-control.item>
+                    <x-segmented-control.item value="start" :icon="Tabler::ArrowBarToUp">Start of the story</x-segmented-control.item>
+                    <x-segmented-control.item value="end" :icon="Tabler::ArrowBarToDown">End of the story</x-segmented-control.item>
+                </x-segmented-control>
 
                 @if ($direction === PositionDirection::Start)
                     <x-callout.primary heading="Move to start" :icon="Tabler::ArrowBarToUp" class="mt-4">
@@ -61,14 +43,14 @@
                                     <x-empty.heading>No posts found</x-empty.heading>
                                 </x-empty>
                             @else
-                                <x-dropdown.group>
+                                <div class="flex flex-col">
                                     @foreach ($searchResults as $searchResult)
                                         <x-panel.manage.result-item
                                             :value="$searchResult->id"
                                             :text="$searchResult->title"
                                         />
                                     @endforeach
-                                </x-dropdown.group>
+                                </div>
                             @endif
                         </x-panel.manage.search>
 
@@ -90,10 +72,17 @@
                                 <x-field>
                                     <x-field.label>Move this post</x-field.label>
 
-                                    <x-radio.group wire:model.live="direction" variant="segmented">
-                                        <x-radio :value="PositionDirection::Before->value" label="Before this post"/>
-                                        <x-radio :value="PositionDirection::After->value" label="After this post"/>
-                                    </x-radio.group>
+                                    <div>
+
+                                        <x-segmented-control wire:model.live="direction">
+
+                                            <x-segmented-control.item :value="PositionDirection::Before->value">Before this post</x-segmented-control.item>
+
+                                            <x-segmented-control.item :value="PositionDirection::After->value">After this post</x-segmented-control.item>
+
+                                        </x-segmented-control>
+
+                                    </div>
                                 </x-field>
                             </div>
                         @endif
@@ -166,8 +155,8 @@
                                                     {{ str('word')->plural($participatingUser->pivot->word_count) }}
                                                 </div>
 
-                                                <x-dropdown placement="bottom end">
-                                                    <x-slot name="trigger">
+                                                <x-dropdown>
+                                                    <x-dropdown.trigger>
                                                         <x-button
                                                             type="button"
                                                             variant="subtle"
@@ -177,35 +166,30 @@
                                                         >
                                                             <x-icon :name="Tabler::Trash" size="md"/>
                                                         </x-button>
-                                                    </x-slot>
+                                                    </x-dropdown.trigger>
 
-                                                    <x-dropdown.group>
-                                                        <x-dropdown.text>
-                                                            Are you sure you want to remove
-                                                            <strong>
-                                                                {{ $participatingUser->name }}
-                                                            </strong>
-                                                            and any characters they’re marked as writing as authors of
-                                                            this post?
-                                                        </x-dropdown.text>
-                                                    </x-dropdown.group>
-                                                    <x-dropdown.group>
-                                                        <x-dropdown.item
-                                                            type="button"
-                                                            wire:click="removeParticipant({{ $participatingUser }})"
-                                                            variant="danger"
-                                                        >
-                                                            <x-dropdown.icon :icon="Tabler::Trash" />
-                                                            Remove
-                                                        </x-dropdown.item>
-                                                        <x-dropdown.item
-                                                            type="button"
-                                                            x-on:click.prevent="$dispatch('dropdown-close')"
-                                                        >
-                                                            <x-dropdown.icon :icon="Tabler::Ban" />
-                                                            Cancel
-                                                        </x-dropdown.item>
-                                                    </x-dropdown.group>
+                                                    <x-dropdown.menu align="end">
+                                                        <x-dropdown.group>
+                                                            <x-dropdown.text>
+                                                                Are you sure you want to remove
+                                                                <strong>
+                                                                    {{ $participatingUser->name }}
+                                                                </strong>
+                                                                and any characters they’re marked as writing as authors of
+                                                                this post?
+                                                            </x-dropdown.text>
+                                                        </x-dropdown.group>
+                                                        <x-dropdown.group>
+                                                            <x-dropdown.item wire:select="removeParticipant({{ $participatingUser }})" destructive>
+                                                                <x-dropdown.icon :icon="Tabler::Trash" />
+                                                                Remove
+                                                            </x-dropdown.item>
+                                                            <x-dropdown.item>
+                                                                <x-dropdown.icon :icon="Tabler::Ban" />
+                                                                Cancel
+                                                            </x-dropdown.item>
+                                                        </x-dropdown.group>
+                                                    </x-dropdown.menu>
                                                 </x-dropdown>
                                             </div>
                                         </x-spacing>
@@ -215,8 +199,8 @@
 
                             @if ($hasNonParticipants)
                                 <x-panel.footer class="flex items-center">
-                                    <x-dropdown placement="bottom start">
-                                        <x-slot name="trigger">
+                                    <x-dropdown>
+                                        <x-dropdown.trigger>
                                             <x-button
                                                 type="button"
                                                 variant="subtle"
@@ -226,31 +210,26 @@
                                                 <x-icon :name="Tabler::CircleMinus" size="sm"/>
                                                 <span>Remove all non-participating users</span>
                                             </x-button>
-                                        </x-slot>
+                                        </x-dropdown.trigger>
 
-                                        <x-dropdown.group>
-                                            <x-dropdown.text>
-                                                Are you sure you want to remove all users who did not participate in
-                                                writing this post and their characters?
-                                            </x-dropdown.text>
-                                        </x-dropdown.group>
-                                        <x-dropdown.group>
-                                            <x-dropdown.item
-                                                type="button"
-                                                wire:click="removeAllNonParticipants"
-                                                variant="danger"
-                                            >
-                                                <x-dropdown.icon :icon="Tabler::CircleMinus" />
-                                                Remove all
-                                            </x-dropdown.item>
-                                            <x-dropdown.item
-                                                type="button"
-                                                x-on:click.prevent="$dispatch('dropdown-close')"
-                                            >
-                                                <x-dropdown.icon :icon="Tabler::Ban" />
-                                                Cancel
-                                            </x-dropdown.item>
-                                        </x-dropdown.group>
+                                        <x-dropdown.menu>
+                                            <x-dropdown.group>
+                                                <x-dropdown.text>
+                                                    Are you sure you want to remove all users who did not participate in
+                                                    writing this post and their characters?
+                                                </x-dropdown.text>
+                                            </x-dropdown.group>
+                                            <x-dropdown.group>
+                                                <x-dropdown.item wire:select="removeAllNonParticipants" destructive>
+                                                    <x-dropdown.icon :icon="Tabler::CircleMinus" />
+                                                    Remove all
+                                                </x-dropdown.item>
+                                                <x-dropdown.item>
+                                                    <x-dropdown.icon :icon="Tabler::Ban" />
+                                                    Cancel
+                                                </x-dropdown.item>
+                                            </x-dropdown.group>
+                                        </x-dropdown.menu>
                                     </x-dropdown>
                                 </x-panel.footer>
                             @endif

@@ -36,19 +36,19 @@
 @endphp
 
 @if ($href)
-    <ui-menu-item as-child {{ $attributes->only($itemOptions) }}>
-        <a href="{{ $href }}" {{ $attributes->except($itemOptions)->class($itemClasses) }}>
+    <ui-menu-item wire:ignore.self as-child {{ $attributes->only($itemOptions) }}>
+        <a href="{{ $href }}" wire:ignore.self {{ $attributes->except($itemOptions)->class($itemClasses) }}>
             {{ $slot }}
         </a>
     </ui-menu-item>
 @elseif ($form)
-    <ui-menu-item as-child {{ $attributes->only($itemOptions) }}>
-        <button type="submit" form="{{ $form }}" {{ $attributes->except($itemOptions)->class(['w-full', ...$itemClasses]) }}>
+    <ui-menu-item wire:ignore.self as-child {{ $attributes->only($itemOptions) }}>
+        <button type="submit" form="{{ $form }}" wire:ignore.self {{ $attributes->except($itemOptions)->class(['w-full', ...$itemClasses]) }}>
             {{ $slot }}
         </button>
     </ui-menu-item>
 @else
-    <ui-menu-item {{ $attributes->class($itemClasses) }}>
+    <ui-menu-item wire:ignore.self {{ $attributes->class($itemClasses) }}>
         {{ $slot }}
     </ui-menu-item>
 @endif

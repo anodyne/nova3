@@ -98,29 +98,31 @@
     </x-fieldset>
 
     <x-fieldset.controls>
-        <x-dropdown placement="bottom start" class="w-56">
-            <x-slot name="trigger">
+        <x-dropdown>
+            <x-dropdown.trigger>
                 <x-button type="button" variant="danger">
                     <x-icon :name="Tabler::Trash" size="sm" />
                     Delete my account
                 </x-button>
-            </x-slot>
+            </x-dropdown.trigger>
 
-            <x-dropdown.group>
-                <x-dropdown.text>
-                    Are you sure you want to delete your account? This action is permanent and cannot be undone.
-                </x-dropdown.text>
-            </x-dropdown.group>
-            <x-dropdown.group>
-                <x-dropdown.item type="button" wire:click="delete" variant="danger">
-                    <x-dropdown.icon :icon="Tabler::Trash" />
-                    Delete
-                </x-dropdown.item>
-                <x-dropdown.item type="button" x-on:click.prevent="$dispatch('dropdown-close')">
-                    <x-dropdown.icon :icon="Tabler::Ban" />
-                    Cancel
-                </x-dropdown.item>
-            </x-dropdown.group>
+            <x-dropdown.menu class="w-56">
+                <x-dropdown.group>
+                    <x-dropdown.text>
+                        Are you sure you want to delete your account? This action is permanent and cannot be undone.
+                    </x-dropdown.text>
+                </x-dropdown.group>
+                <x-dropdown.group>
+                    <x-dropdown.item wire:select="delete" destructive>
+                        <x-dropdown.icon :icon="Tabler::Trash" />
+                        Delete
+                    </x-dropdown.item>
+                    <x-dropdown.item>
+                        <x-dropdown.icon :icon="Tabler::Ban" />
+                        Cancel
+                    </x-dropdown.item>
+                </x-dropdown.group>
+            </x-dropdown.menu>
         </x-dropdown>
     </x-fieldset.controls>
 </div>

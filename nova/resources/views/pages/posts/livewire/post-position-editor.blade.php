@@ -5,22 +5,30 @@
     description="Posts live on a timeline which allows you to set exactly where this post should appear in the story’s timeline."
     :icon="Tabler::TimelineEvent"
 >
-    <x-radio.group wire:model.live="direction">
-        <x-radio
-            value="after"
-            label="Custom position"
-            description="Choose which post your post will appear near in the story"
-        />
-        <x-radio
-            value="start"
-            label="Start of the story"
-            description="Your post will appear as the first post in the story"
-        />
-        <x-radio
-            value="end"
-            label="End of the story"
-            description="Your post will appear as the last post in the story"
-        />
+    <x-radio.group wire:model.live="direction" aria-label="Post position">
+        <x-field data-variant="inline">
+            <x-radio value="after" />
+            <div>
+                <x-field.label>Custom position</x-field.label>
+                <x-field.description>Choose which post your post will appear near in the story</x-field.description>
+            </div>
+        </x-field>
+
+        <x-field data-variant="inline">
+            <x-radio value="start" />
+            <div>
+                <x-field.label>Start of the story</x-field.label>
+                <x-field.description>Your post will appear as the first post in the story</x-field.description>
+            </div>
+        </x-field>
+
+        <x-field data-variant="inline">
+            <x-radio value="end" />
+            <div>
+                <x-field.label>End of the story</x-field.label>
+                <x-field.description>Your post will appear as the last post in the story</x-field.description>
+            </div>
+        </x-field>
     </x-radio.group>
 
     @if ($direction === PositionDirection::After)
@@ -31,14 +39,14 @@
                     <x-empty.heading>No posts found</x-empty.heading>
                 </x-empty>
             @else
-                <x-dropdown.group>
+                <div class="flex flex-col">
                     @foreach ($searchResults as $post)
                         <x-panel.manage.result-item
                             :value="$post->id"
                             :text="$post->title"
                         ></x-panel.manage.result-item>
                     @endforeach
-                </x-dropdown.group>
+                </div>
             @endif
         </x-panel.manage.search>
 
@@ -54,10 +62,17 @@
                 <x-field>
                     <x-field.label>Move this post</x-field.label>
 
-                    <x-radio.group wire:model.live="direction" variant="segmented">
-                        <x-radio :value="PositionDirection::Before->value" label="Before this post" />
-                        <x-radio :value="PositionDirection::After->value" label="After this post" />
-                    </x-radio.group>
+                    <div>
+
+                        <x-segmented-control wire:model.live="direction">
+
+                            <x-segmented-control.item :value="PositionDirection::Before->value">Before this post</x-segmented-control.item>
+
+                            <x-segmented-control.item :value="PositionDirection::After->value">After this post</x-segmented-control.item>
+
+                        </x-segmented-control>
+
+                    </div>
                 </x-field>
             </div>
         @endif

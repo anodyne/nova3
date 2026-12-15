@@ -3,6 +3,7 @@
 ])
 
 <ui-segmented-control-item
+    wire:ignore.self
     {{
         $attributes->class([
             'flex items-center justify-center gap-1.5 px-3 text-sm cursor-default font-medium',
@@ -11,7 +12,9 @@
         ])
     }}
 >
-    @if (filled($icon))
+    @if ($icon instanceof BackedEnum)
+        <x-icon :name="$icon" size="sm" class="shrink-0" />
+    @elseif (filled($icon))
         <span class="flex shrink-0 *:size-5">{{ svg($icon) }}</span>
     @endif
 

@@ -22,7 +22,8 @@ class UpdateUserManager extends Action
                 $user = SyncUserCharacters::run($user, $request->getUserCharactersData());
             }
 
-            if (filled($request->assigned_roles)) {
+            // The roles field always submits an empty entry, so an empty selection clears every role
+            if ($request->has('assigned_roles')) {
                 $user = SyncUserRoles::run($user, $request->getUserRolesData());
             }
 

@@ -2,9 +2,10 @@
     'size' => 'md',
 ])
 
+{{-- Livewire would strip the state attributes ui-sdk adds, so every part ignores its own attributes on morph --}}
 <ui-segmented-control
     x-data
-    wire:ignore
+    wire:ignore.self
     x-on:valuechange="$dispatch('input', $event.detail.value)"
     {{
         $attributes->class([
@@ -16,6 +17,7 @@
     }}
 >
     <ui-segmented-control-indicator
+        wire:ignore.self
         @class([
             'absolute -z-1 not-data-visible:invisible',
             'top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) w-(--segmented-control-indicator-width) h-(--segmented-control-indicator-height)',

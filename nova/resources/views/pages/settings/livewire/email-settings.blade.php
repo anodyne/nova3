@@ -44,11 +44,16 @@
         </x-fieldset.heading>
 
         <x-fieldset.group constrained>
-            <x-select label="Mailer" :description="$form->mailer->getDescription()" wire:model.live="form.mailer">
-                @foreach (Mailer::cases() as $mailer)
-                    <option value="{{ $mailer->value }}">{{ $mailer->getLabel() }}</option>
-                @endforeach
-            </x-select>
+            <x-field>
+                <x-field.label>Mailer</x-field.label>
+                <x-field.description>{{ $form->mailer->getDescription() }}</x-field.description>
+
+                <x-select wire:model.live="form.mailer">
+                    @foreach (Mailer::cases() as $mailer)
+                        <x-select.item value="{{ $mailer->value }}">{{ $mailer->getLabel() }}</x-select.item>
+                    @endforeach
+                </x-select>
+            </x-field>
 
             @if ($form->mailer === Mailer::Sendmail)
                 <x-input
@@ -67,15 +72,15 @@
 
                 <x-input label="Password" type="password" wire:model.live="form.smtpPassword" viewable></x-input>
 
-                <x-radio.group
-                    label="Encryption"
-                    wire:model.live="form.smtpEncryption"
-                    variant="segmented"
-                    data-slot="control"
-                >
-                    <x-radio value="" label="No encryption" />
-                    <x-radio value="tls" label="TLS" />
-                </x-radio.group>
+                <x-field>
+                    <x-field.label>Encryption</x-field.label>
+                    <div>
+                        <x-segmented-control wire:model.live="form.smtpEncryption">
+                            <x-segmented-control.item value="">No encryption</x-segmented-control.item>
+                            <x-segmented-control.item value="tls">TLS</x-segmented-control.item>
+                        </x-segmented-control>
+                    </div>
+                </x-field>
             @endif
 
             @if ($form->mailer === Mailer::Mailgun)

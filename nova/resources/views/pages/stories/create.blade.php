@@ -40,14 +40,15 @@
                     </x-description>
                 </x-fieldset.heading>
 
-                <x-radio.group name="status">
+                <x-radio.group name="status" :default-value="old('status', 'upcoming')" aria-label="Status">
                     @foreach (Story::getStatuses() as $status)
-                        <x-radio
-                            :label="$status->getLabel()"
-                            :description="$status->getDescription()"
-                            :value="$status->name()"
-                            :checked="old('status', 'upcoming') === $status->name()"
-                        />
+                        <x-field data-variant="inline">
+                            <x-radio :value="$status->name()" />
+                            <div>
+                                <x-field.label>{{ $status->getLabel() }}</x-field.label>
+                                <x-field.description>{{ $status->getDescription() }}</x-field.description>
+                            </div>
+                        </x-field>
                     @endforeach
                 </x-radio.group>
             </x-fieldset>

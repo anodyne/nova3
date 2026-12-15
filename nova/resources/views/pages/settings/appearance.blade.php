@@ -83,13 +83,29 @@
                         <x-field.label>Theme</x-field.label>
 
                         <div class="flex items-center gap-3" data-slot="control">
-                            <div class="flex gap-3 *:size-8 *:rounded-full">
-                                <div class="bg-primary-500" x-tooltip.raw="Primary color"></div>
-                                <div class="bg-danger-500" x-tooltip.raw="Danger color"></div>
-                                <div class="bg-info-500" x-tooltip.raw="Info color"></div>
-                                <div class="bg-success-500" x-tooltip.raw="Success color"></div>
-                                <div class="bg-warning-500" x-tooltip.raw="Warning color"></div>
-                                <div class="bg-gray-400" x-tooltip.raw="Gray shade"></div>
+                            <div class="flex gap-3">
+                                @foreach ([
+                                    'bg-primary-500' => 'Primary color',
+                                    'bg-danger-500' => 'Danger color',
+                                    'bg-info-500' => 'Info color',
+                                    'bg-success-500' => 'Success color',
+                                    'bg-warning-500' => 'Warning color',
+                                    'bg-gray-400' => 'Gray shade',
+                                ] as $swatchClass => $swatchName)
+                                    <x-tooltip toggleable>
+                                        <x-tooltip.trigger>
+                                            <button
+                                                type="button"
+                                                @class([
+                                                    'size-8 rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-600',
+                                                    $swatchClass,
+                                                ])
+                                            ></button>
+                                        </x-tooltip.trigger>
+
+                                        <x-tooltip.content>{{ $swatchName }}</x-tooltip.content>
+                                    </x-tooltip>
+                                @endforeach
                             </div>
 
                             <div class="flex shrink-0 items-center">
@@ -147,28 +163,31 @@
                 </x-fieldset.heading>
 
                 <x-fieldset.group constrained>
-                    <x-radio.group label="Shape" name="avatar_shape" variant="cards" :indicator="false">
-                        @foreach (AvatarShape::cases() as $shape)
-                            <x-radio
-                                :label="$shape->getLabel()"
-                                :value="$shape->value"
-                                :checked="$settings->avatarShape === $shape"
-                                :icon="$shape->getIcon()"
-                            />
-                        @endforeach
-                    </x-radio.group>
+                    <x-field>
+                        <x-field.label>Shape</x-field.label>
 
-                    <x-select
-                        label="Style"
-                        description="Nova uses the DiceBear avatar library for generated avatars when a user or character has not uploaded one"
-                        name="avatar_style"
-                    >
-                        @foreach (AvatarStyle::cases() as $style)
-                            <option value="{{ $style->value }}" @selected($settings->avatarStyle === $style)>
-                                {{ $style->getLabel() }}
-                            </option>
-                        @endforeach
-                    </x-select>
+                        <x-radio.group name="avatar_shape" :default-value="$settings->avatarShape->value" class="sm:flex-row">
+                            @foreach (AvatarShape::cases() as $shape)
+                                <x-radio.card :value="$shape->value">
+                                    <x-icon :name="$shape->getIcon()" size="sm" />
+                                    <span class="font-medium text-zinc-800 dark:text-white">{{ $shape->getLabel() }}</span>
+                                </x-radio.card>
+                            @endforeach
+                        </x-radio.group>
+                    </x-field>
+
+                    <x-field name="avatar_style">
+                        <x-field.label>Style</x-field.label>
+                        <x-field.description>Nova uses the DiceBear avatar library for generated avatars when a user or character has not uploaded one</x-field.description>
+
+                        <x-select :default-value="$settings->avatarStyle->value">
+                            @foreach (AvatarStyle::cases() as $style)
+                                <x-select.item value="{{ $style->value }}">
+                                    {{ $style->getLabel() }}
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
                 </x-fieldset.group>
             </x-fieldset>
 

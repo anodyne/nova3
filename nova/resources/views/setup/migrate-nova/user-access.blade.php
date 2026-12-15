@@ -14,7 +14,8 @@
             <x-setup::panel variant="inset">
                 <x-spacing size="md">
                     <x-fieldset.group>
-                        <x-select
+                        {{-- The setup layout loads Flux, which defines the ui-select elements before ui-sdk can --}}
+                        <flux:select
                             label="Choose system administrator"
                             description="Select your user account and we will assign the necessary admin roles to ensure you can manage Nova"
                             wire:model.live="userId"
@@ -23,7 +24,7 @@
                             @foreach ($users as $user)
                                 <option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</option>
                             @endforeach
-                        </x-select>
+                        </flux:select>
 
                         <x-field error="password">
                             <x-field.label>Password</x-field.label>

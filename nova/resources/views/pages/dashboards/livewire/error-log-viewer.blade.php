@@ -3,13 +3,11 @@
 
 <div class="space-y-8">
     <div class="flex items-center gap-x-4">
-        <x-select wire:model.live="selectedLogFile" class="max-w-fit">
-            <option value="">Choose a log file</option>
-
+        <x-select wire:model.live="selectedLogFile" class="max-w-fit" placeholder="Choose a log file" aria-label="Log file">
             @foreach ($files as $file)
-                <option value="{{ $file->identifier }}">
+                <x-select.item value="{{ $file->identifier }}">
                     {{ $file->name }}
-                </option>
+                </x-select.item>
             @endforeach
         </x-select>
 

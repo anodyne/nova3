@@ -37,16 +37,17 @@
 
             <x-fieldset>
                 <x-fieldset.group>
-                    <x-radio.group
+                    {{-- The setup layout loads Flux, which defines the ui-radio elements before ui-sdk can --}}
+                    <flux:radio.group
                         label="Driver"
                         wire:model.live="driver"
                         variant="cards"
                         :indicator="false"
                         class="max-sm:flex-col"
                     >
-                        <x-radio value="mysql" label="MySQL / MariaDB" />
-                        <x-radio value="pgsql" label="PostgreSQL" />
-                    </x-radio.group>
+                        <flux:radio value="mysql" label="MySQL / MariaDB" />
+                        <flux:radio value="pgsql" label="PostgreSQL" />
+                    </flux:radio.group>
 
                     <x-input label="Username" placeholder="Your database username" wire:model="username" />
 

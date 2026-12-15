@@ -77,14 +77,10 @@
                 :attributes="$attributesBag"
                 wire:model.live.debounce="values.{{ $uid }}"
             >
-                @if ($attributesBag->has('placeholder'))
-                    <option value="">{{ $attributesBag->get('placeholder') }}</option>
-                @endif
-
                 @foreach ((array) $options as $key => $value)
-                    <option value="{{ $key }}">
+                    <x-select.item value="{{ $key }}">
                         {{ $value }}
-                    </option>
+                    </x-select.item>
                 @endforeach
             </x-select>
 

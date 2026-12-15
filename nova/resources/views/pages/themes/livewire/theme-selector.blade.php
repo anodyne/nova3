@@ -4,9 +4,9 @@
     <div class="flex items-center gap-2" data-slot="control">
         <x-select name="theme" wire:model.live="selected">
             @foreach ($availableThemes as $theme)
-                <option value="{{ $theme->location }}">
+                <x-select.item value="{{ $theme->location }}">
                     {{ $theme->name }}
-                </option>
+                </x-select.item>
             @endforeach
         </x-select>
 

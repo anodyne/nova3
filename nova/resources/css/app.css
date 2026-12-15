@@ -75,6 +75,118 @@
     --color-accent: var(--color-primary-500);
     --color-accent-content: var(--color-primary-600);
     --color-accent-foreground: var(--color-white);
+
+    --radius-rounded: 12px;
+    --radius-soft: 18px;
+    --radius-pill: 20px;
+    --radius-subtle: 6px;
+    --radius-square: 0px;
+
+    /*--text-display-xl: '';
+    --text-display-lg: '';*/
+
+    --text-heading-h1: 56px;
+    --text-heading-h1--line-height: 120%;
+    --text-heading-h1--letter-spacing: -1.8px;
+    --text-heading-h1--font-weight: 500;
+
+    --text-heading-h2: 48px;
+    --text-heading-h2--line-height: 130%;
+    --text-heading-h2--letter-spacing: -1.6px;
+    --text-heading-h2--font-weight: 500;
+
+    /*--text-heading-h2: '';
+    --text-heading-h3: '';
+    --text-heading-h4: '';
+    --text-heading-h5: '';
+    --text-heading-h6: '';
+
+    --text-body-xl: '';
+    --text-body-lg: '';
+    --text-body-md: '';
+    --text-body-sm: '';
+    --text-body-xs: '';
+
+    --text-paragraph-xl: '';
+    --text-paragraph-lg: '';
+    --text-paragraph-md: '';
+    --text-paragraph-sm: '';
+    --text-paragraph-xs: '';
+
+    --text-ui-control-xl: '';
+    --text-ui-control-lg: '';
+    --text-ui-control-md: '';
+    --text-ui-control-sm: '';
+    --text-ui-control-xs: '';
+
+    --text-ui-overline-md: '';
+    --text-ui-overline-sm: '';
+    --text-ui-overline-xs: '';
+
+    --text-ui-caption-md: '';
+    --text-ui-caption-xs: '';
+
+    --text-numeric-xl: '';
+    --text-numeric-lg: '';
+    --text-numeric-md: '';
+    --text-numeric-sm: '';
+    --text-numeric-xs: '';
+
+    --text-code-lg: '';
+    --text-code-md: '';
+    --text-code-sm: '';
+    --text-code-xs: '';
+
+    --color-primary-weakest: '';
+    --color-primary-weak: '';
+    --color-primary-base: var(--color-primary-base);
+    --color-primary-strong: '';
+    --color-primary-strongest: '';
+
+    --color-error-weakest: '';
+    --color-error-weak: '';
+    --color-error-base: '';
+    --color-error-strong: '';
+    --color-error-strongest: '';
+
+    --color-success-weakest: '';
+    --color-success-weak: '';
+    --color-success-base: '';
+    --color-success-strong: '';
+    --color-success-strongest: '';
+
+    --color-warning-weakest: '';
+    --color-warning-weak: '';
+    --color-warning-base: '';
+    --color-warning-strong: '';
+    --color-warning-strongest: '';
+
+    --color-info-weakest: '';
+    --color-info-weak: '';
+    --color-info-base: '';
+    --color-info-strong: '';
+    --color-info-strongest: '';
+
+    --color-neutral-weakest: '';
+    --color-neutral-weak: '';
+    --color-neutral-base: '';
+    --color-neutral-strong: '';
+    --color-neutral-strongest: '';
+
+    --color-background-weakest: '';
+    --color-background-weak: '';
+    --color-background-light: '';
+    --color-background-medium: '';
+    --color-background-heavy: '';
+    --color-background-strong: '';
+    --color-background-strongest: '';
+
+    --color-text-body: '';
+    --color-text-placeholder: '';
+    --color-text-disabled: '';
+
+    --color-static-white: '#ffffff';
+    --color-static-black: '#000000';*/
 }
 
 @layer theme {

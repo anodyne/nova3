@@ -31,18 +31,22 @@
         >
             <x-fieldset>
                 <x-fieldset.group constrained>
-                    <x-radio.group x-model="type" name="type">
-                        <x-radio
-                            label="Basic form"
-                            description="A simple form that users can submit and responses can be viewed from the form page"
-                            value="basic"
-                        />
+                    <x-radio.group x-model="type" name="type" aria-label="Form type">
+                        <x-field data-variant="inline">
+                            <x-radio value="basic" />
+                            <div>
+                                <x-field.label>Basic form</x-field.label>
+                                <x-field.description>A simple form that users can submit and responses can be viewed from the form page</x-field.description>
+                            </div>
+                        </x-field>
 
-                        <x-radio
-                            label="Advanced form"
-                            description="A form that requires a custom integration with code (i.e. the character form)"
-                            value="advanced"
-                        />
+                        <x-field data-variant="inline">
+                            <x-radio value="advanced" />
+                            <div>
+                                <x-field.label>Advanced form</x-field.label>
+                                <x-field.description>A form that requires a custom integration with code (i.e. the character form)</x-field.description>
+                            </div>
+                        </x-field>
                     </x-radio.group>
                 </x-fieldset.group>
 

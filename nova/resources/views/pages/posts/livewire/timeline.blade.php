@@ -1,23 +1,22 @@
 <x-spacing>
     <div class="flex items-center gap-4">
-        <x-select class="w-auto" wire:model.numeric.live="storyId">
-            <option value="">Choose a story</option>
+        <x-select class="max-w-fit" wire:model.live="storyId" placeholder="Choose a story" aria-label="Story">
             @foreach ($stories as $story)
-                <option value="{{ $story->id }}">
+                <x-select.item value="{{ $story->id }}">
                     {{ $story->title }}
-                </option>
+                </x-select.item>
             @endforeach
         </x-select>
 
         <div class="flex gap-2">
-            <x-select wire:model.live="sortField">
-                <option value="order_column">Sort by timeline order</option>
-                <option value="published_at">Sort by published date</option>
+            <x-select wire:model.live="sortField" aria-label="Sort by">
+                <x-select.item value="order_column">Sort by timeline order</x-select.item>
+                <x-select.item value="published_at">Sort by published date</x-select.item>
             </x-select>
 
-            <x-select wire:model.live="sortDirection">
-                <option value="desc">Newest first</option>
-                <option value="asc">Oldest first</option>
+            <x-select wire:model.live="sortDirection" aria-label="Sort direction">
+                <x-select.item value="desc">Newest first</x-select.item>
+                <x-select.item value="asc">Oldest first</x-select.item>
             </x-select>
         </div>
 

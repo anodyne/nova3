@@ -22,7 +22,6 @@
     $required = data_get($details, 'required');
 
     $errorKey = $form->type === FormType::Basic ? "values.{$uid}" : "{$form->key}.{$uid}";
-    $error = $errors->getBag('default')->first($errorKey);
 
     $value = data_get($values, $uid);
 
@@ -44,21 +43,29 @@
 
             <x-field.description>{{ $description }}</x-field.description>
 
-            <x-radio.group :error="$error" :required="$required" :id="$uid">
+            <x-radio.group
+                :id="$uid"
+                :name="$inputName"
+                :required="$required"
+                wire:model.live.debounce="values.{{ $uid }}"
+            >
                 @foreach ((array) $options as $option)
                     @php
                         $attributesBag = new ComponentAttributeBag((array) data_get($option, 'attributes'));
                     @endphp
 
-                    <x-radio
-                        id="{{ data_get($attrs, 'name') }}_{{ data_get($option, 'value') }}"
-                        :attributes="$attributesBag"
-                        wire:model.live.debounce="values.{{ $uid }}"
-                        :name="$inputName"
-                        :value="data_get($option, 'value')"
-                        :label="data_get($option, 'label')"
-                        :description="data_get($option, 'description')"
-                    />
+                    <x-field data-variant="inline">
+                        <x-radio :attributes="$attributesBag" :value="data_get($option, 'value')" />
+
+                        @if (filled(data_get($option, 'description')))
+                            <div>
+                                <x-field.label>{{ data_get($option, 'label') }}</x-field.label>
+                                <x-field.description>{{ data_get($option, 'description') }}</x-field.description>
+                            </div>
+                        @else
+                            <x-field.label>{{ data_get($option, 'label') }}</x-field.label>
+                        @endif
+                    </x-field>
                 @endforeach
             </x-radio.group>
 

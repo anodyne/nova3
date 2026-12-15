@@ -39,96 +39,84 @@
 
                         <div class="flex items-center gap-2">
                             @can('leave', $discussion)
-                                <x-dropdown placement="bottom end">
-                                    <x-slot name="trigger">
+                                <x-dropdown>
+                                    <x-dropdown.trigger>
                                         <x-button variant="ghost" square>
                                             <x-icon :name="Tabler::DoorExit" size="sm"/>
                                         </x-button>
-                                    </x-slot>
+                                    </x-dropdown.trigger>
 
-                                    <x-dropdown.group>
-                                        <x-dropdown.text>
-                                            Are you sure you want to leave this group message?
-                                        </x-dropdown.text>
-                                    </x-dropdown.group>
-                                    <x-dropdown.group>
-                                        <x-dropdown.item
-                                            type="button"
-                                            wire:click="leaveDiscussion"
-                                            variant="danger"
-                                        >
-                                            <x-dropdown.icon :icon="Tabler::DoorExit" />
-                                            Leave
-                                        </x-dropdown.item>
-                                        <x-dropdown.item
-                                            type="button"
-                                            x-on:click.prevent="$dispatch('dropdown-close')"
-                                        >
-                                            <x-dropdown.icon :icon="Tabler::Ban" />
-                                            Cancel
-                                        </x-dropdown.item>
-                                    </x-dropdown.group>
+                                    <x-dropdown.menu align="end">
+                                        <x-dropdown.group>
+                                            <x-dropdown.text>
+                                                Are you sure you want to leave this group message?
+                                            </x-dropdown.text>
+                                        </x-dropdown.group>
+                                        <x-dropdown.group>
+                                            <x-dropdown.item wire:select="leaveDiscussion" destructive>
+                                                <x-dropdown.icon :icon="Tabler::DoorExit" />
+                                                Leave
+                                            </x-dropdown.item>
+                                            <x-dropdown.item>
+                                                <x-dropdown.icon :icon="Tabler::Ban" />
+                                                Cancel
+                                            </x-dropdown.item>
+                                        </x-dropdown.group>
+                                    </x-dropdown.menu>
                                 </x-dropdown>
                             @endcan
 
                             @can('delete', $discussion)
-                                <x-dropdown placement="bottom end">
-                                    <x-slot name="trigger">
+                                <x-dropdown>
+                                    <x-dropdown.trigger>
                                         <x-button variant="ghost" square>
                                             <x-icon :name="Tabler::MessageOff" size="sm"/>
                                         </x-button>
-                                    </x-slot>
+                                    </x-dropdown.trigger>
 
-                                    <x-dropdown.group>
-                                        <x-dropdown.text>
-                                            Are you sure you want to remove this message from the conversation?
-                                        </x-dropdown.text>
-                                    </x-dropdown.group>
-                                    <x-dropdown.group>
-                                        <x-dropdown.item
-                                            type="button"
-                                            wire:click="deleteMessage({{ $latestMessage }})"
-                                            variant="danger"
-                                        >
-                                            <x-dropdown.icon :icon="Tabler::MessageOff" />
-                                            Remove
-                                        </x-dropdown.item>
-                                        <x-dropdown.item
-                                            type="button"
-                                            x-on:click.prevent="$dispatch('dropdown-close')"
-                                        >
-                                            <x-dropdown.icon :icon="Tabler::Ban" />
-                                            Cancel
-                                        </x-dropdown.item>
-                                    </x-dropdown.group>
+                                    <x-dropdown.menu align="end">
+                                        <x-dropdown.group>
+                                            <x-dropdown.text>
+                                                Are you sure you want to remove this message from the conversation?
+                                            </x-dropdown.text>
+                                        </x-dropdown.group>
+                                        <x-dropdown.group>
+                                            <x-dropdown.item wire:select="deleteMessage({{ $latestMessage }})" destructive>
+                                                <x-dropdown.icon :icon="Tabler::MessageOff" />
+                                                Remove
+                                            </x-dropdown.item>
+                                            <x-dropdown.item>
+                                                <x-dropdown.icon :icon="Tabler::Ban" />
+                                                Cancel
+                                            </x-dropdown.item>
+                                        </x-dropdown.group>
+                                    </x-dropdown.menu>
                                 </x-dropdown>
 
-                                <x-dropdown placement="bottom end">
-                                    <x-slot name="trigger">
+                                <x-dropdown>
+                                    <x-dropdown.trigger>
                                         <x-button variant="ghost" square data-danger>
                                             <x-icon :name="Tabler::Trash" size="sm"/>
                                         </x-button>
-                                    </x-slot>
+                                    </x-dropdown.trigger>
 
-                                    <x-dropdown.group>
-                                        <x-dropdown.text>
-                                            Are you sure you want to delete this entire conversation?
-                                        </x-dropdown.text>
-                                    </x-dropdown.group>
-                                    <x-dropdown.group>
-                                        <x-dropdown.item type="button"
-                                                         wire:click="deleteDiscussion">
-                                            <x-dropdown.icon :icon="Tabler::Trash" />
-                                            Delete
-                                        </x-dropdown.item>
-                                        <x-dropdown.item
-                                            type="button"
-                                            x-on:click.prevent="$dispatch('dropdown-close')"
-                                        >
-                                            <x-dropdown.icon :icon="Tabler::Ban" />
-                                            Cancel
-                                        </x-dropdown.item>
-                                    </x-dropdown.group>
+                                    <x-dropdown.menu align="end">
+                                        <x-dropdown.group>
+                                            <x-dropdown.text>
+                                                Are you sure you want to delete this entire conversation?
+                                            </x-dropdown.text>
+                                        </x-dropdown.group>
+                                        <x-dropdown.group>
+                                            <x-dropdown.item wire:select="deleteDiscussion" destructive>
+                                                <x-dropdown.icon :icon="Tabler::Trash" />
+                                                Delete
+                                            </x-dropdown.item>
+                                            <x-dropdown.item>
+                                                <x-dropdown.icon :icon="Tabler::Ban" />
+                                                Cancel
+                                            </x-dropdown.item>
+                                        </x-dropdown.group>
+                                    </x-dropdown.menu>
                                 </x-dropdown>
                             @endcan
                         </div>
@@ -209,8 +197,8 @@
 
                                 @can('delete', $discussion)
                                     <div>
-                                        <x-dropdown placement="bottom end">
-                                            <x-slot name="trigger">
+                                        <x-dropdown>
+                                            <x-dropdown.trigger>
                                                 <x-button
                                                     type="button"
                                                     variant="subtle"
@@ -220,30 +208,25 @@
                                                 >
                                                     <x-icon :name="Tabler::MessageOff" size="sm"/>
                                                 </x-button>
-                                            </x-slot>
+                                            </x-dropdown.trigger>
 
-                                            <x-dropdown.group>
-                                                <x-dropdown.text>
-                                                    Are you sure you want to remove this message from the conversation?
-                                                </x-dropdown.text>
-                                            </x-dropdown.group>
-                                            <x-dropdown.group>
-                                                <x-dropdown.item
-                                                    type="button"
-                                                    wire:click="deleteMessage({{ $message }})"
-                                                    variant="danger"
-                                                >
-                                                    <x-dropdown.icon :icon="Tabler::MessageOff" />
-                                                    Remove
-                                                </x-dropdown.item>
-                                                <x-dropdown.item
-                                                    type="button"
-                                                    x-on:click.prevent="$dispatch('dropdown-close')"
-                                                >
-                                                    <x-dropdown.icon :icon="Tabler::Ban" />
-                                                    Cancel
-                                                </x-dropdown.item>
-                                            </x-dropdown.group>
+                                            <x-dropdown.menu align="end">
+                                                <x-dropdown.group>
+                                                    <x-dropdown.text>
+                                                        Are you sure you want to remove this message from the conversation?
+                                                    </x-dropdown.text>
+                                                </x-dropdown.group>
+                                                <x-dropdown.group>
+                                                    <x-dropdown.item wire:select="deleteMessage({{ $message }})" destructive>
+                                                        <x-dropdown.icon :icon="Tabler::MessageOff" />
+                                                        Remove
+                                                    </x-dropdown.item>
+                                                    <x-dropdown.item>
+                                                        <x-dropdown.icon :icon="Tabler::Ban" />
+                                                        Cancel
+                                                    </x-dropdown.item>
+                                                </x-dropdown.group>
+                                            </x-dropdown.menu>
                                         </x-dropdown>
                                     </div>
                                 @endcan

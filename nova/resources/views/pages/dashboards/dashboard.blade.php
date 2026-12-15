@@ -186,10 +186,18 @@
                                     </p>
 
                                     @if ($currentActivityTimeframe->hasMetPostsRequirements())
-                                        <x-icon.micro.check-circle
-                                            class="text-success-500"
-                                            x-tooltip.raw="Posting requirement met"
-                                        ></x-icon.micro.check-circle>
+                                        <x-tooltip toggleable>
+                                            <x-tooltip.trigger>
+                                                <button
+                                                    type="button"
+                                                    class="flex rounded-full text-success-500 outline-offset-1 focus-visible:outline-2 focus-visible:outline-primary-600"
+                                                >
+                                                    <x-icon.micro.check-circle></x-icon.micro.check-circle>
+                                                </button>
+                                            </x-tooltip.trigger>
+
+                                            <x-tooltip.content>Posting requirement met</x-tooltip.content>
+                                        </x-tooltip>
                                     @endif
                                 </div>
                                 <p class="text-sm text-gray-500 dark:text-gray-400">Posts</p>
@@ -203,10 +211,18 @@
                                     </p>
 
                                     @if ($currentActivityTimeframe->hasMetWordsRequirements())
-                                        <x-icon.micro.check-circle
-                                            class="text-success-500"
-                                            x-tooltip.raw="Posting requirement met"
-                                        ></x-icon.micro.check-circle>
+                                        <x-tooltip toggleable>
+                                            <x-tooltip.trigger>
+                                                <button
+                                                    type="button"
+                                                    class="flex rounded-full text-success-500 outline-offset-1 focus-visible:outline-2 focus-visible:outline-primary-600"
+                                                >
+                                                    <x-icon.micro.check-circle></x-icon.micro.check-circle>
+                                                </button>
+                                            </x-tooltip.trigger>
+
+                                            <x-tooltip.content>Posting requirement met</x-tooltip.content>
+                                        </x-tooltip>
                                     @endif
                                 </div>
                                 <p class="text-sm text-gray-500 dark:text-gray-400">Words</p>

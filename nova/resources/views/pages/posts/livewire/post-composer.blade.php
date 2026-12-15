@@ -6,26 +6,28 @@
                     <div class="shrink text-sm/6 font-medium">
                         @if ($currentStories->count() >= 2)
                             <x-dropdown>
-                                <x-slot name="trigger">
+                                <x-dropdown.trigger>
                                     <x-button variant="ghost" size="sm">
                                         <x-metadata label="Story" :value="$story->title"/>
-                                        <x-icon.micro.chevron-up-down class="size-4 text-gray-400 dark:text-gray-600"/>
+                                        <x-icon :name="Tabler::Selector" size="sm" class="text-gray-400 dark:text-gray-600" />
                                     </x-button>
-                                </x-slot>
+                                </x-dropdown.trigger>
 
-                                @foreach ($currentStories as $currentStory)
-                                    <x-dropdown.item wire:click="changeStory({{ $currentStory->id }})">
-                                        <div class="flex w-full items-center justify-between">
-                                            <div class="flex flex-1 items-center gap-3">
-                                                {{ $currentStory->title }}
+                                <x-dropdown.menu>
+                                    @foreach ($currentStories as $currentStory)
+                                        <x-dropdown.item wire:select="changeStory({{ $currentStory->id }})">
+                                            <div class="flex w-full items-center justify-between">
+                                                <div class="flex flex-1 items-center gap-3">
+                                                    {{ $currentStory->title }}
+                                                </div>
+
+                                                @if ($currentStory->id === $story->id)
+                                                    <x-icon :name="Tabler::Check" size="sm" class="shrink-0" />
+                                                @endif
                                             </div>
-
-                                            @if ($currentStory->id === $story->id)
-                                                <x-icon.micro.check class="size-4 shrink-0"/>
-                                            @endif
-                                        </div>
-                                    </x-dropdown.item>
-                                @endforeach
+                                        </x-dropdown.item>
+                                    @endforeach
+                                </x-dropdown.menu>
                             </x-dropdown>
                         @else
                             <x-metadata label="Story" :value="$story->title"/>
@@ -37,30 +39,32 @@
                     <div class="shrink text-sm/6 font-medium">
                         @if ($post->is_draft)
                             <x-dropdown>
-                                <x-slot name="trigger">
+                                <x-dropdown.trigger>
                                     <x-button variant="ghost" size="sm">
                                         <x-metadata label="Post type" :value="$postType->name"/>
-                                        <x-icon.micro.chevron-up-down class="size-4 text-gray-400 dark:text-gray-600"/>
+                                        <x-icon :name="Tabler::Selector" size="sm" class="text-gray-400 dark:text-gray-600" />
                                     </x-button>
-                                </x-slot>
+                                </x-dropdown.trigger>
 
-                                @foreach ($availablePostTypes as $availablePostType)
-                                    <x-dropdown.item wire:click="startPostTypeChange({{ $availablePostType->id }})">
-                                        <div class="flex w-full items-center justify-between">
-                                            <div class="flex flex-1 items-center gap-3">
-                                                <div class="shrink-0 text-gray-400 group-focus:text-gray-300">
-                                                    <x-icon :name="$availablePostType->icon" size="sm"/>
+                                <x-dropdown.menu>
+                                    @foreach ($availablePostTypes as $availablePostType)
+                                        <x-dropdown.item wire:select="startPostTypeChange({{ $availablePostType->id }})">
+                                            <div class="flex w-full items-center justify-between">
+                                                <div class="flex flex-1 items-center gap-3">
+                                                    <div class="shrink-0 text-gray-400 group-focus:text-gray-300">
+                                                        <x-icon :name="$availablePostType->icon" size="sm"/>
+                                                    </div>
+
+                                                    <div>{{ $availablePostType->name }}</div>
                                                 </div>
 
-                                                <div>{{ $availablePostType->name }}</div>
+                                                @if ($availablePostType->id === $postType->id)
+                                                    <x-icon :name="Tabler::Check" size="sm" class="shrink-0" />
+                                                @endif
                                             </div>
-
-                                            @if ($availablePostType->id === $postType->id)
-                                                <x-icon.micro.check class="size-4 shrink-0"/>
-                                            @endif
-                                        </div>
-                                    </x-dropdown.item>
-                                @endforeach
+                                        </x-dropdown.item>
+                                    @endforeach
+                                </x-dropdown.menu>
                             </x-dropdown>
                         @else
                             <x-metadata label="Post type" :value="$postType->name"/>

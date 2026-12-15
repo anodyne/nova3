@@ -7,7 +7,7 @@
     'finalFocus' => null,
 ])
 
-<ui-menu-content
+<ui-menu-content wire:ignore.self
     side="{{ $side }}"
     align="{{ $align }}"
     side-offset="{{ $sideOffset }}"

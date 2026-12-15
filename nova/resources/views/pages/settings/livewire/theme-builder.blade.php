@@ -5,21 +5,21 @@
         <x-fieldset.group>
             @foreach (['primary', 'danger', 'info', 'success', 'warning'] as $semanticColor)
                 <div data-slot="control">
-                    <x-select
-                        :label="ucfirst($semanticColor)"
-                        wire:model.live="{{ $semanticColor }}"
-                        variant="listbox"
-                    >
-                        @foreach ($colors as $color)
-                            <x-select.option value="{{ $color }}">
-                                <div class="flex items-center gap-2">
-                                    <div class="bg-{{ strtolower($color) }}-500 size-5 rounded-full"></div>
+                    <x-field>
+                        <x-field.label>{{ ucfirst($semanticColor) }}</x-field.label>
 
-                                    {{ $color }}
-                                </div>
-                            </x-select.option>
-                        @endforeach
-                    </x-select>
+                        <x-select wire:model.live="{{ $semanticColor }}">
+                            @foreach ($colors as $color)
+                                <x-select.item value="{{ $color }}">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-{{ strtolower($color) }}-500 size-5 rounded-full"></div>
+
+                                        {{ $color }}
+                                    </div>
+                                </x-select.item>
+                            @endforeach
+                        </x-select>
+                    </x-field>
 
                     @if ($this->isOutOfBounds($semanticColor))
                         <x-description.warning class="mt-4">
@@ -32,17 +32,21 @@
                 </div>
             @endforeach
 
-            <x-select label="Gray shade" wire:model.live="gray" variant="listbox">
-                @foreach ($grays as $grayShade)
-                    <x-select.option value="{{ $grayShade }}">
-                        <div class="flex items-center gap-2">
-                            <div class="bg-{{ strtolower($grayShade) }}-400 size-5 rounded-full"></div>
+            <x-field>
+                <x-field.label>Gray shade</x-field.label>
 
-                            {{ $grayShade }}
-                        </div>
-                    </x-select.option>
-                @endforeach
-            </x-select>
+                <x-select wire:model.live="gray">
+                    @foreach ($grays as $grayShade)
+                        <x-select.item value="{{ $grayShade }}">
+                            <div class="flex items-center gap-2">
+                                <div class="bg-{{ strtolower($grayShade) }}-400 size-5 rounded-full"></div>
+
+                                {{ $grayShade }}
+                            </div>
+                        </x-select.item>
+                    @endforeach
+                </x-select>
+            </x-field>
         </x-fieldset.group>
     </x-form>
 

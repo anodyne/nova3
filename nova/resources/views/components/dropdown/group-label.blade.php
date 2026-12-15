@@ -1,4 +1,4 @@
-<ui-menu-group-label
+<ui-menu-group-label wire:ignore.self
     {{
         $attributes->class([
             'flex items-center px-2 h-8 text-xs cursor-default pointer-events-none',
