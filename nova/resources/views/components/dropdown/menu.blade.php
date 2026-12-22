@@ -31,8 +31,10 @@
             // Items without an icon line up with the labels of items that have one
             '[&[data-has-icons]_[data-slot=menu-item]:not([data-has-icon])]:pl-8',
 
-            'bg-white text-zinc-600 ring-1 ring-zinc-950/10 shadow-sm dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/10' => ! config()->boolean('nova.inverted_menus'),
-            'bg-zinc-800 text-white ring-1 ring-zinc-950 shadow-sm' => config()->boolean('nova.inverted_menus'),
+            // Inverted menus are always dark, along with everything inside them
+            'dark scheme-dark' => config()->boolean('nova.inverted_menus'),
+
+            'bg-white text-zinc-600 ring-1 ring-zinc-950/10 shadow-sm dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/10',
         ])
     }}
 >

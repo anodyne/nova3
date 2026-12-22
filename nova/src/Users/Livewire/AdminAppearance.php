@@ -15,6 +15,8 @@ class AdminAppearance extends Component
 {
     public Appearance $appearance;
 
+    public bool $compact = false;
+
     public function updatedAppearance(mixed $value): void
     {
         /** @var User $user */

@@ -6,8 +6,7 @@
     {{
         $attributes->class([
             'block px-2 py-1.5 text-sm',
-            'text-zinc-600 dark:text-zinc-300' => ! config()->boolean('nova.inverted_menus'),
-            'text-white' => config()->boolean('nova.inverted_menus'),
+            'text-zinc-600 dark:text-zinc-300',
         ])
     }}
 >

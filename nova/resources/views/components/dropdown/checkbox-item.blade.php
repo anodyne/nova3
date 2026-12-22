@@ -1,21 +1,16 @@
 @php
-    $isInverted = config()->boolean('nova.inverted_menus');
-
     $itemClasses = [
         'flex items-center gap-2 h-8 pl-2 pr-3',
         'select-none outline-none cursor-default',
         'rounded-[calc(var(--radius-xl)-var(--dropdown-menu-padding))]',
 
         // Text color
-        'text-white' => $isInverted,
-        'text-zinc-950 dark:text-white' => ! $isInverted,
-        'data-destructive:text-red-400' => $isInverted,
-        'data-destructive:text-red-600 dark:data-destructive:text-red-400' => ! $isInverted,
+        'text-zinc-950 dark:text-white',
+        'data-destructive:text-red-600 dark:data-destructive:text-red-400',
 
         // Highlight
-        'data-highlighted:bg-white/10 data-destructive:data-highlighted:bg-red-400/15' => $isInverted,
-        'data-highlighted:bg-zinc-950/5 dark:data-highlighted:bg-white/10' => ! $isInverted,
-        'data-destructive:data-highlighted:bg-red-500/10 dark:data-destructive:data-highlighted:bg-red-400/15' => ! $isInverted,
+        'data-highlighted:bg-zinc-950/5 dark:data-highlighted:bg-white/10',
+        'data-destructive:data-highlighted:bg-red-500/10 dark:data-destructive:data-highlighted:bg-red-400/15',
 
         // Disabled and pending
         'data-disabled:opacity-50',

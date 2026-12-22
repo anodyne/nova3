@@ -25,13 +25,13 @@ test('slide-overs open as dialogs and close with Escape or their close button', 
 
     $page->click('Nova '.Nova::filesVersion())
         ->assertSee('Version history')
-        ->assertAttribute('[data-slot=drawer-content]', 'role', 'dialog')
-        ->keys('[data-slot=drawer-content]', 'Escape')
+        ->assertAttribute('[data-slot=drawer-content][data-open]', 'role', 'dialog')
+        ->keys('[data-slot=drawer-content][data-open]', 'Escape')
         ->assertDontSee('Version history');
 
     $page->click('Edit')
         ->assertSee('Environment settings')
-        ->click('[data-slot=drawer-content] [aria-label=Close]')
+        ->click('[data-slot=drawer-content][data-open] [aria-label=Close]')
         ->assertDontSee('Environment settings')
         ->assertNoJavaScriptErrors();
 });
